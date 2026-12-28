@@ -1,7 +1,7 @@
 # Prosona v1.9.0: Cover Colour and Easy View
 
 **Target version:** `v1.9.0`. The release waits for this work (Emir, 2026-12-28).
-**Status:** the look is approved by Emir (2026-12-28); nothing in this document is built yet.
+**Status:** the look is approved by Emir (2026-12-28); phase 1 of §9 is built.
 **Scope:** a new look for every main screen, in which the screen takes its colour from the open book's cover, and an
 optional second layout, Easy view, with very large buttons and little text.
 
@@ -59,8 +59,9 @@ Input: the cover scaled to 48 × 72 pixels. Work in OKLCH (L 0..1, C, hue in deg
 **Seed**
 
 1. Skip pixels with `C < 0.045` or `L < 0.12`. When fewer than 6% of all pixels remain, the cover is **grey**.
-2. Put the rest in 18 hue bins of 20°. A pixel weighs `C³`, and 0.3 of that when its hue is 55..115: old paint and old
-   paper are brown and yellow everywhere, so any other real colour should win.
+2. Put the rest in 18 hue bins of 20°. A pixel weighs `C³`, and 0.25 of that when its hue is 55..115: old paint and old
+   paper are brown and yellow everywhere, so any other real colour should win. (It was 0.3 until the app ran on the 36
+   covers: at that weight the shrinking of the picture alone turned *A Study in Scarlet* from claret to yellow.)
 3. The seed is the weighted mean L, C and hue of the heaviest bin. Grey uses L 0.40, C 0.03, hue 265.
 
 **Light theme**
@@ -71,7 +72,8 @@ Input: the cover scaled to 48 × 72 pixels. Work in OKLCH (L 0..1, C, hue in deg
   - Bright: flood `L = max(L, 0.80)`, `C = clamp(C, 0.09, 0.16)`, text `#14171F`.
   - Otherwise: start at `min(L, 0.56)`; lighten while white text has more than 9.3:1, then darken until it has 7:1.
     Text is white.
-- `accent` (coloured text and bars on white): the flood, or for a bright flood the same hue darkened to 5.8:1.
+- `accent` (coloured text and bars on white): the flood, or for a bright flood the same hue from `min(L, 0.60)` darkened
+  to 5.8:1.
 - `tint` (pale surface and highlight): `L 0.93, C = min(C, 0.045)`.
 
 **Dark theme**

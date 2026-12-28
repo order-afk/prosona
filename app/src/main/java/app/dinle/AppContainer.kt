@@ -12,6 +12,7 @@ import app.dinle.core.tts.PlaybackStatus
 import app.dinle.data.BookRepository
 import app.dinle.data.ChapterTextCache
 import app.dinle.data.ContentHashBackfill
+import app.dinle.data.CoverSeedStore
 import app.dinle.data.AccentPalette
 import app.dinle.data.AppTheme
 import app.dinle.data.ModelRepository
@@ -128,12 +129,17 @@ class AppContainer(context: Context) {
     private val bundledVoices: BundledVoices by lazy { BundledVoices.of(appContext.assets) }
     val chapterTextCache: ChapterTextCache by lazy { ChapterTextCache(bookRepository, pdfText = pdfImporter::chapterText) }
 
+    private val coversDir: File get() = File(appContext.filesDir, "covers")
+
+    /** v1.9.0 spec §4.3: the colour each cover gives the screen. Read by DinleApp at start and after every import. */
+    val coverSeedStore: CoverSeedStore by lazy { CoverSeedStore(coversDir) }
+
     /** v1.6 spec §4.2: PDF indexing for [epubImporter]; its cleaned text is cached in files/pdftext/. */
     val pdfImporter: PdfImporter by lazy {
         PdfImporter(
             reader = PdfBoxDocumentReader(),
             textDir = File(appContext.filesDir, "pdftext"),
-            coversDir = File(appContext.filesDir, "covers"),
+            coversDir = coversDir,
         )
     }
 
@@ -162,12 +168,16 @@ class AppContainer(context: Context) {
         EpubImporter(
             contentResolver = appContext.contentResolver,
             booksDir = File(appContext.filesDir, "books"),
-            coversDir = File(appContext.filesDir, "covers"),
+            coversDir = coversDir,
             books = bookRepository,
             positions = positionRepository,
             cache = chapterTextCache,
-            // v1.5.0 spec §3.2: a new or re-indexed text is analysed in the background, never blocking the import.
-            onTextChanged = { appScope.launch { val _ = runCatching { castAnalysisBackfill.run() } } },
+            // Both in the background, never blocking the import: v1.9.0, the new cover's colour, and v1.5.0 spec §3.2, the
+            // cast of the new or re-indexed text.
+            onTextChanged = { id ->
+                appScope.launch { val _ = runCatching { coverSeedStore.seedFor(id) } }
+                appScope.launch { val _ = runCatching { castAnalysisBackfill.run() } }
+            },
             pdf = pdfImporter,
             // v1.6.2: a re-index (pipeline change) moves bookmarks and quotes along with the reading position.
             bookmarks = bookmarkRepository,

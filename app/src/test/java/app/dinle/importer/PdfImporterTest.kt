@@ -13,6 +13,7 @@ import app.dinle.core.pdf.PdfOutlineEntry
 import app.dinle.core.pdf.PdfRejection
 import app.dinle.data.BookRepository
 import app.dinle.data.ChapterTextCache
+import app.dinle.data.CoverSeedStore
 import app.dinle.data.PositionRepository
 import app.dinle.data.db.BookEntity
 import kotlinx.coroutines.GlobalScope
@@ -191,10 +192,12 @@ class PdfImporterTest {
     }
 
     @Test
-    fun `deleting a PDF book removes the file, its text cache and its thumbnail`() = runTest {
+    fun `deleting a PDF book removes the file, its text cache, its thumbnail and the thumbnail's colour`() = runTest {
         setUp()
         importer.importFrom { paperMoon.inputStream() }
         val id = idOf(paperMoon)
+        CoverSeedStore(coversDir) { IntArray(1) }.seedFor(id)
+        assertEquals("the thumbnail and its colour", 2, coversDir.list()!!.size)
         importer.delete(id)
         assertTrue(dao.books.isEmpty())
         assertEquals(emptyList<String>(), booksDir.list()!!.toList())

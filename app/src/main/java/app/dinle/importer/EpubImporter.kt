@@ -30,7 +30,9 @@ import app.dinle.core.text.OffsetRemapper
 import app.dinle.data.BookRepository
 import app.dinle.data.ChapterTextCache
 import app.dinle.data.PositionRepository
+import app.dinle.data.coverFile
 import app.dinle.data.db.BookmarkLocation
+import app.dinle.data.deleteCover
 import app.dinle.data.repository.BookmarkRepository
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -302,7 +304,7 @@ class EpubImporter(
         books.delete(id)
         cache.invalidate(id)
         path?.takeIf { it.isNotEmpty() }?.let { File(it).delete() }
-        coverFile(id).delete()
+        deleteCover(coversDir, id)
         pdf?.deleteDerived(id)
     }
 
@@ -508,14 +510,12 @@ class EpubImporter(
             decoded.scale((decoded.width * scale).toInt().coerceAtLeast(1), (decoded.height * scale).toInt().coerceAtLeast(1))
         } else decoded
         coversDir.mkdirs()
-        val out = coverFile(id)
+        val out = coverFile(coversDir, id)
         out.outputStream().use { thumb.compress(Bitmap.CompressFormat.JPEG, 85, it) }
         if (thumb !== decoded) thumb.recycle()
         decoded.recycle()
         return out.path
     }
-
-    private fun coverFile(id: BookId) = File(coversDir, "${id.value}.jpg")
 
     /** The picked document's name (for a PDF without a title); null when the provider will not say. */
     private fun displayName(uri: Uri): String? = try {
