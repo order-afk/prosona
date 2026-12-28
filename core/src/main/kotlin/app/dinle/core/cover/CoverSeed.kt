@@ -51,6 +51,9 @@ data class CoverSeed(val lightness: Double, val chroma: Double, val hue: Double)
             return bins.maxBy { it.weight }.mean()
         }
 
+        /** The seed of one plain colour, for a screen that keeps the same colour whatever the book. */
+        fun ofColor(argb: Int): CoverSeed = Oklch.ofArgb(argb).let { CoverSeed(it.lightness, it.chroma, it.hue) }
+
         /** What [encode] wrote for a cover of [coverBytes] by the rule of today; null for anything else. */
         fun decode(text: String, coverBytes: Long): CoverSeed? {
             if (!text.endsWith('\n')) return null

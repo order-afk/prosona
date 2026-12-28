@@ -99,6 +99,8 @@ fun NowScreen(container: AppContainer, navigator: Navigator) {
         },
         snackbarHost = { SnackbarHost(snackbar) },
     ) { padding ->
+        // A list keeps its place when something is added above it: started early, it would open below the book in hand.
+        if (!state.loaded) return@Scaffold
         val margin = screenMargin()
         LazyColumn(
             modifier = Modifier.fillMaxSize().padding(padding),

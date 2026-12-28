@@ -143,8 +143,10 @@
     <string name="app_theme_night">Notte</string>
     <string name="app_theme_amoled">AMOLED</string>
     <!-- v1.6.1: the accent palette, picked under App theme. -->
-    <string name="settings_app_theme_value">%1$s · %2$s</string>
-    <string name="settings_accent_color">Colore principale</string>
+    <string name="settings_color">Colore</string>
+    <string name="color_from_cover">Dalla copertina del libro</string>
+    <string name="color_from_cover_help">Lo schermo prende il colore del libro aperto.</string>
+    <string name="color_fixed">Sempre lo stesso colore</string>
     <string name="accent_terracotta">Terracotta</string>
     <string name="accent_slate_blue">Indaco</string>
     <string name="accent_forest_green">Pino</string>
@@ -153,7 +155,6 @@
     <string name="accent_muted_teal">Ottanio</string>
     <string name="accent_dusty_plum">Prugna</string>
     <string name="accent_graphite_ink">Grafite</string>
-    <string name="cd_accent_color">Colore %1$s</string>
     <string name="settings_follow">Segui la voce</string>
     <string name="settings_follow_help">Scorri insieme alla voce quando si apre un libro.</string>
     <string name="settings_pause">Pausa tra le frasi</string>

@@ -37,10 +37,24 @@ enum class ReaderTheme { AUTO, PAPER, SEPIA, NIGHT, BLACK }
  */
 enum class AppTheme { SYSTEM, PAPER, NIGHT, AMOLED }
 
+/** v1.9.0 spec §4.3: what colours the screen. COVER: the open book. ACCENT: the same [AccentPalette] whatever the book. */
+enum class ColorSource {
+    COVER,
+    ACCENT,
+    ;
+
+    companion object {
+        /**
+         * What [accent], stored or backed up before v1.9.0, says about the choice this enum now holds. Those versions
+         * wrote every setting on any change, so TERRACOTTA, their default, was mostly never chosen. Any other accent was.
+         */
+        fun beforeV190(accent: AccentPalette): ColorSource = if (accent == AccentPalette.TERRACOTTA) COVER else ACCENT
+    }
+}
+
 /**
- * v1.6.1: the accent on interactive UI (buttons, chips, sliders, rings), chosen apart from the surface theme and shown
- * in both its light and dark tone. TERRACOTTA (the default, also for installs from before the key existed) is the
- * exact pre-v1.6.1 look. Declaration order is the picker's order.
+ * v1.6.1: the fixed colours to choose from. v1.9.0: with [ColorSource.COVER] the chosen one is only seen while there is
+ * no book yet. Declaration order is the picker's order.
  */
 enum class AccentPalette { TERRACOTTA, SLATE_BLUE, FOREST_GREEN, CLARET_RED, OCHRE_AMBER, MUTED_TEAL, DUSTY_PLUM, GRAPHITE_INK }
 
@@ -71,7 +85,8 @@ data class Settings(
     val governorMode: GovernorMode = GovernorMode.PREFER_QUALITY,
     val readerTheme: ReaderTheme = ReaderTheme.AUTO,
     val appTheme: AppTheme = AppTheme.SYSTEM,
-    val accentPalette: AccentPalette = AccentPalette.TERRACOTTA,
+    val accentPalette: AccentPalette = AccentPalette.SLATE_BLUE,
+    val colorSource: ColorSource = ColorSource.COVER,
     /** API < 33 only: the in-app language. On 33+ the framework's per-app locale is the source of truth. */
     val appLanguage: AppLanguage = AppLanguage.SYSTEM,
     /** v1.1: minutes a day for the goal ring, always within 5..180 (StreakCalculator.clampGoal). */
@@ -180,6 +195,7 @@ private object Keys {
     val readerTheme = stringPreferencesKey("reader_theme")
     val appTheme = stringPreferencesKey("app_theme")
     val accentPalette = stringPreferencesKey("accent_palette")
+    val colorSource = stringPreferencesKey("color_source")
     val appLanguage = stringPreferencesKey("app_language")
     val dailyGoalMinutes = intPreferencesKey("daily_goal_minutes")
     val libraryViewMode = stringPreferencesKey("library_view_mode")
@@ -208,6 +224,7 @@ private fun <T> MutablePreferences.writePerLanguage(key: (BookLanguage) -> Prefe
 
 private fun Preferences.toSettings(): Settings {
     val d = Settings()
+    val accent = AccentPalette.entries.firstOrNull { it.name == this[Keys.accentPalette] }
     // Old values still parse (unknown ones fall back), then the retired choices are normalized.
     return Settings(
         engine = EngineKind.entries.firstOrNull { it.name == this[Keys.engine] } ?: d.engine,
@@ -225,7 +242,10 @@ private fun Preferences.toSettings(): Settings {
         governorMode = GovernorMode.entries.firstOrNull { it.name == this[Keys.governorMode] } ?: d.governorMode,
         readerTheme = this[Keys.readerTheme]?.let { runCatching { ReaderTheme.valueOf(it) }.getOrNull() } ?: d.readerTheme,
         appTheme = AppTheme.entries.firstOrNull { it.name == this[Keys.appTheme] } ?: d.appTheme,
-        accentPalette = AccentPalette.entries.firstOrNull { it.name == this[Keys.accentPalette] } ?: d.accentPalette,
+        accentPalette = accent ?: d.accentPalette,
+        colorSource = ColorSource.entries.firstOrNull { it.name == this[Keys.colorSource] }
+            ?: accent?.let(ColorSource::beforeV190)
+            ?: d.colorSource,
         appLanguage = AppLanguage.entries.firstOrNull { it.name == this[Keys.appLanguage] } ?: d.appLanguage,
         dailyGoalMinutes = StreakCalculator.clampGoal(this[Keys.dailyGoalMinutes] ?: d.dailyGoalMinutes),
         libraryViewMode = LibraryViewMode.entries.firstOrNull { it.name == this[Keys.libraryViewMode] } ?: d.libraryViewMode,
@@ -260,6 +280,7 @@ private fun MutablePreferences.write(settings: Settings) {
     this[Keys.readerTheme] = s.readerTheme.name
     this[Keys.appTheme] = s.appTheme.name
     this[Keys.accentPalette] = s.accentPalette.name
+    this[Keys.colorSource] = s.colorSource.name
     this[Keys.appLanguage] = s.appLanguage.name
     this[Keys.dailyGoalMinutes] = StreakCalculator.clampGoal(s.dailyGoalMinutes)
     this[Keys.libraryViewMode] = s.libraryViewMode.name

@@ -60,7 +60,7 @@ StateFlow, Turkish-I and `Locale.ROOT` rules; this skill covers the screen-level
   states) → **Rhythm** (`Calm` · `Natural` · `Brisk`) → **Speed** → Voice → Sleep → Pronunciation. Persona
   availability comes only from `personaAvailability(...)`: Persona is disabled with `narration_no_cast` in
   `NO_DISTINCT_CAST`, never because of a character count.
-- **Settings** is exactly four groups: **Appearance & Reading** (app theme, reader theme, text, follow voice) ·
+- **Settings** is exactly four groups: **Appearance & Reading** (colour, app theme, reader theme, text, follow voice) ·
   **Listening & Voices** (default narration, skip cues, Rhythm, Default speed, pause scale, background playback help;
   then the voices card: the safety-net note, one row per engine × language that has a book or its
   own voice pack (`voiceLanguages`), Manage voice packs, Pronunciation) ·
@@ -168,7 +168,8 @@ bar goes through `progressSpan`. Tests: `LayoutDirectionsTest`, `RtlAuditTest`, 
 | Friendly voice-pack labels | `app/src/main/java/app/dinle/ui/common/VoicePackNames.kt` |
 | Manage voice packs (the only raw ids) | `app/src/main/java/app/dinle/ui/models/ModelsScreen.kt` |
 | Theme swatches | `app/src/main/java/app/dinle/ui/common/ThemeSwatches.kt` |
-| Palettes and accents | `app/src/main/java/app/dinle/ui/theme/Theme.kt`, `app/src/main/java/app/dinle/ui/theme/Accent.kt` |
+| Pages and the book's colour | `app/src/main/java/app/dinle/ui/theme/Theme.kt`, `Color.kt`, `BookColors.kt`, `ScreenSeed.kt`; the rule is `core/.../cover/CoverColors.kt` |
+| Covers for books without one | `app/src/main/java/app/dinle/ui/common/GeneratedCover.kt`, `CoverDesign.kt` |
 | Preferences, `SonaDefaultMigration`, `withAutomaticSafetyNet` | `app/src/main/java/app/dinle/data/SettingsRepository.kt` |
 | String gate | `app/src/test/java/app/dinle/StringResourcesTest.kt` |
 

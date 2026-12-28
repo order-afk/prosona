@@ -34,35 +34,43 @@ data class CoverColors(
         /** How far the lightness moves between two looks at the contrast. */
         private const val STEP = 0.005
 
-        fun of(seed: CoverSeed, dark: Boolean): CoverColors = if (dark) night(seed) else day(seed)
+        /**
+         * [page] is the plain page the colours are drawn on: white and near-black in the app, or one of the reader's own
+         * papers. [flood] is the same on every page; [accent], [tint] and [highlight] fit theirs.
+         */
+        fun of(seed: CoverSeed, dark: Boolean, page: Int = if (dark) DARK_PAGE else WHITE): CoverColors =
+            if (dark) night(seed, page) else day(seed, page)
 
-        private fun day(seed: CoverSeed): CoverColors {
+        private fun day(seed: CoverSeed, page: Int): CoverColors {
             val hue = seed.hue
             // Darkening dulls a colour; this gives a little back.
             val chroma = if (!seed.isGrey && seed.lightness < 0.68) minOf(seed.chroma * 1.15, 0.20) else seed.chroma
-            val tint = Oklch(0.93, minOf(chroma, 0.045), hue).toArgb()
+            val tint = Oklch(Oklch.ofArgb(page).lightness - 0.07, minOf(chroma, 0.045), hue).toArgb()
             val bright = !seed.isGrey && (seed.lightness >= 0.68 || hue in YELLOW_HUES)
             if (bright) {
                 val flood = Oklch(maxOf(seed.lightness, 0.80), chroma.coerceIn(0.09, 0.16), hue).toArgb()
-                val accent = Oklch(minOf(seed.lightness, 0.60), chroma, hue).darkenedUntil(5.8, WHITE)
-                return withFlood(flood, INK, accent = accent, tint = tint, highlight = tint)
+                val accent = Oklch(minOf(seed.lightness, 0.60), chroma, hue).movedUntil(5.8, page, -STEP)
+                return withFlood(flood, INK, accent = accent.toArgb(), tint = tint, highlight = tint)
             }
             var start = minOf(seed.lightness, 0.56)
             // A nearly black cover still has to look like its colour.
             while (start < 0.56 && contrast(Oklch(start, chroma, hue).toArgb(), WHITE) > 9.3) start += STEP
-            val flood = Oklch(start, chroma, hue).darkenedUntil(7.0, WHITE)
-            return withFlood(flood, WHITE, accent = flood, tint = tint, highlight = tint)
+            val flood = Oklch(start, chroma, hue).movedUntil(7.0, WHITE, -STEP)
+            val accent = flood.movedUntil(5.8, page, -STEP)
+            return withFlood(flood.toArgb(), WHITE, accent = accent.toArgb(), tint = tint, highlight = tint)
         }
 
-        private fun night(seed: CoverSeed): CoverColors {
+        private fun night(seed: CoverSeed, page: Int): CoverColors {
             val hue = if (!seed.isGrey && seed.hue in YELLOW_HUES) BROWN_HUE else seed.hue
             val chroma = minOf(seed.chroma, 0.13)
+            val pageLightness = Oklch.ofArgb(page).lightness
+            // On pure black a step up from the page would still look black, so both have a floor.
             return withFlood(
-                flood = Oklch(0.42, chroma, hue).darkenedUntil(11.0, WHITE),
+                flood = Oklch(0.42, chroma, hue).movedUntil(11.0, WHITE, -STEP).toArgb(),
                 onFlood = WHITE,
-                accent = Oklch(0.60, chroma, hue).movedUntil(7.0, DARK_PAGE, STEP),
-                tint = Oklch(0.27, minOf(chroma, 0.05), hue).toArgb(),
-                highlight = Oklch(0.36, minOf(chroma, 0.08), hue).toArgb(),
+                accent = Oklch(0.60, chroma, hue).movedUntil(7.0, page, STEP).toArgb(),
+                tint = Oklch(maxOf(pageLightness + 0.07, 0.24), minOf(chroma, 0.05), hue).toArgb(),
+                highlight = Oklch(maxOf(pageLightness + 0.16, 0.31), minOf(chroma, 0.08), hue).toArgb(),
             )
         }
 
@@ -72,15 +80,13 @@ data class CoverColors(
             return CoverColors(flood, onFlood, secondary, floodTrack = mix(flood, onFlood, 0.28), accent, tint, highlight)
         }
 
-        private fun Oklch.darkenedUntil(ratio: Double, background: Int): Int = movedUntil(ratio, background, -STEP)
-
         /** This colour, made lighter or darker by [step] until it has [ratio] against [background]. */
-        private fun Oklch.movedUntil(ratio: Double, background: Int, step: Double): Int {
+        private fun Oklch.movedUntil(ratio: Double, background: Int, step: Double): Oklch {
             var color = this
             while (contrast(color.toArgb(), background) < ratio && color.lightness in 0.0..1.0) {
                 color = color.copy(lightness = color.lightness + step)
             }
-            return color.toArgb()
+            return color
         }
 
         /** [from] with [share] of [to] mixed in, channel by channel. */

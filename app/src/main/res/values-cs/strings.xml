@@ -136,8 +136,10 @@
     <string name="app_theme_night">Noc</string>
     <string name="app_theme_amoled">AMOLED</string>
     <!-- v1.6.1: the accent palette, picked under App theme. -->
-    <string name="settings_app_theme_value">%1$s · %2$s</string>
-    <string name="settings_accent_color">Barva zvýraznění</string>
+    <string name="settings_color">Barva</string>
+    <string name="color_from_cover">Z obálky knihy</string>
+    <string name="color_from_cover_help">Obrazovka převezme barvu otevřené knihy.</string>
+    <string name="color_fixed">Vždy stejná barva</string>
     <string name="accent_terracotta">Terakota</string>
     <string name="accent_slate_blue">Indigová</string>
     <string name="accent_forest_green">Smrková</string>
@@ -146,7 +148,6 @@
     <string name="accent_muted_teal">Tyrkysová</string>
     <string name="accent_dusty_plum">Švestková</string>
     <string name="accent_graphite_ink">Grafitová</string>
-    <string name="cd_accent_color">Barva zvýraznění: %1$s</string>
     <string name="settings_follow">Sledovat hlas</string>
     <string name="settings_follow_help">Po otevření knihy se text posouvá spolu s hlasem.</string>
     <string name="settings_pause">Pauza mezi větami</string>

@@ -22,12 +22,12 @@ class AppThemeResolutionTest {
 
     @Test fun resolveTable() {
         val expected = mapOf(
-            (AppTheme.SYSTEM to false) to Palette.PAPER,
-            (AppTheme.SYSTEM to true) to Palette.NIGHT,
-            (AppTheme.PAPER to false) to Palette.PAPER,
-            (AppTheme.PAPER to true) to Palette.PAPER,
-            (AppTheme.NIGHT to false) to Palette.NIGHT,
-            (AppTheme.NIGHT to true) to Palette.NIGHT,
+            (AppTheme.SYSTEM to false) to Palette.LIGHT,
+            (AppTheme.SYSTEM to true) to Palette.DARK,
+            (AppTheme.PAPER to false) to Palette.LIGHT,
+            (AppTheme.PAPER to true) to Palette.LIGHT,
+            (AppTheme.NIGHT to false) to Palette.DARK,
+            (AppTheme.NIGHT to true) to Palette.DARK,
             (AppTheme.AMOLED to false) to Palette.BLACK,
             (AppTheme.AMOLED to true) to Palette.BLACK,
         )
@@ -35,19 +35,20 @@ class AppThemeResolutionTest {
         expected.forEach { (input, palette) -> assertEquals("$input", palette, input.first.resolve(input.second)) }
     }
 
-    /** The app chrome never shows Sepia: that one is a reader-only theme. */
-    @Test fun theAppNeverResolvesToSepia() {
+    /** The app has plain pages of its own; the warm papers are the reader's. Only AMOLED's black is shared. */
+    @Test fun theAppNeverTakesAReaderPaper() {
+        val papers = setOf(Palette.PAPER, Palette.SEPIA, Palette.NIGHT)
         AppTheme.entries.forEach { theme ->
-            systemStates.forEach { dark -> assertTrue("$theme/$dark", theme.resolve(dark) != Palette.SEPIA) }
+            systemStates.forEach { dark -> assertTrue("$theme/$dark", theme.resolve(dark) !in papers) }
         }
     }
 
-    /** §2.3: bar icons are dark exactly when the resolved theme is Paper, whatever the phone's own setting. */
+    /** §2.3: bar icons are dark exactly when the resolved theme is the light one, whatever the phone's own setting. */
     @Test fun systemBarIconsFollowTheResolvedTheme() {
         AppTheme.entries.forEach { theme ->
             systemStates.forEach { dark ->
                 val palette = theme.resolve(dark)
-                assertEquals("$theme/$dark", palette == Palette.PAPER, palette.isLight)
+                assertEquals("$theme/$dark", palette == Palette.LIGHT, palette.isLight)
             }
         }
         // The two on-device cases of §5.5.
@@ -59,15 +60,15 @@ class AppThemeResolutionTest {
     /** §2.4: AUTO books follow the resolved app theme, not the raw system setting. */
     @Test fun readerAutoFollowsTheAppTheme() {
         val expected = mapOf(
-            AppTheme.PAPER to Palette.PAPER,
-            AppTheme.NIGHT to Palette.NIGHT,
+            AppTheme.PAPER to Palette.LIGHT,
+            AppTheme.NIGHT to Palette.DARK,
             AppTheme.AMOLED to Palette.BLACK,
         )
         expected.forEach { (theme, palette) ->
             systemStates.forEach { dark -> assertEquals("$theme/$dark", palette, ReaderTheme.AUTO.resolve(theme.resolve(dark))) }
         }
-        assertEquals(Palette.PAPER, ReaderTheme.AUTO.resolve(AppTheme.SYSTEM.resolve(systemDark = false)))
-        assertEquals(Palette.NIGHT, ReaderTheme.AUTO.resolve(AppTheme.SYSTEM.resolve(systemDark = true)))
+        assertEquals(Palette.LIGHT, ReaderTheme.AUTO.resolve(AppTheme.SYSTEM.resolve(systemDark = false)))
+        assertEquals(Palette.DARK, ReaderTheme.AUTO.resolve(AppTheme.SYSTEM.resolve(systemDark = true)))
     }
 
     @Test fun aFixedReaderThemeIgnoresTheAppTheme() {

@@ -93,7 +93,7 @@ enforced.
 
 - `app/src/main/assets/licenses.md` records each vendored AAR's URL and SHA-256. Replacing an AAR means updating
   that line in the same commit; `scripts/verify-vendored-aars.py` (supply-chain-audit workflow) fails on drift.
-- `app/src/main/res/font` holds 40 fonts; `verify_release_apk.py` checks each survives shrinking byte-for-byte.
+- `app/src/main/res/font` holds 41 fonts; `verify_release_apk.py` checks each survives shrinking byte-for-byte.
 - Fastlane changelogs (`fastlane/metadata/android/en-US` and `tr-TR`) are capped at 500 characters including the
   trailing newline (`CHANGELOG_MAX_CHARS` in `release_prep.py`; tests: `python3 scripts/test_release_prep.py`).
 - Dependencies come only from `gradle/libs.versions.toml`.

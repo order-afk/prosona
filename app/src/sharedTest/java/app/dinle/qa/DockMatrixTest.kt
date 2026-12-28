@@ -24,7 +24,6 @@ import app.dinle.core.tts.EngineKind
 import app.dinle.core.tts.PlaybackError
 import app.dinle.core.tts.PlaybackStatus
 import app.dinle.core.tts.SleepTimer
-import app.dinle.data.AccentPalette
 import app.dinle.data.AppLanguage
 import app.dinle.data.AppTheme
 import app.dinle.playback.DowngradeReason
@@ -32,6 +31,7 @@ import app.dinle.qa.ScreenAudit.flatten
 import app.dinle.ui.reader.ListenBar
 import app.dinle.ui.reader.ListenState
 import app.dinle.ui.theme.DinleTheme
+import app.dinle.ui.theme.NO_BOOK_SEED
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Before
@@ -78,7 +78,7 @@ class DockMatrixTest {
                 density = Density(activity.resources.displayMetrics.density, scale)
                 words = { id -> activity.getString(id) }
                 activity.setContent {
-                    DinleTheme(AppTheme.PAPER, AccentPalette.TERRACOTTA) {
+                    DinleTheme(AppTheme.PAPER, NO_BOOK_SEED) {
                         Surface(Modifier.fillMaxSize()) {
                             Box(contentAlignment = Alignment.BottomCenter) {
                                 Box(Modifier.testTag(DOCK)) {

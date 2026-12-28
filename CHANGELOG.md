@@ -11,15 +11,23 @@ This file starts with v1.8.0. Earlier notes are in [`docs/releases`](docs/releas
 
 ### Added
 
+- The app takes its color from the cover of the open book. Settings → Color goes back to one fixed color; anyone who had
+  picked an accent keeps it.
+- New covers for books that have none: the first letter, very large, in one of eight bright colors.
 - Brightness in Listen: a sun beside Contents, bookmark and quote opens the reader's slider in their place.
 
 ### Changed
 
+- The app's own pages are plain white and near-black instead of cream and brown. Paper, Sepia, Night and Black in the reader
+  stay as they were; Auto follows the app.
+- The interface is set in Hanken Grotesk. Russian, Ukrainian, Hindi and Arabic use the phone's own font.
 - The Library's title stands where Now's and Journal's do, instead of sliding up as you scroll.
 - The blue, green and red accents have names of their own in every language: Indigo, Pine and Claret in English.
 
 ### Fixed
 
+- The Now tab could open scrolled past the book in hand, most of all with large text.
+- Color names no longer break in the middle at large text sizes.
 - Listen on narrow phones (360 dp): the next-sentence button was cut off and Play was squeezed beside the cover. The cover
   now stands above the controls, and makes itself smaller so that every control fits.
 

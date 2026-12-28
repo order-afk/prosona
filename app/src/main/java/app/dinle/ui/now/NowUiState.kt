@@ -43,10 +43,12 @@ sealed interface NowMessage {
 }
 
 data class NowUiState(
+    /** False until everything below has been read once. */
+    val loaded: Boolean = false,
     val hero: HeroItem? = null,
     val goal: GoalState = GoalState(),
     val desk: List<DeskItem> = emptyList(),
-    /** No books at all. False until the library has loaded, so the empty state never flashes. */
+    /** No books at all. */
     val isEmpty: Boolean = false,
     val importing: Boolean = false,
     val message: NowMessage? = null,

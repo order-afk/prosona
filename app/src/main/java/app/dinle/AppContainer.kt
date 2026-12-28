@@ -6,6 +6,8 @@ import android.os.SystemClock
 import androidx.room.Room
 import app.dinle.backup.BackupRepository
 import app.dinle.backup.BackupService
+import app.dinle.core.cover.CoverSeed
+import app.dinle.core.model.Book
 import app.dinle.core.tts.EngineKind
 import app.dinle.core.tts.PlaybackController
 import app.dinle.core.tts.PlaybackStatus
@@ -13,7 +15,6 @@ import app.dinle.data.BookRepository
 import app.dinle.data.ChapterTextCache
 import app.dinle.data.ContentHashBackfill
 import app.dinle.data.CoverSeedStore
-import app.dinle.data.AccentPalette
 import app.dinle.data.AppTheme
 import app.dinle.data.ModelRepository
 import app.dinle.data.PositionRepository
@@ -29,6 +30,7 @@ import app.dinle.data.repository.BookmarkRepository
 import app.dinle.data.repository.PronunciationRepository
 import app.dinle.data.repository.ReadingStatsRepository
 import app.dinle.data.repository.ShelfRepository
+import app.dinle.domain.library.nowBook
 import app.dinle.fonts.CustomFontRepository
 import app.dinle.fonts.CustomFontValidator
 import app.dinle.fonts.TypefaceProbe
@@ -53,14 +55,20 @@ import app.dinle.tts.EngineManager
 import app.dinle.tts.EspeakPhonemizer
 import app.dinle.tts.MemoryGuard
 import app.dinle.tts.SpeechPreview
+import app.dinle.ui.common.generatedCoverSeed
+import app.dinle.ui.theme.orAfter
+import app.dinle.ui.theme.screenSeed
+import app.dinle.ui.theme.seed
 import java.io.File
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -91,10 +99,25 @@ class AppContainer(context: Context) {
         settingsRepository.settings.map { it.appTheme }.distinctUntilChanged().stateIn(appScope, SharingStarted.Eagerly, null)
     }
 
-    /** v1.6.1: the accent palette, null until DataStore's first read and kept hot for the same reason as [appTheme]. */
-    val accentPalette: StateFlow<AccentPalette?> by lazy {
-        settingsRepository.settings.map { it.accentPalette }.distinctUntilChanged().stateIn(appScope, SharingStarted.Eagerly, null)
+    /**
+     * v1.9.0 spec §4.3: the colour the app is drawn in, null until it is known. Kept hot for the same reason as [appTheme].
+     * It waits for the library, so that a cold start does not flash another colour first, but not for long.
+     */
+    val screenSeed: StateFlow<CoverSeed?> by lazy {
+        val book = combine(
+            bookRepository.observeLibrary(flowOf(emptyMap())),
+            positionRepository.observeAll(),
+            playback.state,
+        ) { library, saved, player -> nowBook(library, saved, player)?.book }
+        screenSeed(settingsRepository.settings, book, ::seedOf)
+            .orAfter(SCREEN_SEED_WAIT_MS) { settingsRepository.settings.first().accentPalette.seed }
+            .stateIn(appScope, SharingStarted.Eagerly, null)
     }
+
+    /** The colour of [book]'s cover, or of the one the app draws for a book without. */
+    suspend fun seedOf(book: Book): CoverSeed =
+        coverSeedStore.seedFor(book.id) ?: generatedCoverSeed(book.title, book.author.orEmpty())
+
     /** v1.4 spec §4.2: imported reader fonts; the import staging lives in the cache, emptied by DinleApp at start. */
     val customFontRepository: CustomFontRepository by lazy {
         CustomFontRepository(
@@ -293,6 +316,9 @@ class AppContainer(context: Context) {
     }
 
     private companion object {
+        /** How long a cold start stays blank for the book's colour. */
+        const val SCREEN_SEED_WAIT_MS = 700L
+
         val CAST_BUSY: Set<PlaybackStatus> = setOf(PlaybackStatus.PREPARING, PlaybackStatus.BUFFERING, PlaybackStatus.PLAYING)
     }
 }

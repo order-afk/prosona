@@ -62,6 +62,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
@@ -112,6 +113,7 @@ import app.dinle.core.model.Book
 import app.dinle.core.model.BookId
 import app.dinle.core.model.ChapterText
 import app.dinle.core.model.TextSegment
+import app.dinle.data.ColorSource
 import app.dinle.data.PageFlipMode
 import app.dinle.data.db.BookmarkKind
 import app.dinle.fonts.resolveReaderFont
@@ -136,6 +138,7 @@ import app.dinle.ui.theme.DurationMedium
 import app.dinle.ui.theme.DurationShort
 import app.dinle.ui.theme.EmphasizedEasing
 import app.dinle.ui.theme.LocalAppPalette
+import app.dinle.ui.theme.LocalBookSeed
 import app.dinle.ui.theme.LocalPalette
 import app.dinle.ui.theme.Palette
 import app.dinle.ui.theme.TABULAR_NUMS
@@ -202,7 +205,13 @@ fun ReaderScreen(
     // v1.4 §5: the reader window's own brightness; restored to the system's when the reader leaves.
     val brightnessHold = remember { ManualHold() }
     ReaderWindowBrightness(settings, palette, brightnessHold)
-    DinleTheme(palette) {
+    // v1.9.0 spec §4.3: the reader has its own book's colour, whichever book the rest of the app shows.
+    val book = vm.state.collectAsStateWithLifecycle().value.book
+    val appSeed = LocalBookSeed.current
+    val seed by produceState(appSeed, appSeed, book?.id, book?.coverPath, settings.colorSource) {
+        value = if (book != null && settings.colorSource == ColorSource.COVER) container.seedOf(book) else appSeed
+    }
+    DinleTheme(palette, seed) {
         ReaderContent(container, vm, brightnessHold, onBack, onOpenModels)
     }
 }
@@ -816,7 +825,7 @@ private fun ChapterList(
     overlay: PageOverlay?,
 ) {
     val listState = rememberLazyListState()
-    // Book-derived titles are set in Literata too: they get the same shaping as the body (N8).
+    // Book-derived titles get the same shaping as the body (N8).
     val shaping = rememberReaderTextShaping(book.language)
     // Cached per visible block (§3.1 viewport anchor); entries leave with their items.
     val layouts = remember { mutableStateMapOf<Int, TextLayoutResult>() }

@@ -13,6 +13,7 @@ import app.dinle.core.tts.EngineKind
 import app.dinle.data.AccentPalette
 import app.dinle.data.AppLanguage
 import app.dinle.data.AppTheme
+import app.dinle.data.ColorSource
 import app.dinle.data.InstalledModel
 import app.dinle.data.ModelRepository
 import app.dinle.data.ReaderTheme
@@ -168,8 +169,11 @@ class SettingsViewModel(
     /** v1.5.2 §2.5: the whole app (and AUTO reader books) re-themes as soon as DataStore emits. */
     fun setAppTheme(theme: AppTheme) = update { it.copy(appTheme = theme) }
 
-    /** v1.6.1: like the app theme, the new accent shows everywhere on DataStore's next emission. */
-    fun setAccentPalette(accent: AccentPalette) = update { it.copy(accentPalette = accent) }
+    /** v1.9.0: the screen takes its colour from the open book. */
+    fun setColorFromCover() = update { it.copy(colorSource = ColorSource.COVER) }
+
+    /** v1.6.1: like the app theme, the new colour shows everywhere on DataStore's next emission. */
+    fun setAccentPalette(accent: AccentPalette) = update { it.copy(accentPalette = accent, colorSource = ColorSource.ACCENT) }
 
     private fun update(transform: (Settings) -> Settings) {
         viewModelScope.launch { repository.update(transform) }

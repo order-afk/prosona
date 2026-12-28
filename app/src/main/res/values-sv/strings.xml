@@ -142,8 +142,10 @@
     <string name="app_theme_night">Natt</string>
     <string name="app_theme_amoled">AMOLED</string>
     <!-- v1.6.1: the accent palette, picked under App theme. -->
-    <string name="settings_app_theme_value">%1$s · %2$s</string>
-    <string name="settings_accent_color">Accentfärg</string>
+    <string name="settings_color">Färg</string>
+    <string name="color_from_cover">Från bokens omslag</string>
+    <string name="color_from_cover_help">Skärmen får samma färg som den öppna boken.</string>
+    <string name="color_fixed">Alltid samma färg</string>
     <string name="accent_terracotta">Terrakotta</string>
     <string name="accent_slate_blue">Indigo</string>
     <string name="accent_forest_green">Gran</string>
@@ -152,7 +154,6 @@
     <string name="accent_muted_teal">Petrol</string>
     <string name="accent_dusty_plum">Plommon</string>
     <string name="accent_graphite_ink">Grafit</string>
-    <string name="cd_accent_color">Accentfärg: %1$s</string>
     <string name="settings_follow">Följ rösten</string>
     <string name="settings_follow_help">Rulla med rösten när en bok öppnas.</string>
     <string name="settings_pause">Paus mellan meningar</string>

@@ -1,7 +1,7 @@
 # Prosona v1.9.0: Cover Colour and Easy View
 
 **Target version:** `v1.9.0`. The release waits for this work (Emir, 2026-12-28).
-**Status:** the look is approved by Emir (2026-12-28); phase 1 of §9 is built.
+**Status:** the look is approved by Emir (2026-12-28); phases 1 and 2 of §9 are built.
 **Scope:** a new look for every main screen, in which the screen takes its colour from the open book's cover, and an
 optional second layout, Easy view, with very large buttons and little text.
 
@@ -40,7 +40,7 @@ the app today loses a feature.
 - No new library. Colour extraction is our own pure Kotlin in `:core`.
 - Playback, segmentation, positions and the reader's highlight timing do not change. Only drawing does.
 - The reader's four page themes (Paper, Sepia, Night, Black) keep their colours. The cover colour only reaches the
-  highlight, the progress line and the play button there.
+  highlight, the buttons and the progress line there. **Auto**, which follows the app, gets the app's new plain pages.
 - Transport and audio progress stay left to right in every language (`MediaDirection`).
 
 ## 3. Approaches considered
@@ -83,6 +83,12 @@ Input: the cover scaled to 48 × 72 pixels. Work in OKLCH (L 0..1, C, hue in deg
 - `accent`: from `L 0.60, C = min(C, 0.13)`, lightened to 7:1 on `#15161A`. `tint`: `L 0.27, C ≤ 0.05`. Highlight:
   `L 0.36, C ≤ 0.08`.
 
+**The page.** The app itself has two plain pages, white (`#FFFFFF`, ink `#14171F`) and near-black (`#15161A`, ink
+`#F1F2F5`); AMOLED stays pure black. The numbers above are for those two. On the reader's own papers the flood is the same;
+`accent` keeps its contrast against that page, and `tint` and highlight keep their distance from it: 0.07 of L below a light
+page, 0.07 and 0.16 above a dark one, with a floor of 0.24 and 0.31 on pure black. The sentence that is tapped, not read,
+is a plain grey, so the two never look alike.
+
 **Both:** secondary text on the flood is the flood's text colour mixed 30% towards the flood, less when that would fall
 under 5:1. The unfilled part of a bar is the flood mixed 28% towards its text colour. Out-of-gamut colours lose chroma
 in steps of 0.004.
@@ -117,7 +123,10 @@ Standard Ebooks. Text on the flood never fell under 7:1, and no other text pair 
 - **Settings → Colour:** *From the book's cover* (default) or one fixed accent, with the eight names of today. Someone
   who has picked an accent other than Terracotta keeps it *(call)*. Terracotta itself says nothing: `write(...)` stores
   the accent with every settings change, so most people have it stored without having chosen it. On new installs the
-  accent behind "no book yet" is Indigo instead of Terracotta *(call)*.
+  accent behind "no book yet" is Indigo instead of Terracotta *(call)*. Picking one of the eight is what fixes the colour;
+  there is no second switch. The eight go through the rule of §4.1 like a cover does.
+- The reader shows its own book's colour, whichever book the rest of the app shows.
+- A cold start waits for the book's colour, at most 0.7 s, so that no other colour flashes first.
 
 ## 5. Full view
 
@@ -194,7 +203,8 @@ choice retired in v1.7.1.
 | Easy view text size | as today's reader size | large | nullable, additive |
 
 `write(...)` must leave "not chosen" out of the store instead of writing a default, or first launch never asks. Older
-backups keep their bytes and hash. An unknown value reads as the default.
+backups keep their bytes and hash. An unknown value reads as the default. A backup without any colour (v1.3 to v1.6.0)
+leaves this phone's choice alone; it used to bring Terracotta back, the only look those versions had, which is gone.
 
 ## 9. Phases
 

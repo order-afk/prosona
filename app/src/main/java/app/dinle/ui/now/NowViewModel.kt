@@ -17,6 +17,8 @@ import app.dinle.data.repository.LibraryBook
 import app.dinle.data.repository.ReadingStatsRepository
 import app.dinle.domain.library.BookProgress
 import app.dinle.domain.library.ShelfStatus
+import app.dinle.domain.library.holds
+import app.dinle.domain.library.nowBook
 import app.dinle.domain.stats.RemainingTimeEstimator
 import app.dinle.domain.stats.StreakSummary
 import app.dinle.importer.EpubImporter
@@ -72,6 +74,7 @@ class NowViewModel(
 
     val state: StateFlow<NowUiState> = combine(desk, goal, goalMinutes, chrome) { content, g, minutes, (busy, msg, hasVoices) ->
         NowUiState(
+            loaded = true,
             hero = content.hero,
             goal = g,
             desk = content.desk,
@@ -118,14 +121,10 @@ class NowViewModel(
         player: PlaybackState,
         rate: Float,
     ): DeskContent {
-        val held = player.bookId?.takeIf { player.status in HELD }?.let { id -> library.firstOrNull { it.book.id == id } }
-        val lastTouched = { item: LibraryBook -> saved[item.book.id]?.updatedAtMillis ?: Long.MIN_VALUE }
-        val withPosition = library.filter { saved[it.book.id] != null }
-        val heroBook = held
-            ?: withPosition.filter { it.status == ShelfStatus.READING }.maxByOrNull(lastTouched)
-            ?: withPosition.maxByOrNull(lastTouched)
-        val hero = heroBook?.let { heroItem(it, saved[it.book.id], if (it === held) player.status else null, rate) }
+        val heroBook = nowBook(library, saved, player)
+        val hero = heroBook?.let { heroItem(it, saved[it.book.id], player.status.takeIf { _ -> player.holds(it.book.id) }, rate) }
 
+        val lastTouched = { item: LibraryBook -> saved[item.book.id]?.updatedAtMillis ?: Long.MIN_VALUE }
         val others = library.filter { it.book.id != heroBook?.book?.id }
         val reading = others.filter { it.status == ShelfStatus.READING }.sortedByDescending(lastTouched)
         val unread = others.filter { it.status == ShelfStatus.UNREAD }.sortedByDescending { it.addedAtMillis }
@@ -168,13 +167,5 @@ class NowViewModel(
 
     private companion object {
         const val DESK_SIZE = 3
-
-        /** Statuses in which the player still holds a book (active or paused). */
-        val HELD: Set<PlaybackStatus> = setOf(
-            PlaybackStatus.PREPARING,
-            PlaybackStatus.PLAYING,
-            PlaybackStatus.BUFFERING,
-            PlaybackStatus.PAUSED,
-        )
     }
 }

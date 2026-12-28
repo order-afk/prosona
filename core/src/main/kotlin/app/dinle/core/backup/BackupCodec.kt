@@ -31,6 +31,8 @@ sealed interface BackupDecodeResult {
  *
  * v1.7 adds `preferences.prosodyPreset` and `preferences.defaultVoiceCastMode` (strings) under the same rule, after
  * `accentPalette`: a v1.3–v1.6.2 file keeps its exact bytes and payloadSha256.
+ *
+ * v1.9.0 adds `preferences.colorSource` (a string) under the same rule, after `defaultVoiceCastMode`.
  */
 object BackupCodec {
 
@@ -219,6 +221,7 @@ object BackupCodec {
             p.accentPalette?.let { "accentPalette" to str(it) },
             p.prosodyPreset?.let { "prosodyPreset" to str(it) },
             p.defaultVoiceCastMode?.let { "defaultVoiceCastMode" to str(it) },
+            p.colorSource?.let { "colorSource" to str(it) },
         )
         return if (later.isEmpty()) v13 else JsonObject(v13.fields + later)
     }
@@ -395,6 +398,7 @@ object BackupCodec {
         accentPalette = p.stringOrNull("accentPalette"),
         prosodyPreset = p.stringOrNull("prosodyPreset"),
         defaultVoiceCastMode = p.stringOrNull("defaultVoiceCastMode"),
+        colorSource = p.stringOrNull("colorSource"),
     )
 
     private fun readerPreferences(p: Reader): BackupReaderPreferences = BackupReaderPreferences(

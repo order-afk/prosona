@@ -142,8 +142,10 @@
     <string name="app_theme_night">Noć</string>
     <string name="app_theme_amoled">AMOLED</string>
     <!-- v1.6.1: the accent palette, picked under App theme. -->
-    <string name="settings_app_theme_value">%1$s · %2$s</string>
-    <string name="settings_accent_color">Boja naglaska</string>
+    <string name="settings_color">Boja</string>
+    <string name="color_from_cover">S naslovnice knjige</string>
+    <string name="color_from_cover_help">Zaslon preuzima boju otvorene knjige.</string>
+    <string name="color_fixed">Uvijek ista boja</string>
     <string name="accent_terracotta">Terakota</string>
     <string name="accent_slate_blue">Indigo</string>
     <string name="accent_forest_green">Bor</string>
@@ -152,7 +154,6 @@
     <string name="accent_muted_teal">Tirkizna</string>
     <string name="accent_dusty_plum">Šljiva</string>
     <string name="accent_graphite_ink">Grafitna</string>
-    <string name="cd_accent_color">Boja naglaska: %1$s</string>
     <string name="settings_follow">Prati glas</string>
     <string name="settings_follow_help">Kad se knjiga otvori, tekst se pomiče zajedno s glasom.</string>
     <string name="settings_pause">Stanka između rečenica</string>

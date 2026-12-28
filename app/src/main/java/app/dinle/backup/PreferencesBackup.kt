@@ -8,6 +8,7 @@ import app.dinle.core.prosody.ProsodyPreset
 import app.dinle.core.tts.EngineKind
 import app.dinle.data.AccentPalette
 import app.dinle.data.AppTheme
+import app.dinle.data.ColorSource
 import app.dinle.data.GovernorMode
 import app.dinle.data.LibraryViewMode
 import app.dinle.data.PageFlipMode
@@ -21,9 +22,8 @@ import app.dinle.ui.reader.ReaderBrightness
 /**
  * Settings ↔ the backup's device-independent preferences (plan §2). Model ids and the app language stay on the phone:
  * voices are not in a backup, and the language belongs to the device. Restoring is forgiving: an unknown enum name or
- * an out-of-range number leaves that setting as it is instead of failing the restore. The exceptions are the app
- * theme (v1.5.2 §2.6): an unknown name there resets it to SYSTEM, see [restoredAppTheme]; and the accent (v1.6.1),
- * which a missing or unknown name resets to TERRACOTTA, see [restoredAccentPalette].
+ * an out-of-range number leaves that setting as it is instead of failing the restore. The exception is the app theme
+ * (v1.5.2 §2.6): an unknown name there resets it to SYSTEM, see [restoredAppTheme].
  *
  * A4 adds the Rhythm preset and the default narration (Sona / Persona) under the forgiving rule: a missing or unknown
  * name keeps this phone's value. A restored narration default is written by SettingsRepository.update, which also marks
@@ -57,6 +57,7 @@ object PreferencesBackup {
         ),
         appTheme = s.appTheme.name,
         accentPalette = s.accentPalette.name,
+        colorSource = s.colorSource.name,
         prosodyPreset = s.prosodyPreset.name,
         defaultVoiceCastMode = s.defaultVoiceCastMode.name,
     )
@@ -77,7 +78,9 @@ object PreferencesBackup {
         p.libraryViewMode?.let { name -> LibraryViewMode.entries.firstOrNull { it.name == name } }?.let { s = s.copy(libraryViewMode = it) }
         p.engine?.let { name -> EngineKind.entries.firstOrNull { it.name == name } }?.let { s = s.copy(engine = it) }
         p.appTheme?.let { s = s.copy(appTheme = restoredAppTheme(it)) }
-        s = s.copy(accentPalette = restoredAccentPalette(p.accentPalette))
+        val accent = AccentPalette.entries.firstOrNull { it.name == p.accentPalette }
+        val source = ColorSource.entries.firstOrNull { it.name == p.colorSource } ?: accent?.let(ColorSource::beforeV190)
+        s = s.copy(accentPalette = accent ?: s.accentPalette, colorSource = source ?: s.colorSource)
         p.prosodyPreset?.let { name -> ProsodyPreset.entries.firstOrNull { it.name == name } }?.let { s = s.copy(prosodyPreset = it) }
         // INHERIT is a per-book choice, never a global default (SettingsViewModel refuses it too).
         p.defaultVoiceCastMode
@@ -95,14 +98,6 @@ object PreferencesBackup {
      * name this build does not know (a later version's theme) becomes SYSTEM, the theme every phone can show.
      */
     fun restoredAppTheme(name: String): AppTheme = AppTheme.entries.firstOrNull { it.name == name } ?: AppTheme.SYSTEM
-
-    /**
-     * v1.6.1. Every build that wrote a backup without the key (v1.3–v1.6.0) had only the terracotta accent, so a
-     * missing name restores the look the backup was made with, TERRACOTTA, rather than keeping this phone's. A name
-     * this build does not know (a later version's accent) becomes TERRACOTTA too.
-     */
-    fun restoredAccentPalette(name: String?): AccentPalette =
-        AccentPalette.entries.firstOrNull { it.name == name } ?: AccentPalette.TERRACOTTA
 
     /** v1.4 spec §6: the reader settings that travel. The strip's expanded state is a layout detail and stays here. */
     fun toReaderBackup(s: Settings): BackupReaderPreferences = BackupReaderPreferences(

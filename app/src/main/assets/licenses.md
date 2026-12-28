@@ -239,6 +239,14 @@ DISCLAIMER
 
 THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.
 
+## Hanken Grotesk 3.013
+
+Copyright 2021 The Hanken Grotesk Project Authors (https://github.com/marcologous/hanken-grotesk)
+
+License: SIL Open Font License 1.1, copied above. No Reserved Font Name.
+
+Bundled unmodified from Google Fonts (ofl/hankengrotesk): the upright variable font. Prosona's own screens are set in it. Weights are picked at runtime on the font's wght axis; the file is not changed.
+
 ## Fonts added in version 1.4
 
 The reader offers thirteen more font families. Each bundled one is licensed under the SIL Open Font License, Version 1.1; the full text is copied once, under Literata above, and is also available with a FAQ at: http://scripts.sil.org/OFL

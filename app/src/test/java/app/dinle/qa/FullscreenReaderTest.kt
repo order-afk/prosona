@@ -34,7 +34,6 @@ import app.dinle.MainActivity
 import app.dinle.R
 import app.dinle.core.model.Book
 import app.dinle.core.model.BookId
-import app.dinle.data.AccentPalette
 import app.dinle.data.AppLanguage
 import app.dinle.data.AppTheme
 import app.dinle.data.PageFlipMode
@@ -47,6 +46,7 @@ import app.dinle.ui.reader.ReaderMode
 import app.dinle.ui.reader.ReaderScreen
 import app.dinle.ui.reader.ReaderViewModel
 import app.dinle.ui.theme.DinleTheme
+import app.dinle.ui.theme.NO_BOOK_SEED
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -402,7 +402,7 @@ class FullscreenReaderTest {
             lateinit var reader: Reader
             scenario.onActivity { activity ->
                 activity.setContent {
-                    DinleTheme(AppTheme.PAPER, AccentPalette.TERRACOTTA) { ReaderScreen(app.container, book.id, onBack = {}, onOpenModels = {}) }
+                    DinleTheme(AppTheme.PAPER, NO_BOOK_SEED) { ReaderScreen(app.container, book.id, onBack = {}, onOpenModels = {}) }
                 }
             }
             compose.waitForIdle()

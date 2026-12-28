@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
@@ -24,6 +23,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -33,9 +33,6 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
@@ -46,9 +43,10 @@ import app.dinle.data.ReaderTheme
 import app.dinle.ui.theme.Literata
 import app.dinle.ui.theme.LocalPalette
 import app.dinle.ui.theme.Palette
+import app.dinle.ui.theme.bookColorsFor
 import app.dinle.ui.theme.colorSchemeFor
 import app.dinle.ui.theme.resolve
-import app.dinle.ui.theme.tones
+import app.dinle.ui.theme.seed
 
 /**
  * The five reader themes as radio swatches (spec §10.5), in the reader's sheet and in Settings. The row scrolls, and
@@ -105,19 +103,19 @@ private fun Swatch(theme: ReaderTheme, selected: Boolean, onClick: () -> Unit) {
 @Composable
 private fun SwatchCircle(theme: ReaderTheme) {
     if (theme == ReaderTheme.AUTO) {
-        // Two halves: Paper on the start side, Night on the end side.
-        val paper = colorSchemeFor(Palette.PAPER).surface
-        val night = colorSchemeFor(Palette.NIGHT).surface
+        // Two halves, the app's light page on the start side and its dark one on the end side.
+        val day = colorSchemeFor(Palette.LIGHT).surface
+        val night = colorSchemeFor(Palette.DARK).surface
         val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
         Canvas(Modifier.size(48.dp)) {
-            val start = if (rtl) night else paper
-            val end = if (rtl) paper else night
+            val start = if (rtl) night else day
+            val end = if (rtl) day else night
             drawArc(start, 90f, 180f, useCenter = true, topLeft = Offset.Zero, size = Size(size.width, size.height))
             drawArc(end, 270f, 180f, useCenter = true, topLeft = Offset.Zero, size = Size(size.width, size.height))
         }
     } else {
         // Only AUTO depends on the app palette, and AUTO is drawn above; any palette works for the rest.
-        val scheme = colorSchemeFor(theme.resolve(app = Palette.PAPER))
+        val scheme = colorSchemeFor(theme.resolve(app = Palette.LIGHT))
         Surface(shape = CircleShape, color = scheme.surface, modifier = Modifier.size(48.dp)) {
             Box(contentAlignment = Alignment.Center) {
                 // "Aa" is a visual type sample, not a word: the one literal the spec allows here.
@@ -138,11 +136,11 @@ private val ReaderTheme.label: Int
     }
 
 /**
- * v1.6.1: the eight accents as radio swatches, wrapping onto a second row rather than scrolling so all are seen at
- * once. Each dot shows the tone the current surface uses (light on Paper and Sepia, dark on Night and AMOLED).
+ * v1.6.1: the eight fixed colours as radio swatches ([selected] null: none of them), wrapping onto a second row rather than scrolling so all are seen at
+ * once. A name is never broken: a wide one widens its swatch, as in [ThemeSwatches].
  */
 @Composable
-fun AccentSwatches(selected: AccentPalette, onSelect: (AccentPalette) -> Unit, modifier: Modifier = Modifier) {
+fun AccentSwatches(selected: AccentPalette?, onSelect: (AccentPalette) -> Unit, modifier: Modifier = Modifier) {
     FlowRow(
         modifier.selectableGroup(),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -157,16 +155,14 @@ fun AccentSwatches(selected: AccentPalette, onSelect: (AccentPalette) -> Unit, m
 @Composable
 private fun AccentSwatch(accent: AccentPalette, selected: Boolean, onClick: () -> Unit) {
     val scheme = MaterialTheme.colorScheme
-    val light = LocalPalette.current.isLight
-    val tones = accent.tones()
-    val dot = if (light) tones.light else tones.dark
-    val name = stringResource(accent.label)
-    val description = stringResource(R.string.cd_accent_color, name)
+    val palette = LocalPalette.current
+    val colors = remember(accent, palette) { bookColorsFor(accent.seed, palette) }
+    // The dark floods are too deep to be told apart as dots, so there it is the colour of buttons and bars.
+    val (dot, mark) = if (palette.isLight) colors.flood to colors.onFlood else colors.accent to scheme.surface
     Column(
         Modifier
-            .width(64.dp)
+            .widthIn(min = 64.dp)
             .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
-            .semantics { contentDescription = description }
             .padding(vertical = 4.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
@@ -174,20 +170,21 @@ private fun AccentSwatch(accent: AccentPalette, selected: Boolean, onClick: () -
             Box(Modifier.size(36.dp).background(dot, CircleShape))
             if (selected) {
                 Box(Modifier.size(46.dp).border(2.dp, scheme.onSurface, CircleShape))
-                // Light tones are deep and dark tones are pale, so the mark takes the opposite end of the scale.
                 Icon(
                     painterResource(R.drawable.ic_check),
                     contentDescription = null,
-                    tint = if (light) Color.White else Color(0xFF1A1714),
+                    tint = mark,
                     modifier = Modifier.size(20.dp),
                 )
             }
         }
         Text(
-            name,
+            stringResource(accent.label),
             style = MaterialTheme.typography.labelMedium,
             textAlign = TextAlign.Center,
-            modifier = Modifier.padding(top = 2.dp).clearAndSetSemantics {},
+            softWrap = false,
+            maxLines = 1,
+            modifier = Modifier.padding(top = 2.dp),
         )
     }
 }

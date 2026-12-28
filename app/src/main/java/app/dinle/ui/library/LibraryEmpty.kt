@@ -16,6 +16,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
@@ -25,15 +26,18 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import app.dinle.R
-import app.dinle.ui.common.COVER_CLOTHS
+import app.dinle.ui.common.COVER_SEEDS
 import app.dinle.ui.theme.CoverShape
+import app.dinle.ui.theme.Palette
+import app.dinle.ui.theme.bookColorsFor
 
 /** No books at all: an invitation to import the first EPUB. */
 @Composable
 fun EmptyShelf(importing: Boolean, onAdd: () -> Unit) {
     Box(Modifier.fillMaxWidth().padding(top = 48.dp), contentAlignment = Alignment.TopCenter) {
         Column(Modifier.widthIn(max = 360.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            // Three plain cloths leaning on each other: decoration only.
+            // Three plain books leaning on each other: decoration only.
+            val blocks = remember { COVER_SEEDS.take(3).map { bookColorsFor(it, Palette.LIGHT).flood } }
             Box(Modifier.size(width = 120.dp, height = 84.dp).clearAndSetSemantics {}, contentAlignment = Alignment.Center) {
                 listOf(-6f to -24.dp, 0f to 0.dp, 6f to 24.dp).forEachIndexed { i, (angle, dx) ->
                     Box(
@@ -42,7 +46,7 @@ fun EmptyShelf(importing: Boolean, onAdd: () -> Unit) {
                             .absoluteOffset(x = dx)
                             .size(width = 48.dp, height = 72.dp)
                             .rotate(angle)
-                            .background(COVER_CLOTHS[i], CoverShape),
+                            .background(blocks[i], CoverShape),
                     )
                 }
             }

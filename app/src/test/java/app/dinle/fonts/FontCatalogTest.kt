@@ -52,11 +52,12 @@ class FontCatalogTest {
     }
 
     @Test
-    fun everyBundledFontButLiterataIsReferencedByTheCatalog() {
+    fun everyBundledFontButLiterataAndTheInterfacesIsReferencedByTheCatalog() {
         // Gradle runs unit tests with the module directory as the working directory.
         val fontDir = File("src/main/res/font")
         val source = File("src/main/java/app/dinle/fonts/FontCatalog.kt").readText()
-        val names = fontDir.listFiles().orEmpty().map { it.nameWithoutExtension }.filterNot { it.startsWith("literata_") }
+        val names = fontDir.listFiles().orEmpty().map { it.nameWithoutExtension }
+            .filterNot { it.startsWith("literata_") || it.startsWith("hanken_grotesk_") }
         assertEquals(36, names.size)
         // \b: "noto_sans_bold_italic" must not count as a use of "noto_sans_bold".
         val unused = names.filterNot { Regex("""R\.font\.$it\b""").containsMatchIn(source) }

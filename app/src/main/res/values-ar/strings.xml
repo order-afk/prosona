@@ -144,8 +144,10 @@
     <string name="app_theme_night">ليلي</string>
     <string name="app_theme_amoled">AMOLED</string>
     <!-- v1.6.1: the accent palette, picked under App theme. -->
-    <string name="settings_app_theme_value">%1$s · %2$s</string>
-    <string name="settings_accent_color">اللون المميز</string>
+    <string name="settings_color">اللون</string>
+    <string name="color_from_cover">من غلاف الكتاب</string>
+    <string name="color_from_cover_help">تأخذ الشاشة لون الكتاب المفتوح.</string>
+    <string name="color_fixed">لون واحد دائمًا</string>
     <string name="accent_terracotta">طيني</string>
     <string name="accent_slate_blue">نيلي</string>
     <string name="accent_forest_green">صنوبري</string>
@@ -154,7 +156,6 @@
     <string name="accent_muted_teal">فيروزي</string>
     <string name="accent_dusty_plum">برقوقي</string>
     <string name="accent_graphite_ink">فحمي</string>
-    <string name="cd_accent_color">اللون المميز: %1$s</string>
     <string name="settings_follow">متابعة الصوت</string>
     <string name="settings_follow_help">تتحرك الصفحة مع الصوت عند فتح الكتاب.</string>
     <string name="settings_pause">الوقفة بين الجمل</string>

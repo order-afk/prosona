@@ -82,6 +82,16 @@ class CoverSeedTest {
     }
 
     @Test
+    fun `one fixed colour is a seed too`() {
+        // Terracotta: oklch(0.503 0.124 41). Graphite is a grey whatever its trace of warmth.
+        val terracotta = CoverSeed.ofColor(0xFF9D4725.toInt())
+        assertEquals(0.503, terracotta.lightness, 0.001)
+        assertEquals(0.124, terracotta.chroma, 0.001)
+        assertEquals(40.97, terracotta.hue, 0.1)
+        assertTrue(CoverSeed.ofColor(0xFF4A4642.toInt()).isGrey)
+    }
+
+    @Test
     fun `a written seed reads back the same`() {
         val seed = CoverSeed.of(cover(0xFF3D6799 to 100))
         assertEquals(seed, CoverSeed.decode(seed.encode(coverBytes = 41_203), coverBytes = 41_203))
