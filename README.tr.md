@@ -64,17 +64,19 @@ Prosona'nın içinde kitap bulunmaz. DRM'siz EPUB dosyalarınızı ve metin içe
   </tr>
 </table>
 
-Aşağıdakilerin hepsi v1.8.1'de var. Son sütun, özelliğin nerede bittiğini söyler.
+Aşağıdakilerin hepsi v1.9.0'da var. Son sütun, özelliğin nerede bittiğini söyler.
 
 | Özellik | Ne yapar | Sınırlar |
 |---|---|---|
 | **Kitaplar** | EPUB ve PDF dosyalarını içindekiler tablosuyla açar | DRM'li dosyalar ve taranmış PDF'ler açılmaz |
+| **Kitap ekleme** | Birden çok dosyayı birlikte ekler; bağladığınız klasördeki yeni kitapları da Şimdi eşitle ile alır | Tek klasör; eşitleme yalnızca ekler. Android, İndirilenler'in kendisine izin vermez ama içindeki bir klasör olur |
 | **22 dil** | Arayüz ve kitaplar: Türkçe, İngilizce, İspanyolca, Almanca, Fransızca, İtalyanca, Portekizce, Rumence, Felemenkçe, İsveççe, Danca, Fince, Lehçe, Çekçe, Macarca, Hırvatça, Ukraynaca, Rusça, Endonezce, Vietnamca, Hintçe ve Arapça | |
 | **Sağdan sola** | Arapça kitaplar, menüler, sayfa çevirme ve PDF'ler sağdan sola akar | |
 | **TalkBack** | Denetimler etiketlidir ve iki yönde de doğru sırayla okunur; etiketler %200 yazı boyutunda bölünmez | Prosona bir kitap okuyucudur, ekran okuyucu değildir |
 | **Yazı tipleri** | 40 gömülü font dosyası ve telefonun Roboto'suyla 14 yazı tipi; aralarında Atkinson Hyperlegible ve OpenDyslexic var. Kendi `.ttf` ya da `.otf` dosyanızı da ekleyebilirsiniz | Dosya başına 15 MB. Hintçe ve Arapçada telefonun fontu kullanılır |
 | **Temalar** | Uygulama: Sistem, Kâğıt, Gece, AMOLED ve sekiz vurgu rengi. Okuyucu: Otomatik, Kâğıt, Sepya, Gece, Siyah | |
 | **Dinle, Takip, Oku** | Dinlemek için kapak görünümü, sesi izleyen metin ya da ses denetimi olmayan sayfa | |
+| **Tam ekran** | Takip ve Oku'da metin ekranı kaplar; bir dokunuş denetimleri metni kaydırmadan açıp kapatır | |
 | **Arka planda oynatma** | Ekran kapalıyken sürer; bildirimden, kilit ekranından ve Bluetooth'tan yönetilir | |
 | **Anında susma** | Atlama, Durdur ve uyku zamanlayıcısı sesi anında keser. Zamanlayıcı 5–60 dakikaya ya da bölüm sonuna kurulur | |
 | **Tempo** | 0,8× ile 1,5× arası hız; Sakin, Doğal ya da Akıcı ritim | |

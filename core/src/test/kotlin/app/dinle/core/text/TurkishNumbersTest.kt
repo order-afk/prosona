@@ -31,4 +31,24 @@ class TurkishNumbersTest {
 
     @Test
     fun thousandsDotsAreNotATime() = assertEquals("on iki bin beş yüz", TurkishNumbers.normalize("12.500"))
+
+    @Test
+    fun dortSoftensBeforeAVowelSuffix() {
+        assertEquals("dörde", TurkishNumbers.normalize("4'e"))
+        assertEquals("dördü", TurkishNumbers.normalize("4'ü"))
+        assertEquals("dördüncü", TurkishNumbers.normalize("4'üncü"))
+        assertEquals("bin dokuz yüz on dördün", TurkishNumbers.normalize("1914'ün"))
+        assertEquals("saat on yediyi yirmi dörde", TurkishNumbers.normalize("saat 17'yi 24'e"))
+        assertEquals("on sekiz otuz dörde", TurkishNumbers.normalize("18:34'e"))
+        assertEquals("yüzde dördü", TurkishNumbers.normalize("%4'ü"))
+        assertEquals("iki virgül dördü", TurkishNumbers.normalize("2,4'ü"))
+    }
+
+    @Test
+    fun dortStaysHardBeforeAConsonantOrAlone() {
+        assertEquals("bin dokuz yüz on dörtte", TurkishNumbers.normalize("1914'te"))
+        assertEquals("dörtlük", TurkishNumbers.normalize("4'lük"))
+        assertEquals("dört elma", TurkishNumbers.normalize("4 elma"))
+        assertEquals("kırkı", TurkishNumbers.normalize("40'ı"))
+    }
 }

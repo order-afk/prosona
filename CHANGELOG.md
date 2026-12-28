@@ -9,6 +9,8 @@ This file starts with v1.8.0. Earlier notes are in [`docs/releases`](docs/releas
 
 ## [Unreleased]
 
+## [1.9.0] - 2026-12-28
+
 ### Added
 
 - Import several books at once: pick any number of EPUB and PDF files. A bar shows how far it is and can stop it, and a
@@ -21,10 +23,14 @@ This file starts with v1.8.0. Earlier notes are in [`docs/releases`](docs/releas
 - The reader is full screen: in Read and Sync the text fills the display, and a tap shows or hides the controls together
   with the clock and battery. The text never moves when they do.
 - In Sync with scrolling, a tap no longer selects a sentence. Long-press it for "Listen from here", bookmarks and quotes.
+- With automatic brightness on, the reader's slider shows the phone's own level, and it follows Android's brightness curve.
 
 ### Fixed
 
 - In landscape at large text sizes, the Sync controls no longer leave the text almost no room.
+- The brightness slider no longer jumps back under the finger, and phones that keep an app's brightness after it closes
+  (HyperOS 4) get their own level back when you leave a book.
+- Turkish numbers soften before a vowel suffix: "4'e" is read as "dörde" and "4'ü" as "dördü", not "dörte" and "dörtü".
 
 ## [1.8.1] - 2026-12-24
 
@@ -84,5 +90,6 @@ This file starts with v1.8.0. Earlier notes are in [`docs/releases`](docs/releas
 - Vulnerable build-time libraries (among them BouncyCastle, Guava and jose4j) are raised to fixed versions. They are not
   part of the app.
 
+[1.9.0]: https://github.com/order-afk/Prosona/compare/v1.8.1...v1.9.0
 [1.8.1]: https://github.com/order-afk/Prosona/compare/v1.8.0...v1.8.1
 [1.8.0]: https://github.com/order-afk/Prosona/compare/v1.7.1...v1.8.0

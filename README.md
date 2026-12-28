@@ -64,17 +64,19 @@ Prosona comes without books. It opens your own DRM-free EPUB files and PDFs that
   </tr>
 </table>
 
-Everything below is in v1.8.1. The last column says where a feature ends.
+Everything below is in v1.9.0. The last column says where a feature ends.
 
 | Feature | What it does | Limits |
 |---|---|---|
 | **Books** | Opens EPUB and PDF files, with their tables of contents | No DRM, no scanned PDFs |
+| **Adding books** | Several files at once, or a linked folder whose new books come in when you tap Sync now | One folder; sync only adds. Android does not allow Download itself, but a folder inside it works |
 | **22 languages** | The interface and the books: English, Turkish, Spanish, German, French, Italian, Portuguese, Romanian, Dutch, Swedish, Danish, Finnish, Polish, Czech, Hungarian, Croatian, Ukrainian, Russian, Indonesian, Vietnamese, Hindi and Arabic | |
 | **Right to left** | Arabic books, menus, page turns and PDFs run from right to left | |
 | **TalkBack** | Labelled controls, read in the right order in both directions; labels stay whole at 200% text size | Prosona is a reader, not a screen reader |
 | **Fonts** | 14 fonts from 40 embedded font files plus the phone's Roboto, among them Atkinson Hyperlegible and OpenDyslexic; import your own `.ttf` or `.otf` | 15 MB per file. Hindi and Arabic use the phone's font |
 | **Themes** | App: System, Paper, Night, AMOLED, with eight accent colours. Reader: Auto, Paper, Sepia, Night, Black | |
 | **Listen, Sync, Read** | A cover view for listening, text that follows the voice, or a page with no audio controls | |
+| **Full screen** | In Sync and Read the text fills the display; a tap shows or hides the controls without moving it | |
 | **Background playback** | Goes on with the screen off, with controls in the notification, on the lock screen and over Bluetooth | |
 | **Instant stop** | Skip, Stop and the sleep timer silence the voice at once. The timer runs 5 to 60 minutes or to the end of the chapter | |
 | **Pace** | 0.8× to 1.5×, with a Calm, Natural or Brisk rhythm | |

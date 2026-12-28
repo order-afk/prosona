@@ -1,0 +1,1 @@
+Čtení na celé obrazovce: v režimech Čtení a Sync text vyplní displej a klepnutí ukáže nebo skryje ovládání, aniž by se text posunul. Přidej více souborů EPUB a PDF najednou, nebo propoj složku a klepni na Synchronizovat pro nové knihy; nic se nikdy neodstraní. Podrž větu a poslouchej odsud, přidej záložku nebo citát. Jas se nastavuje lépe. Stále zcela offline.
