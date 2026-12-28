@@ -3,10 +3,12 @@ package app.dinle.core.text
 /**
  * Spells Turkish numbers (§3.2) so both engines say them identically. Piper's TR phonemizer and Supertonic
  * read raw digits differently, and neither knows TR thousands dots or the decimal comma.
- * An apostrophe suffix is appended as written: 1914'te → "bin dokuz yüz on dörtte".
+ * An apostrophe suffix is appended as written: 1914'te → "bin dokuz yüz on dörtte". Only "dört" changes before it, and
+ * only before a vowel: 4'e → "dörde".
  */
 object TurkishNumbers {
     private const val MAX_SPELLED: Long = 1_000_000_000_000L
+    private const val VOWELS = "aıoueiöü"
     private const val SUFFIX = "(?:'(\\p{L}+))?"
 
     private val ones = listOf("", "bir", "iki", "üç", "dört", "beş", "altı", "yedi", "sekiz", "dokuz")
@@ -32,12 +34,12 @@ object TurkishNumbers {
             val minutes = m.groupValues[2]
             val words = if (minutes == "00") cardinal(m.groupValues[1].toLong())
             else cardinal(m.groupValues[1].toLong()) + " " + fraction(minutes)
-            words + m.groupValues[3]
+            suffixed(words, m.groupValues[3])
         }
-        .replace(percent) { m -> "yüzde " + number(m.groupValues[1], m.groupValues[2]) + m.groupValues[3] }
-        .replace(decimal) { m -> number(m.groupValues[1], m.groupValues[2]) + m.groupValues[3] }
+        .replace(percent) { m -> "yüzde " + suffixed(number(m.groupValues[1], m.groupValues[2]), m.groupValues[3]) }
+        .replace(decimal) { m -> suffixed(number(m.groupValues[1], m.groupValues[2]), m.groupValues[3]) }
         .replace(ordinalMark) { m -> spell(m.groupValues[1], ordinal = true) }
-        .replace(integer) { m -> spell(m.groupValues[1], ordinal = false) + m.groupValues[2] }
+        .replace(integer) { m -> suffixed(spell(m.groupValues[1], ordinal = false), m.groupValues[2]) }
 
     fun cardinal(n: Long): String {
         require(n >= 0) { "negative: $n" }
@@ -72,15 +74,21 @@ object TurkishNumbers {
         return parts.filter { it.isNotEmpty() }.joinToString(" ")
     }
 
+    /** "dört" is the one number word whose last consonant softens (t→d) before a suffix that starts with a vowel. */
+    private fun suffixed(words: String, suffix: String): String {
+        val softens = words.endsWith("dört") && suffix.isNotEmpty() && suffix.first().lowercaseChar() in VOWELS
+        return (if (softens) words.dropLast(1) + "d" else words) + suffix
+    }
+
     private fun ordinalWord(word: String): String {
         if (word == "dört") return "dördüncü" // consonant softening t→d
-        val vowel = when (word.last { it in "aıoueiöü" }) {
+        val vowel = when (word.last { it in VOWELS }) {
             'a', 'ı' -> 'ı'
             'e', 'i' -> 'i'
             'o', 'u' -> 'u'
             else -> 'ü'
         }
-        return if (word.last() in "aıoueiöü") "${word}nc$vowel" else "$word${vowel}nc$vowel"
+        return if (word.last() in VOWELS) "${word}nc$vowel" else "$word${vowel}nc$vowel"
     }
 
     private fun spell(digits: String, ordinal: Boolean): String {
