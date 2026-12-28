@@ -145,9 +145,9 @@
     <string name="settings_app_theme_value">%1$s · %2$s</string>
     <string name="settings_accent_color">Warna aksen</string>
     <string name="accent_terracotta">Terakota</string>
-    <string name="accent_slate_blue">Biru</string>
-    <string name="accent_forest_green">Hijau</string>
-    <string name="accent_claret_red">Merah</string>
+    <string name="accent_slate_blue">Nila</string>
+    <string name="accent_forest_green">Cemara</string>
+    <string name="accent_claret_red">Marun</string>
     <string name="accent_ochre_amber">Kuning ambar</string>
     <string name="accent_muted_teal">Toska</string>
     <string name="accent_dusty_plum">Plum</string>

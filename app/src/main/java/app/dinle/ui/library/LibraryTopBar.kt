@@ -6,7 +6,6 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LargeTopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
@@ -31,8 +30,8 @@ import app.dinle.data.LibraryViewMode
 import app.dinle.ui.common.AppBarActions
 
 /**
- * The Library's top bar. Idle: a large title with search, the Covers/Spines toggle, Voices and Settings. Searching:
- * a single-row bar whose title is the search field (a large bar would draw its title twice, so two fields).
+ * The Library's top bar, one row like Now's and Journal's, so the title stands in the same place on every tab. Idle:
+ * search, the Covers/Spines toggle, Voices and Settings. Searching: the title is the search field.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -62,9 +61,10 @@ fun LibraryTopBar(
             },
             actions = { AppBarActions(onVoices = onVoices, onSettings = onSettings) },
             colors = colors,
+            scrollBehavior = scrollBehavior,
         )
     } else {
-        LargeTopAppBar(
+        TopAppBar(
             title = { Text(stringResource(R.string.library_title), maxLines = 1, overflow = TextOverflow.Ellipsis) },
             actions = {
                 IconButton(onClick = onOpenSearch) {

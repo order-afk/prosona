@@ -89,7 +89,9 @@ class ReaderModeLayoutTest {
     fun theStageStacksOnAPortraitPhoneAndGoesSideBySideInLandscapeOrWhenShort() {
         assertFalse(listenStageSideBySide(360f, 740f))
         assertTrue(listenStageSideBySide(740f, 360f))
-        assertTrue(listenStageSideBySide(360f, 500f)) // split screen
+        // Beside a cover a narrow window has no room for the transport, however short it is.
+        assertFalse(listenStageSideBySide(360f, 450f)) // a small phone, less its bars
+        assertFalse(listenStageSideBySide(360f, 300f)) // split screen
     }
 
     @Test

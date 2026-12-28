@@ -8,6 +8,7 @@ import androidx.activity.compose.setContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsNode
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasContentDescription
@@ -209,6 +210,65 @@ class FullscreenReaderTest {
         assertEquals("", found.joinToString("\n"))
     }
 
+    // --- Brightness on the Listen stage ---
+
+    @Test
+    fun listensSunSwapsTheActionsForTheSliderAndMovesNothing() {
+        for (landscape in listOf(false, true)) for (language in LANGUAGES) for (scale in listOf(1f, 2f)) {
+            val case = "${language.tag} $scale landscape=$landscape"
+            RuntimeEnvironment.setQualifiers(if (landscape) "+w740dp-h360dp-land" else "+w360dp-h740dp-port")
+            open(language, scale, language == AppLanguage.AR, Settings()) {
+                mode(R.string.reader_mode_listen)
+                assertNull("$case: closed at first", described(R.string.cd_brightness_slider))
+                val play = described(R.string.cd_play)!!.boundsInRoot
+                press(R.string.cd_brightness_expand)
+                assertNotNull("$case: the slider", described(R.string.cd_brightness_slider))
+                assertNotNull("$case: the sun", described(R.string.cd_brightness_auto_on))
+                assertNull("$case: in the actions' place", described(R.string.listen_quote_sentence))
+                assertEquals("$case: the transport stays", play, described(R.string.cd_play)!!.boundsInRoot)
+                press(R.string.cd_brightness_collapse)
+                assertNull("$case: closed again", described(R.string.cd_brightness_slider))
+                assertNotNull("$case: the actions are back", described(R.string.listen_quote_sentence))
+                assertEquals("$case: still there", play, described(R.string.cd_play)!!.boundsInRoot)
+            }
+        }
+    }
+
+    /** On a 360 dp phone the next-sentence button was cut off beside the cover, and the last row pushed out of sight. */
+    @Test
+    fun onASmallPhoneListenShowsEveryControlWholeWithoutScrolling() {
+        for (height in listOf(640, 740)) for (language in LANGUAGES) for (scale in listOf(1f, 1.3f)) {
+            RuntimeEnvironment.setQualifiers("+w360dp-h${height}dp-port")
+            open(language, scale, language == AppLanguage.AR, Settings()) {
+                phone()
+                mode(R.string.reader_mode_listen)
+                val sizes = mapOf(R.string.cd_previous_sentence to 56, R.string.cd_play to 64, R.string.cd_next_sentence to 56, R.string.cd_brightness_expand to 40)
+                for ((control, dp) in sizes) {
+                    val node = described(control)!!
+                    // boundsInRoot is what the stage leaves visible of the node.
+                    val seen = node.boundsInRoot.let { minOf(it.width, it.height) }
+                    assertTrue("$height ${language.tag} $scale ${string(control)}: $seen px", seen >= dp * density.density - 1f)
+                }
+            }
+        }
+    }
+
+    @Test
+    fun aLevelSetInListenIsTheOneReadShows() = open(AppLanguage.EN, 1f, false, Settings()) {
+        mode(R.string.reader_mode_listen)
+        press(R.string.cd_brightness_expand)
+        val slider = hasContentDescription(string(R.string.cd_brightness_slider))
+        compose.onNode(slider).performSemanticsAction(SemanticsActions.SetProgress) { it(0.3f) }
+        compose.waitUntil(15_000) { // written to the store in the background
+            compose.waitForIdle()
+            !vm.settings.value.brightnessAuto
+        }
+        val level = compose.onNode(slider).fetchSemanticsNode().config[SemanticsProperties.StateDescription]
+        assertEquals("30%", level)
+        mode(R.string.reader_mode_read)
+        assertEquals(level, compose.onNode(slider).fetchSemanticsNode().config[SemanticsProperties.StateDescription])
+    }
+
     // --- System bars ---
 
     @Test
@@ -271,6 +331,11 @@ class FullscreenReaderTest {
         }
 
         fun tapPage() = page { click(center) }
+
+        fun press(description: Int) {
+            compose.onNode(hasContentDescription(string(description))).performSemanticsAction(SemanticsActions.OnClick)
+            compose.waitForIdle()
+        }
 
         fun mode(label: Int) {
             compose.onNode(hasText(string(label)) and androidx.compose.ui.test.hasClickAction()).performClick()

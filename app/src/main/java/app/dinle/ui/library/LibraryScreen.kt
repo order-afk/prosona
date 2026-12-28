@@ -86,7 +86,7 @@ fun LibraryScreen(container: AppContainer, navigator: Navigator) {
     val folderPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri -> uri?.let(vm::linkFolder) }
     var addSheet by rememberSaveable { mutableStateOf(false) }
     val addBook = { if (!state.importing) addSheet = true }
-    val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+    val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
 
     var searching by rememberSaveable { mutableStateOf(false) }
     // Ids as strings: rememberSaveable keeps them across process death without a custom Saver.
@@ -128,8 +128,7 @@ fun LibraryScreen(container: AppContainer, navigator: Navigator) {
     }
 
     Scaffold(
-        // The single-row search bar does not collapse, so it takes no part in the large bar's scrolling.
-        modifier = if (searching) Modifier else Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
+        modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             LibraryTopBar(
                 searching = searching,

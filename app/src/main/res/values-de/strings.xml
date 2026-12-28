@@ -143,9 +143,9 @@
     <string name="settings_app_theme_value">%1$s · %2$s</string>
     <string name="settings_accent_color">Akzentfarbe</string>
     <string name="accent_terracotta">Terrakotta</string>
-    <string name="accent_slate_blue">Blau</string>
-    <string name="accent_forest_green">Grün</string>
-    <string name="accent_claret_red">Rot</string>
+    <string name="accent_slate_blue">Indigo</string>
+    <string name="accent_forest_green">Tanne</string>
+    <string name="accent_claret_red">Bordeaux</string>
     <string name="accent_ochre_amber">Bernstein</string>
     <string name="accent_muted_teal">Petrol</string>
     <string name="accent_dusty_plum">Pflaume</string>

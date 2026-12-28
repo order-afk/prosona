@@ -1,10 +1,12 @@
 package app.dinle.ui.reader
 
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -61,24 +63,36 @@ private fun ExpandedStrip(settings: Settings, hold: ManualHold, onUpdate: ((Sett
             .padding(horizontal = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        // v1.5.1 §2: the sun button replaces the (A): it shows the mode and one tap flips it. A slider touch that turns
-        // auto off holds its manual face from the first frame (the write lands asynchronously).
-        SunToggle(
-            auto = settings.brightnessAuto,
-            face = SunIcon.face(settings.brightnessAuto, hold.held),
-            onToggle = {
-                hold.drop()
-                onUpdate(SunIcon::onTap)
-            },
+        BrightnessRow(settings, hold, onUpdate, R.drawable.ic_expand_less, onClose = { onUpdate { it.copy(brightnessStripExpanded = false) } })
+    }
+}
+
+/** The sun toggle, the slider and a [closeIcon] button: the strip's content, and the Listen stage's in place of its actions. */
+@Composable
+internal fun RowScope.BrightnessRow(
+    settings: Settings,
+    hold: ManualHold,
+    onUpdate: ((Settings) -> Settings) -> Unit,
+    @DrawableRes closeIcon: Int,
+    onClose: () -> Unit,
+) {
+    // v1.5.1 §2: the sun button replaces the (A): it shows the mode and one tap flips it. A slider touch that turns
+    // auto off holds its manual face from the first frame (the write lands asynchronously).
+    SunToggle(
+        auto = settings.brightnessAuto,
+        face = SunIcon.face(settings.brightnessAuto, hold.held),
+        onToggle = {
+            hold.drop()
+            onUpdate(SunIcon::onTap)
+        },
+    )
+    BrightnessSlider(settings, onUpdate, hold, Modifier.weight(1f).padding(horizontal = 8.dp))
+    IconButton(onClick = onClose) {
+        Icon(
+            painterResource(closeIcon),
+            contentDescription = stringResource(R.string.cd_brightness_collapse),
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        BrightnessSlider(settings, onUpdate, hold, Modifier.weight(1f).padding(horizontal = 8.dp))
-        IconButton(onClick = { onUpdate { it.copy(brightnessStripExpanded = false) } }) {
-            Icon(
-                painterResource(R.drawable.ic_expand_less),
-                contentDescription = stringResource(R.string.cd_brightness_collapse),
-                tint = colors.onSurfaceVariant,
-            )
-        }
     }
 }
 

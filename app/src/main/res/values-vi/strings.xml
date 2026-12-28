@@ -145,9 +145,9 @@
     <string name="settings_app_theme_value">%1$s · %2$s</string>
     <string name="settings_accent_color">Màu nhấn</string>
     <string name="accent_terracotta">Đất nung</string>
-    <string name="accent_slate_blue">Xanh dương</string>
-    <string name="accent_forest_green">Xanh lá</string>
-    <string name="accent_claret_red">Đỏ</string>
+    <string name="accent_slate_blue">Chàm</string>
+    <string name="accent_forest_green">Lá thông</string>
+    <string name="accent_claret_red">Rượu vang</string>
     <string name="accent_ochre_amber">Hổ phách</string>
     <string name="accent_muted_teal">Xanh mòng két</string>
     <string name="accent_dusty_plum">Mận</string>
