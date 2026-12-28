@@ -136,7 +136,7 @@ Standard Ebooks. Text on the flood never fell under 7:1, and no other text pair 
 |---|---|
 | Now | The upper part is the cover's colour: cover, percent, time left in the chapter, title, and **Listen** and **Read** as real buttons. Today the hero card only offers "Open" unless something is playing or paused. Below: today's goal as one line, then the desk as covers |
 | Library | Covers without cards, each with a thin bar in its own colour. Same filters, shelves and spine view |
-| Listen | The whole screen in the cover's colour. Same controls as after #81 |
+| Listen | The whole screen in the cover's colour. **Brightness** and **volume** are two tall bars in the space beside the cover, above the voice (§5.1). Contents, bookmark and quote stay below; the sun button of #81 goes |
 | Sync, Read | The page stays plain. Highlight, progress line and play button take the colour |
 | Journal | The streak on the cover's colour, then totals, month, saved sentences and finished books, without cards |
 | Settings | Plain rows with dividers instead of cards. New at the top: **Screen layout** |
@@ -145,8 +145,44 @@ Standard Ebooks. Text on the flood never fell under 7:1, and no other text pair 
 - Interface type: Hanken Grotesk (OFL, 133 KB variable), bundled once. It has no Cyrillic, Devanagari or Arabic, so
   Russian, Ukrainian, Hindi and Arabic keep the system font. Literata stays the
   default for books and leaves the interface.
-- `ic_spark` goes. Persona gets a theatre mask.
+- `ic_spark` goes. Persona gets the two theatre masks (§5.2).
 - Corners: 8 dp on buttons, none on colour areas. No cards with shadows.
+
+### 5.1 The two bars in Listen
+
+Emir's request (2026-12-28): use the empty space above the voice name; long and slim, but not too thin.
+
+- Each bar is 28 dp wide with a 48 dp touch area, as tall as the space above the voice allows, and fills from the foot. The
+  icon (sun, loudspeaker) stands under it. Always visible: no button opens or closes them.
+- Brightness is the reader's own brightness of #81: same value, same limits, same way back to the phone's.
+- Volume is the phone's media volume *(call)*, so the bar and the volume keys always agree. It needs no
+  permission; Android refuses only a change that would switch Do Not Disturb, and that refusal is caught. On a device
+  whose volume is fixed (`isVolumeFixed`) the bar is not drawn.
+- Where the two do not fit beside the cover (narrow phones, large text, landscape), they lie flat below the chapter's
+  progress, at the same thickness *(call)*.
+- TalkBack: two sliders named Brightness and Volume, with a percentage.
+- Easy view keeps its large Brightness button and has no volume bar *(call)*: the phone's own keys do that.
+
+### 5.2 Who is speaking
+
+![Persona's masks trading places, and Sona's page turning](v1-9/speaker-icons.jpg)
+
+**Persona** (Emir's request, 2026-12-28): the masks of comedy and tragedy, one in front of the other. When the character
+changes, the one behind comes to the front.
+
+- Comedy stays on the left and tragedy on the right. The front one is full size and bright, the back one smaller and dim.
+- The change takes 0.52 s: the masks part (0.19 s), trade depth while they do not touch, and close (0.33 s). The name and
+  the voice fade over at the same moment.
+- It follows `activeSpeaker`, so at most once per sentence, and only when the speaker is another one. The narrator counts
+  as a speaker. A change that arrives during the motion is taken into it; motions never queue.
+- Which mask is in front says nothing about the character or the mood *(call)*.
+
+**Sona** *(proposal, waiting for Emir's choice)*: an open book. At the start of a new paragraph one page turns (0.56 s).
+The other drawing, a single calm mask whose mouth moves, is on the canvas.
+
+**Both:** nothing moves between changes, while paused, or off screen, so a cheap phone pays for half a second at a time.
+With animations removed in the phone's settings the icon changes at once. TalkBack reads the new name when the control is
+focused and never announces the change by itself, which would talk over the book.
 
 ## 6. Easy view
 
