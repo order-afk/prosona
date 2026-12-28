@@ -1,0 +1,221 @@
+# Prosona v1.9.0: Cover Colour and Easy View
+
+**Target version:** `v1.9.0`. The release waits for this work (Emir, 2026-12-28).
+**Status:** the look is approved by Emir (2026-12-28); nothing in this document is built yet.
+**Scope:** a new look for every main screen, in which the screen takes its colour from the open book's cover, and an
+optional second layout, Easy view, with very large buttons and little text.
+
+Lines marked *(call)* were settled while writing and can still be changed.
+
+---
+
+## 1. Why
+
+- The app still looks machine-made: cream, serif titles, a terracotta accent and rows of identical rounded cards.
+- One design has to suit everyone. Emir's main audience is people in countries where internet and books are hard to
+  come by, often on small, cheap phones. Some read little. Some are old, or have low vision or limited dexterity.
+- Free classics come with a cover or with none. The cover is the one thing on screen that belongs to the reader, so it
+  should set the mood.
+
+**Success:** someone who has never used a reading app opens a book and starts listening without help. Nobody who uses
+the app today loses a feature.
+
+### Not in this work
+
+- New interface or book languages. They come next, with their own spec: book languages need an edit to the frozen
+  `Contracts.kt` and Emir's explicit yes.
+- The other explored directions (stage, chat, radio and the rest).
+- 32-bit phones, tablet layouts, new fonts for reading.
+
+### What would make it a failure
+
+- Easy view becomes a second app that drifts away from the first.
+- A cover produces a screen on which text cannot be read.
+- Colour gets in the way while reading.
+
+## 2. Preserved invariants
+
+- `Contracts.kt`, `TtsContracts.kt`, Room v5 and `TEXT_PIPELINE_VERSION = 2` stay as they are. No permission and no
+  network code is added.
+- No new library. Colour extraction is our own pure Kotlin in `:core`.
+- Playback, segmentation, positions and the reader's highlight timing do not change. Only drawing does.
+- The reader's four page themes (Paper, Sepia, Night, Black) keep their colours. The cover colour only reaches the
+  highlight, the progress line and the play button there.
+- Transport and audio progress stay left to right in every language (`MediaDirection`).
+
+## 3. Approaches considered
+
+| Question | Options | Choice |
+|---|---|---|
+| Where the colour comes from | a. our own rule in `:core`; b. `androidx.palette`; c. Android's dynamic colour | **a.** No dependency, runs in JVM tests, and it can promise contrast for every input. (b) returns swatches but promises no contrast. (c) follows the wallpaper and needs Android 12 |
+| How Easy view is built | a. its own screen bodies over the same ViewModels; b. today's screens with larger sizes; c. a separate app | **a.** (b) keeps every control and only makes the crowding bigger. (c) splits the library and doubles the releases |
+
+## 4. Cover colour
+
+### 4.1 The rule (`:core`, pure Kotlin)
+
+Input: the cover scaled to 48 × 72 pixels. Work in OKLCH (L 0..1, C, hue in degrees).
+
+**Seed**
+
+1. Skip pixels with `C < 0.045` or `L < 0.12`. When fewer than 6% of all pixels remain, the cover is **grey**.
+2. Put the rest in 18 hue bins of 20°. A pixel weighs `C³`, and 0.3 of that when its hue is 55..115: old paint and old
+   paper are brown and yellow everywhere, so any other real colour should win.
+3. The seed is the weighted mean L, C and hue of the heaviest bin. Grey uses L 0.40, C 0.03, hue 265.
+
+**Light theme**
+
+- When the seed is not grey and `L < 0.68`, `C = min(C × 1.15, 0.20)`: darkening dulls a colour.
+- **Bright** when not grey and either `L ≥ 0.68` or the hue is 72..118. A darkened yellow is mud, so yellow is always
+  light.
+  - Bright: flood `L = max(L, 0.80)`, `C = clamp(C, 0.09, 0.16)`, text `#14171F`.
+  - Otherwise: start at `min(L, 0.56)`; lighten while white text has more than 9.3:1, then darken until it has 7:1.
+    Text is white.
+- `accent` (coloured text and bars on white): the flood, or for a bright flood the same hue darkened to 5.8:1.
+- `tint` (pale surface and highlight): `L 0.93, C = min(C, 0.045)`.
+
+**Dark theme**
+
+- A hue of 72..118 becomes 65: brown, not olive.
+- Flood: from `L 0.42, C = min(C, 0.13)`, darkened until white text has 11:1.
+- `accent`: from `L 0.60, C = min(C, 0.13)`, lightened to 7:1 on `#15161A`. `tint`: `L 0.27, C ≤ 0.05`. Highlight:
+  `L 0.36, C ≤ 0.08`.
+
+**Both:** secondary text on the flood is the flood's text colour mixed 30% towards the flood, less when that would fall
+under 5:1. The unfilled part of a bar is the flood mixed 28% towards its text colour. Out-of-gamut colours lose chroma
+in steps of 0.004.
+
+### 4.2 Reference values
+
+| Seed | L, C, hue | Flood | Text | Accent | Tint | Dark flood | Dark accent | Dark highlight |
+|---|---|---|---|---|---|---|---|---|
+| blue | 0.42, 0.14, 266° | `#2342A3` | `#FFFFFF` | `#2342A3` | `#DEE8FF` | `#1D3580` | `#7DA0F4` | `#293B67` |
+| red | 0.54, 0.18, 18° | `#B20533` | `#FFFFFF` | `#B20533` | `#FDE0E0` | `#751424` | `#EE8489` | `#60292D` |
+| green | 0.64, 0.13, 124° | `#4A6000` | `#FFFFFF` | `#4A6000` | `#E1EECD` | `#314101` | `#8EAC4A` | `#34440C` |
+| pink | 0.77, 0.09, 4° | `#F0A6B7` | `#14171F` | `#925061` | `#FFDEE5` | `#642739` | `#D58D9E` | `#5F2938` |
+| yellow | 0.81, 0.15, 79° | `#F4B43A` | `#14171F` | `#865D00` | `#F8E5C7` | `#5A3200` | `#DC9242` | `#593301` |
+| dark olive | 0.40, 0.07, 95° | `#D0BE79` | `#14171F` | `#554703` | `#F1E8C7` | `#56340E` | `#C29A75` | `#56340E` |
+| grey | none | `#404858` | `#FFFFFF` | `#404858` | `#DEE8FD` | `#343C4C` | `#98A2B5` | `#353D4D` |
+
+Allow ±2 per channel in tests: rounding differs between implementations.
+
+A Python prototype of this rule was run on 1,981 seeds spread over the whole range and on 36 public-domain covers from
+Standard Ebooks. Text on the flood never fell under 7:1, and no other text pair fell under 4.5:1.
+
+![The rule on 36 real covers](v1-9/real-covers.jpg)
+
+### 4.3 In the app
+
+- The seed is computed off the main thread, once per cover, and kept beside the cover file, not in Room. It carries a
+  rule version, so a later change of the rule recomputes it. It goes when the cover goes. Backups do not carry it.
+- A book without a cover gets a generated cover: its title, author and first letter, very large, in a colour chosen from
+  the title and author exactly as `coverClothIndex` does now, with a livelier set of colours.
+- The colour follows the book in the player. With nothing playing, it is the book on Now. With no book at all, it is the
+  accent.
+- **Settings → Colour:** *From the book's cover* (default) or one fixed accent, with the eight names of today. Someone
+  who has picked an accent other than Terracotta keeps it *(call)*. Terracotta itself says nothing: `write(...)` stores
+  the accent with every settings change, so most people have it stored without having chosen it. On new installs the
+  accent behind "no book yet" is Indigo instead of Terracotta *(call)*.
+
+## 5. Full view
+
+![Full view](v1-9/full-view.jpg)
+
+| Screen | What changes |
+|---|---|
+| Now | The upper part is the cover's colour: cover, percent, time left in the chapter, title, and **Listen** and **Read** as real buttons. Today the hero card only offers "Open" unless something is playing or paused. Below: today's goal as one line, then the desk as covers |
+| Library | Covers without cards, each with a thin bar in its own colour. Same filters, shelves and spine view |
+| Listen | The whole screen in the cover's colour. Same controls as after #81 |
+| Sync, Read | The page stays plain. Highlight, progress line and play button take the colour |
+| Journal | The streak on the cover's colour, then totals, month, saved sentences and finished books, without cards |
+| Settings | Plain rows with dividers instead of cards. New at the top: **Screen layout** |
+| Mini-player | A strip in the cover's colour |
+
+- Interface type: Hanken Grotesk (OFL, 133 KB variable), bundled once. It has no Cyrillic, Devanagari or Arabic, so
+  Russian, Ukrainian, Hindi and Arabic keep the system font. Literata stays the
+  default for books and leaves the interface.
+- `ic_spark` goes. Persona gets a theatre mask.
+- Corners: 8 dp on buttons, none on colour areas. No cards with shadows.
+
+## 6. Easy view
+
+![Easy view](v1-9/easy-view.jpg)
+
+**One rule: the coloured area is the one to press.** Everything else is plain or pale.
+
+| Screen | Contents |
+|---|---|
+| Now | Cover, title, time left. **Listen** fills most of the screen, **Read** below it |
+| Library | Two columns of tiles, each in its own book's colour, with percent and a bar |
+| Listen | **Pause** fills the middle; Back and Forward; Speed, Sleep, Brightness, More |
+| Sync | Large text. The spoken sentence is dark on a highlight, the rest is quieter. Back, **Pause**, Forward |
+| Read | Large text, A− and A+, Back and **Forward** for pages |
+| More | Contents, Add bookmark, Save sentence, Change voice, Text and theme, Switch to full view |
+| Journal | The streak as one number, the last seven days as ticks, today's goal, bookmarks, finished books |
+
+- It shares ViewModels, settings, positions and voices with Full view. Switching keeps the book, the place and playback.
+- Every icon has a word. Colour never carries meaning alone.
+- Touch targets are at least 56 dp; the main action is the largest thing on the screen.
+- Text starts at 28 sp in the reader and at least 16 sp elsewhere. The reader's size here is its own setting, so
+  switching does not disturb the size chosen in Full view *(call)*.
+- On a short screen (under 640 dp) the cover goes first, then sizes shrink. Pause stays the largest. Checked in the
+  drawings at 320 × 568.
+- Everything Easy view leaves out (search, go to page, voice cast, pronunciation, rhythm) is one tap away through
+  "Switch to full view", and in Settings.
+
+Easy view does not replace TalkBack, Switch Access or the system font size. It has to work with all three.
+
+### 6.1 Names
+
+English *Full* / *Easy*, Turkish *Tam* / *Kolay*. Not "Standard": `StringResourcesTest` keeps that word for the engine
+choice retired in v1.7.1.
+
+## 7. First launch
+
+![First launch](v1-9/first-launch.jpg)
+
+- One question, "How should the screen look?", with Easy and Full as two large areas, each with a small picture. A tap
+  chooses and continues. Below, the interface language, which opens the existing `LanguageSheet`.
+- Asked once: when no choice is stored **and** the library is empty. People who update with books in their library are
+  not interrupted; they stay in Full view and find the choice in Settings *(call)*.
+- Easy comes first because the people who need it are the least likely to look for it *(call)*.
+- Back leaves the app and asks again next time. TalkBack reads the question first, then each choice with its
+  description.
+- Then Now with no book: "Add a book" as the one large action.
+
+## 8. Settings and backup
+
+| Preference | Values | Default | Backup |
+|---|---|---|---|
+| Screen layout | not chosen, Full, Easy | not chosen, treated as Full | nullable, additive |
+| Colour source | Cover, Accent | Cover, or Accent when the stored accent is not Terracotta | nullable, additive |
+| Easy view text size | as today's reader size | large | nullable, additive |
+
+`write(...)` must leave "not chosen" out of the store instead of writing a default, or first launch never asks. Older
+backups keep their bytes and hash. An unknown value reads as the default.
+
+## 9. Phases
+
+Each phase is one PR that leaves `main` usable.
+
+1. **Colour rule** in `:core` with its tests; seeds computed and stored in `:app`. Nothing visible yet.
+2. **Theme:** book colours beside the Material scheme, the interface font, Settings → Colour, new generated covers.
+3. **Full view, tabs:** Now, Library, Journal, Settings, mini-player, empty states.
+4. **Full view, reader:** Listen, Sync, Read.
+5. **Easy view:** the setting, then its seven screens.
+6. **First launch**, then README, screenshots, store pictures and the v1.9.0 notes in 22 languages.
+
+## 10. Checks
+
+- `:core`: the reference values of §4.2; contrast over a grid of seeds in both themes; grey, single-colour and
+  transparent covers.
+- `PaletteContrastTest` and `AccentPaletteSchemeTest` extended to book colours.
+- `LayoutMatrixTest` for both layouts: 320 × 568 to 412 × 915, font scale 1.0 and 2.0, and every interface language.
+- `RtlAuditTest`: Easy view mirrors, transport does not.
+- `StringResourcesTest`: new keys in all 22 languages.
+- Switching layout during playback: no gap in the sound, same sentence.
+- Backup: a v1.8.1 file restores unchanged; a new file restores both choices.
+- **NEEDS-DEVICE:** TalkBack through first launch, Now, Listen and Sync in Easy view; 200% font; Paper in sunlight and
+  Night in the dark; the Poco X7 Pro.
+- **NEEDS-PEOPLE:** at least two or three people who read little, are old or have low vision start a book in Easy view
+  without help. The drawings are a guess until then.
