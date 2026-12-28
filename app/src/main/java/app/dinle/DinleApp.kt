@@ -31,6 +31,9 @@ class DinleApp : Application() {
                 .onFailure { Log.w(TAG, "font import cleanup failed", it) }
             runCatching { container.contentHashBackfill.run() }
                 .onFailure { Log.w(TAG, "content hash backfill failed", it) }
+            // v1.9.0 spec §4.3: covers from before v1.9.0, and all of them after a change of the colour rule.
+            runCatching { container.coverSeedStore.readAll() }
+                .onFailure { Log.w(TAG, "cover colours not read", it) }
             // v1.5.0 spec §3.2: books the cast analyzer has not read yet (every book after the v4 → v5 migration).
             runCatching { container.castAnalysisBackfill.run() }
                 .onFailure { Log.w(TAG, "cast analysis backfill failed", it) }

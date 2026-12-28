@@ -12,6 +12,8 @@ import app.dinle.core.epub.BookIndexer
 import app.dinle.core.pdf.PdfChapterBuilder
 import app.dinle.core.pdf.PdfRejectedException
 import app.dinle.core.pdf.PdfTextStore
+import app.dinle.data.coverFile
+import app.dinle.data.deleteCover
 import java.io.File
 import java.io.IOException
 import java.util.UUID
@@ -43,7 +45,7 @@ class PdfImporter(
     fun index(id: BookId, file: File, languageOverride: BookLanguage?, fallbackTitle: String?): Book {
         val pdf = PdfChapterBuilder.build(reader.read(file), fallbackTitle, languageOverride)
         writeStore(id, pdf.blocks)
-        val cover = coverFile(id).takeIf { reader.renderCover(file, it, THUMB_PX) && it.isFile }
+        val cover = coverFile(coversDir, id).takeIf { reader.renderCover(file, it, THUMB_PX) && it.isFile }
         val indexed = pdf.indexed
         return Book(
             id = id,
@@ -67,7 +69,7 @@ class PdfImporter(
     fun deleteDerived(id: BookId) {
         forget(id)
         storeFile(id).delete()
-        coverFile(id).delete()
+        deleteCover(coversDir, id)
     }
 
     private fun rebuildStore(id: BookId, file: File, language: BookLanguage): List<List<RawBlock>> {
@@ -106,8 +108,6 @@ class PdfImporter(
     }
 
     private fun storeFile(id: BookId) = File(textDir, "${id.value}.txt")
-
-    private fun coverFile(id: BookId) = File(coversDir, "${id.value}.jpg")
 
     private companion object {
         const val TAG = "PdfImporter"
