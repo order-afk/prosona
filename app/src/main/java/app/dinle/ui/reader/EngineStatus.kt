@@ -43,8 +43,8 @@ fun runtimeNotice(runtime: EffectivePlaybackState): RuntimeNotice? = when (runti
 }
 
 /**
- * The dock's voice pill names the voice heard now in friendly words (Main voice / Lighter voice); the safety net is
- * marked "· auto", so it never reads as the user's choice.
+ * What the Listen stage says under "Sona": the voice heard now in friendly words (Main voice / Lighter voice). The safety
+ * net is marked "· auto", so it never reads as the user's choice.
  */
 enum class EnginePill { MAIN, MAIN_LOWERED, LIGHTER, LIGHTER_AUTO }
 

@@ -67,7 +67,6 @@
     <string name="cd_pause">Pauziraj</string>
     <string name="cd_resume">Nastavi</string>
     <string name="state_preparing_audio">Priprema zvuka</string>
-    <string name="cd_engine">Glas: %1$s</string>
     <string name="cd_engine_lowered">Glas: glavni glas, zasad olakšan da reprodukcija ostane glatka</string>
     <string name="cd_engine_auto">Glas: zasad lakši glas. Glavni glas vratit će se sam.</string>
     <string name="cd_speed">Brzina %1$s</string>
@@ -578,6 +577,7 @@
     <string name="cd_brightness_auto_on">Automatska svjetlina, uključena</string>
     <string name="cd_brightness_auto_off">Automatska svjetlina, isključena</string>
     <string name="cd_brightness_slider">Svjetlina</string>
+    <string name="cd_volume_slider">Glasnoća</string>
     <string name="cd_brightness_collapse">Sakrij svjetlinu</string>
     <string name="cd_brightness_expand">Prikaži svjetlinu</string>
     <string name="backup_preview_fonts">Vlastiti fontovi</string>
@@ -656,6 +656,8 @@
     <string name="cd_reader_modes">Način čitača</string>
     <string name="cd_speaker_pill">Sada govori: %1$s</string>
     <string name="listen_quote_sentence">Citiraj ovu rečenicu</string>
+    <string name="listen_bookmark">Oznaka</string>
+    <string name="listen_quote">Citat</string>
     <!-- Issue #75: several files, the linked folder and its sync -->
     <string name="import_title">Dodaj knjige</string>
     <string name="import_files">Odaberi datoteke</string>

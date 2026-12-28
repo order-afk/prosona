@@ -66,7 +66,6 @@
     <string name="cd_pause">Pause</string>
     <string name="cd_resume">Fortsæt</string>
     <string name="state_preparing_audio">Forbereder lyd</string>
-    <string name="cd_engine">Stemme: %1$s</string>
     <string name="cd_engine_lowered">Stemme: hovedstemmen, gjort lettere lige nu for at holde afspilningen jævn</string>
     <string name="cd_engine_auto">Stemme: en lettere stemme lige nu. Din hovedstemme vender tilbage af sig selv.</string>
     <string name="cd_speed">Hastighed %1$s</string>
@@ -560,6 +559,7 @@
     <string name="cd_brightness_auto_on">Automatisk lysstyrke, til</string>
     <string name="cd_brightness_auto_off">Automatisk lysstyrke, fra</string>
     <string name="cd_brightness_slider">Lysstyrke</string>
+    <string name="cd_volume_slider">Lydstyrke</string>
     <string name="cd_brightness_collapse">Skjul lysstyrke</string>
     <string name="cd_brightness_expand">Vis lysstyrke</string>
     <string name="backup_preview_fonts">Egne skrifttyper</string>
@@ -636,6 +636,8 @@
     <string name="cd_reader_modes">Læsetilstand</string>
     <string name="cd_speaker_pill">Taler nu: %1$s</string>
     <string name="listen_quote_sentence">Citér denne sætning</string>
+    <string name="listen_bookmark">Bogmærke</string>
+    <string name="listen_quote">Citat</string>
     <!-- Issue #75: several files, the linked folder and its sync -->
     <string name="import_title">Tilføj bøger</string>
     <string name="import_files">Vælg filer</string>

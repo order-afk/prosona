@@ -75,6 +75,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalResources
@@ -138,9 +140,9 @@ import app.dinle.ui.theme.DurationMedium
 import app.dinle.ui.theme.DurationShort
 import app.dinle.ui.theme.EmphasizedEasing
 import app.dinle.ui.theme.LocalAppPalette
+import app.dinle.ui.theme.LocalBookColors
 import app.dinle.ui.theme.LocalBookSeed
 import app.dinle.ui.theme.LocalPalette
-import app.dinle.ui.theme.Palette
 import app.dinle.ui.theme.TABULAR_NUMS
 import app.dinle.ui.theme.bookTextStyle
 import app.dinle.ui.theme.resolve
@@ -203,7 +205,6 @@ fun ReaderScreen(
     val appPalette = LocalAppPalette.current
     // §4.6: the whole reader (bars, sheets, dialogs) takes the reader theme's palette.
     val palette = settings.readerTheme.resolve(appPalette)
-    SystemBarsFor(palette, appLight = appPalette.isLight)
     // v1.4 §5: the reader window's own brightness; restored to the system's when the reader leaves.
     val brightnessHold = remember { ManualHold() }
     ReaderWindowBrightness(settings, palette, brightnessHold)
@@ -218,15 +219,18 @@ fun ReaderScreen(
     }
 }
 
-/** Status- and navigation-bar icons follow the reader's palette, and go back to the app theme's ([appLight]) on leaving. */
+/**
+ * Status- and navigation-bar icons are dark on a [light] ground: the reader's palette, or the book's colour in Listen. On
+ * leaving they go back to the app theme's ([appLight]).
+ */
 @Composable
-private fun SystemBarsFor(palette: Palette, appLight: Boolean) {
+private fun SystemBarsFor(light: Boolean, appLight: Boolean) {
     val window = LocalActivity.current?.window ?: return
     val view = LocalView.current
-    DisposableEffect(palette, appLight) {
+    DisposableEffect(light, appLight) {
         val bars = WindowCompat.getInsetsController(window, view)
-        bars.isAppearanceLightStatusBars = palette.isLight
-        bars.isAppearanceLightNavigationBars = palette.isLight
+        bars.isAppearanceLightStatusBars = light
+        bars.isAppearanceLightNavigationBars = light
         onDispose {
             bars.isAppearanceLightStatusBars = appLight
             bars.isAppearanceLightNavigationBars = appLight
@@ -276,8 +280,6 @@ private fun ReaderContent(
     val probe = remember { ViewportProbe() }
     val book = state.book
     val chapter = state.chapter
-    // What is heard (the dock pill); before the first Play, the main voice the app always prefers.
-    val engine = listen.engine ?: settings.engine
     // v1.4 §4.1: the chosen font; an id that no longer resolves (deleted custom font) reads as Literata.
     val fontRepository = container.customFontRepository
     val customFonts by fontRepository.fonts.collectAsStateWithLifecycle()
@@ -307,6 +309,13 @@ private fun ReaderContent(
     val toggleChrome = { chromeHidden = !chromeHidden }
     val multiWindow = inMultiWindow()
     ReaderSystemBars(hidden = !chromeVisible && !multiWindow)
+    val bookColors = LocalBookColors.current
+    // A chapter that failed to open says so on the page.
+    val onFlood = mode == ReaderMode.LISTEN && state.error == null
+    SystemBarsFor(
+        light = if (onFlood) bookColors.onFlood.luminance() < 0.5f else LocalPalette.current.isLight,
+        appLight = LocalAppPalette.current.isLight,
+    )
     val chromeInsets = readerChromeInsets()
     val textInsets = readerTextInsets(multiWindow)
     val density = LocalDensity.current
@@ -321,28 +330,67 @@ private fun ReaderContent(
         null
     }
     val onPlayPause = { if (horizontal) vm.onPlayPausePage(probe.readPage()) else vm.onPlayPause(probe.read()) }
+    val stageBeside = with(density) { listenStageSideBySide(windowSize.width.toDp().value, windowHeight.value) }
+    val stageActions = StageActions(
+        onPlayPause = onPlayPause,
+        onSkip = vm::skip,
+        onOpenListening = { sheet = ReaderSheet.Listening },
+        onOpenModels = onOpenModels,
+        onOpenContents = { sheet = ReaderSheet.Contents },
+        onToggleBookmark = { vm.heardSegment()?.let(vm::toggleBookmark) },
+        onQuote = { vm.heardSegment()?.let(vm::openSentenceActions) },
+        onUpdateSettings = vm::updateSettings,
+    )
+    val stage = if (onFlood && book != null) {
+        val heard = vm.heardSegment()
+        // Before the first Play the bar and the minutes count from the reading place.
+        val place = chapter?.let { shown ->
+            progressRef?.takeIf { it.chapterIndex == shown.chapterIndex }?.segmentIndex ?: shown.segmentIndexAt(anchor).takeIf { it >= 0 }
+        }
+        StageState(
+            book = book,
+            chapterTitle = chapterTitle(book, state.chapterIndex, cover),
+            listen = listen,
+            speaker = speaker,
+            // Before the first Play, the main voice the app always prefers.
+            heard = enginePill(listen.engine ?: settings.engine, listen.degraded, runtime.downgradeReason),
+            paragraph = paragraphOf(chapter, listen.current),
+            settings = settings,
+            progress = if (chapter != null && place != null) (place + 1f) / chapter.segments.size else null,
+            minutesLeft = chapterMinutesLeft(chapter, place, settings.speed),
+            bookmarked = heard?.let { vm.savedOn(it, BookmarkKind.BOOKMARK) } != null,
+            canActOnSentence = heard != null,
+        )
+    } else {
+        null
+    }
 
     Scaffold(
         snackbarHost = { SnackbarHost(snackbar) },
         topBar = {
             ChromeSlot(chromeVisible, order = -2f) {
-                ReaderTopBar(
-                    book, state.chapterIndex, cover, onBack,
-                    onSearch = { sheet = ReaderSheet.Search },
-                    onContents = { sheet = ReaderSheet.Contents },
-                    onText = { sheet = ReaderSheet.Text },
-                    windowInsets = chromeInsets.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top),
-                )
+                val insets = chromeInsets.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top)
+                if (onFlood) {
+                    ListenTopBar(stage, stageActions, onBack, insets, stageBeside)
+                } else {
+                    ReaderTopBar(
+                        book, state.chapterIndex, cover, onBack,
+                        onSearch = { sheet = ReaderSheet.Search },
+                        onContents = { sheet = ReaderSheet.Contents },
+                        onText = { sheet = ReaderSheet.Text },
+                        windowInsets = insets,
+                    )
+                }
             }
         },
         bottomBar = {
             if (book != null) ChromeSlot(chromeVisible, order = 1f) {
                 BottomBars(
                     sideBySide = barsSideBySide && mode != ReaderMode.LISTEN,
-                    modeBar = { ReaderModeBar(mode, vm::setMode) },
+                    modeBar = { ReaderModeBar(mode, vm::setMode, onFlood = onFlood) },
                     // Inset as one, so the dock and the mode bar sit clear of the edges side by side too.
                     modifier = Modifier
-                        .background(MaterialTheme.colorScheme.surface)
+                        .background(if (onFlood) bookColors.flood else MaterialTheme.colorScheme.surface)
                         .blockTouches()
                         .windowInsetsPadding(chromeInsets.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom)),
                 ) {
@@ -351,15 +399,12 @@ private fun ReaderContent(
                         ReaderMode.LISTEN -> Unit
                         ReaderMode.SYNC -> ListenBar(
                             listen = listen,
-                            engine = engine,
                             speed = settings.speed,
                             chapterProgress = chapterProgress,
                             onPlayPause = onPlayPause,
                             onSkip = vm::skip,
                             onOpenListening = { sheet = ReaderSheet.Listening },
                             onOpenModels = onOpenModels,
-                            downgradeReason = runtime.downgradeReason,
-                            applyNavigationInsets = false,
                         )
                         ReaderMode.READ -> {
                             val anchorSegment = chapter?.segmentIndexAt(anchor)?.takeIf { it >= 0 }
@@ -405,7 +450,10 @@ private fun ReaderContent(
                     onBack = onBack,
                     modifier = Modifier.padding(padding).align(Alignment.Center),
                 )
-                book == null || chapter == null -> Loading(Modifier.align(Alignment.Center))
+                book == null || chapter == null -> {
+                    if (onFlood) Spacer(Modifier.fillMaxSize().background(bookColors.flood))
+                    Loading(if (onFlood) bookColors.onFlood else MaterialTheme.colorScheme.primary, Modifier.align(Alignment.Center))
+                }
                 else -> {
                     val bookStyle = bookTextStyle(
                         settings.fontScale, settings.lineHeight, rememberReaderTextShaping(book.language),
@@ -462,28 +510,14 @@ private fun ReaderContent(
                     }
                 }
             }
-            if (mode == ReaderMode.LISTEN && book != null && error == null) {
-                val heard = vm.heardSegment()
+            if (stage != null) {
                 ReaderListenStage(
-                    book = book,
-                    chapterTitle = chapter?.let { book.chapters.getOrNull(it.chapterIndex)?.title }.orEmpty(),
-                    listen = listen,
-                    speaker = speaker,
-                    settings = settings,
-                    brightnessHold = brightnessHold,
-                    chapterProgress = chapterProgress,
-                    bookmarked = heard?.let { vm.savedOn(it, BookmarkKind.BOOKMARK) } != null,
-                    canActOnSentence = heard != null,
-                    onPlayPause = onPlayPause,
-                    onSkip = vm::skip,
-                    onOpenListening = { sheet = ReaderSheet.Listening },
-                    onOpenModels = onOpenModels,
-                    onOpenContents = { sheet = ReaderSheet.Contents },
-                    onToggleBookmark = { heard?.let(vm::toggleBookmark) },
-                    onQuote = { heard?.let(vm::openSentenceActions) },
-                    onUpdateSettings = vm::updateSettings,
+                    stage,
+                    stageActions,
+                    brightnessHold,
                     // The text beneath is larger than the stage's own place, so its colour covers it all.
-                    modifier = Modifier.background(MaterialTheme.colorScheme.surface).blockTouches().padding(padding),
+                    Modifier.background(bookColors.flood).blockTouches().padding(padding),
+                    beside = stageBeside,
                 )
             }
             // v1.4 §5: an overlay below the pinned top bar; it never moves the text (D14). Part of the chrome. The
@@ -670,6 +704,17 @@ private fun RevealControlsNode(onReveal: () -> Unit, modifier: Modifier = Modifi
 private fun savedOffsets(bookmarks: List<app.dinle.data.db.BookmarkEntity>, chapterIndex: Int): Set<Int> =
     bookmarks.asSequence().filter { it.chapterIndex == chapterIndex }.map { it.charOffset }.toSet()
 
+/** The chapter's own title, or its number. The cover page is "Cover" / "Kapak", never a numbered chapter. */
+@Composable
+private fun chapterTitle(book: Book, chapterIndex: Int, cover: Int?): String {
+    val title = book.chapters.getOrNull(chapterIndex)?.title.orEmpty()
+    return when {
+        chapterIndex == cover -> stringResource(R.string.reader_cover)
+        title.isBlank() -> stringResource(R.string.chapter_number, ReadableChapters.displayNumber(book.chapters, chapterIndex))
+        else -> title
+    }
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun ReaderTopBar(
@@ -688,15 +733,8 @@ private fun ReaderTopBar(
         title = {
             Column {
                 Text(book?.title.orEmpty(), style = rememberReaderTextShaping(book?.language).applyTo(MaterialTheme.typography.titleMedium), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                val chapterTitle = book?.chapters?.getOrNull(chapterIndex)?.title.orEmpty()
                 Text(
-                    when {
-                        book == null -> ""
-                        // v1.4.0 polish: the cover page is "Cover" / "Kapak", never a numbered chapter.
-                        chapterIndex == cover -> stringResource(R.string.reader_cover)
-                        chapterTitle.isBlank() -> stringResource(R.string.chapter_number, ReadableChapters.displayNumber(book.chapters, chapterIndex))
-                        else -> chapterTitle
-                    },
+                    if (book == null) "" else chapterTitle(book, chapterIndex, cover),
                     style = MaterialTheme.typography.labelMedium.forBookText(),
                     color = colors.onSurfaceVariant,
                     maxLines = 1,
@@ -731,13 +769,13 @@ private fun ReaderTopBar(
 }
 
 @Composable
-private fun Loading(modifier: Modifier = Modifier) {
+private fun Loading(color: Color, modifier: Modifier = Modifier) {
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
-        CircularProgressIndicator(Modifier.size(32.dp), strokeWidth = 3.dp)
+        CircularProgressIndicator(Modifier.size(32.dp), strokeWidth = 3.dp, color = color)
         Text(
             stringResource(R.string.reader_opening),
             style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            color = color,
             modifier = Modifier.padding(top = 12.dp),
         )
     }

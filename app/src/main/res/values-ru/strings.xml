@@ -67,7 +67,6 @@
     <string name="cd_pause">Пауза</string>
     <string name="cd_resume">Продолжить</string>
     <string name="state_preparing_audio">Готовим звук</string>
-    <string name="cd_engine">Голос: %1$s</string>
     <string name="cd_engine_lowered">Голос: основной, пока облегчённый, чтобы чтение шло плавно</string>
     <string name="cd_engine_auto">Голос: пока более лёгкий. Основной вернётся сам.</string>
     <string name="cd_speed">Скорость %1$s</string>
@@ -594,6 +593,7 @@
     <string name="cd_brightness_auto_on">Автояркость включена</string>
     <string name="cd_brightness_auto_off">Автояркость выключена</string>
     <string name="cd_brightness_slider">Яркость</string>
+    <string name="cd_volume_slider">Громкость</string>
     <string name="cd_brightness_collapse">Скрыть яркость</string>
     <string name="cd_brightness_expand">Показать яркость</string>
     <string name="backup_preview_fonts">Свои шрифты</string>
@@ -674,6 +674,8 @@
     <string name="cd_reader_modes">Режим чтения</string>
     <string name="cd_speaker_pill">Сейчас говорит: %1$s</string>
     <string name="listen_quote_sentence">Сохранить предложение как цитату</string>
+    <string name="listen_bookmark">Закладка</string>
+    <string name="listen_quote">Цитата</string>
     <!-- Issue #75: several files, the linked folder and its sync -->
     <string name="import_title">Добавить книги</string>
     <string name="import_files">Выбрать файлы</string>

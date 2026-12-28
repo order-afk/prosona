@@ -65,7 +65,7 @@ data class PlaybackCast(
 )
 
 /**
- * One character line inside a sentence, by display offsets [start, end): what the reader's speaker pill reads. Unlike
+ * One character line inside a sentence, by display offsets [start, end): what the reader's voice button reads. Unlike
  * [VoicedRange] it keeps the character, since two characters may share a voice.
  */
 data class SentenceSpeaker(val start: Int, val end: Int, val characterId: Long, val isCue: Boolean)
@@ -224,7 +224,7 @@ class CastRepository(private val dao: CastDao, private val clock: () -> Long = S
         writes.incrementAndGet()
     }
 
-    /** Who speaks where, per sentence, for the reader's speaker pill. Read-only; empty for a book never analysed. */
+    /** Who speaks where, per sentence, for the reader's voice button. Read-only; empty for a book never analysed. */
     suspend fun sentenceSpeakers(bookId: BookId): Map<SegmentRef, List<SentenceSpeaker>> =
         dao.spans(bookId.value).groupBy(
             { SegmentRef(it.chapterIndex, it.sentenceIndex) },

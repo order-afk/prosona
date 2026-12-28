@@ -44,9 +44,8 @@ internal object SunColors {
  * flips Auto ↔ Manual ([onToggle]). TalkBack keeps the `(A)`'s switch: role, and "Automatic brightness, on / off".
  */
 @Composable
-internal fun SunToggle(auto: Boolean, face: SunFace, onToggle: () -> Unit, modifier: Modifier = Modifier) {
+internal fun SunToggle(auto: Boolean, face: SunFace, onToggle: () -> Unit, modifier: Modifier = Modifier, ink: Color = MaterialTheme.colorScheme.onSurface) {
     val description = stringResource(if (auto) R.string.cd_brightness_auto_on else R.string.cd_brightness_auto_off)
-    val ink = MaterialTheme.colorScheme.onSurface
     Box(
         modifier
             .size(SunIcon.TOUCH_DP.dp)

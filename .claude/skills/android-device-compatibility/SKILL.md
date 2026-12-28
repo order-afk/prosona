@@ -92,8 +92,8 @@ device-facing rules and where each is checked. Sibling skills own the deep contr
 ## 4. Display, layout and ABI
 
 - Compact and landscape: size decisions come from `BoxWithConstraints` (`ReaderScreen`, `ReaderPager`,
-  `ReaderListenStage`). The Listen stage goes side by side in landscape or below 560 dp height
-  (`listenStageSideBySide`, test `ReaderModeLayoutTest`). Split screen counts as a short window.
+  `ReaderListenStage`). The Listen stage goes side by side in landscape from 560 dp width on
+  (`listenStageSideBySide`, test `ReaderModeLayoutTest`; the rest of its room: `ListenStagePlanTest`). Split screen counts as a short window.
 - 200% font scale, EN and TR: rules and checklist live in prosona-compose-ui-l10n (Rule 3, `LARGE_FONT_SCALE`).
 - AMOLED (Black) palette: `surface` is pure `#000000` (`BlackRoles` in `ui/theme/Color.kt`); new opaque bars use
   `surface`, not a tinted container, so the panel stays off behind them.

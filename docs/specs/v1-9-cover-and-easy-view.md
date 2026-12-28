@@ -1,7 +1,7 @@
 # Prosona v1.9.0: Cover Colour and Easy View
 
 **Target version:** `v1.9.0`. The release waits for this work (Emir, 2026-12-28).
-**Status:** the look is approved by Emir (2026-12-28); phases 1 to 3 of §9 are built.
+**Status:** the look is approved by Emir (2026-12-28); phases 1 to 4 of §9 are built.
 **Scope:** a new look for every main screen, in which the screen takes its colour from the open book's cover, and an
 optional second layout, Easy view, with very large buttons and little text.
 
@@ -158,8 +158,8 @@ Emir's request (2026-12-28): use the empty space above the voice name; long and 
 - Volume is the phone's media volume *(call)*, so the bar and the volume keys always agree. It needs no
   permission; Android refuses only a change that would switch Do Not Disturb, and that refusal is caught. On a device
   whose volume is fixed (`isVolumeFixed`) the bar is not drawn.
-- Where the two do not fit beside the cover (narrow phones, large text, landscape), they lie flat below the chapter's
-  progress, at the same thickness *(call)*.
+- Where the two do not fit beside the cover (narrow or low phones, large text), they lie flat below the chapter's
+  progress, at the same thickness *(call)*. On a phone on its side they stand between the cover and the words (§5.4).
 - TalkBack: two sliders named Brightness and Volume, with a percentage.
 - Easy view keeps its large Brightness button and has no volume bar *(call)*: the phone's own keys do that.
 
@@ -202,6 +202,28 @@ focused and never announces the change by itself, which would talk over the book
 - The tab bar has names without pictures, all in one size, the largest at which the longest is whole.
 - Settings rows are plain on every sub-screen too. **Screen layout** comes with Easy view (phase 5): before that it would
   have nothing to switch.
+
+### 5.4 What the reader settled while it was built
+
+- **Room.** The controls come first, then the bars, then the cover: a lower screen takes from the cover before the bars lie
+  down, and a cover lower than 72 dp goes. From 130% text on the bars always lie flat: 96 dp beside the cover is too narrow
+  for large letters.
+- The voice under the bars keeps room for a name of two lines while Persona reads, so the bars do not jump from one speaker
+  to the next. They are a little shorter for it than in the drawing: 159 dp instead of 203 on a 390 dp phone, 183 with Sona.
+- The sun under the brightness bar is the reader's own switch: a tap goes back to the phone's brightness and shows "A".
+- A standing bar follows the first touch. A flat one lies in a page that may scroll, so it waits for a finger that goes
+  along it or lifts again, and a finger that scrolls past changes nothing.
+- On a phone on its side Contents, bookmark and quote stand in the top bar, and nothing has to be scrolled to *(call)*.
+- Listen's top bar has only Back and the Listening sheet. Search and Text & theme are about the page and stay in Sync and
+  Read.
+- The minutes left and the bar count from the reading place before the first Play, not from an empty bar.
+- **Sync** has one row: speed, previous, play, next and sleep. The voice's name left it; it is on the Listen stage and in
+  the Listening sheet, where "Lighter voice · auto" still says that nobody chose it. The switch itself is announced as
+  before. A set sleep timer says when under the moon *(call)*.
+- An error adds a row on top of Sync's dock. The transport does not move, and neither does the text, which has run under the
+  controls since issue #75.
+- The play button has the colour of the coloured area in both themes, as on Now and in the mini-player.
+- Listen, Sync and Read are the app's own tab bar: names without pictures, all in one size.
 
 ## 6. Easy view
 

@@ -11,3 +11,10 @@ fun Modifier.bleed(by: Dp): Modifier = layout { measurable, constraints ->
     val placeable = measurable.measure(constraints.offset(horizontal = px * 2))
     layout((placeable.width - px * 2).coerceAtLeast(0), placeable.height) { placeable.place(-px, 0) }
 }
+
+/** The same on the start side alone: an icon button stands on the column's edge while its touch area reaches over it. */
+fun Modifier.bleedStart(by: Dp): Modifier = layout { measurable, constraints ->
+    val px = by.roundToPx()
+    val placeable = measurable.measure(constraints.offset(horizontal = px))
+    layout((placeable.width - px).coerceAtLeast(0), placeable.height) { placeable.placeRelative(-px, 0) }
+}

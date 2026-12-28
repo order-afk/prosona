@@ -67,7 +67,6 @@
     <string name="cd_pause">Пауза</string>
     <string name="cd_resume">Продовжити</string>
     <string name="state_preparing_audio">Готуємо звук</string>
-    <string name="cd_engine">Голос: %1$s</string>
     <string name="cd_engine_lowered">Голос: основний, поки що полегшений, щоб читання було плавним</string>
     <string name="cd_engine_auto">Голос: поки що легший. Основний повернеться сам.</string>
     <string name="cd_speed">Швидкість %1$s</string>
@@ -594,6 +593,7 @@
     <string name="cd_brightness_auto_on">Автояскравість увімкнено</string>
     <string name="cd_brightness_auto_off">Автояскравість вимкнено</string>
     <string name="cd_brightness_slider">Яскравість</string>
+    <string name="cd_volume_slider">Гучність</string>
     <string name="cd_brightness_collapse">Сховати яскравість</string>
     <string name="cd_brightness_expand">Показати яскравість</string>
     <string name="backup_preview_fonts">Власні шрифти</string>
@@ -674,6 +674,8 @@
     <string name="cd_reader_modes">Режим читання</string>
     <string name="cd_speaker_pill">Зараз говорить: %1$s</string>
     <string name="listen_quote_sentence">Зберегти речення як цитату</string>
+    <string name="listen_bookmark">Закладка</string>
+    <string name="listen_quote">Цитата</string>
     <!-- Issue #75: several files, the linked folder and its sync -->
     <string name="import_title">Додати книги</string>
     <string name="import_files">Вибрати файли</string>

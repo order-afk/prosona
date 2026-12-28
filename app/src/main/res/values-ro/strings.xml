@@ -64,7 +64,6 @@
     <string name="cd_pause">Pauză</string>
     <string name="cd_resume">Reia</string>
     <string name="state_preparing_audio">Se pregătește sunetul</string>
-    <string name="cd_engine">Voce: %1$s</string>
     <string name="cd_engine_lowered">Voce: vocea de bază, simplificată deocamdată ca redarea să fie fluidă</string>
     <string name="cd_engine_auto">Voce: deocamdată o voce mai ușoară. Vocea ta de bază revine singură.</string>
     <string name="cd_speed">Viteză %1$s</string>
@@ -565,6 +564,7 @@
     <string name="cd_brightness_auto_on">Luminozitate automată, activată</string>
     <string name="cd_brightness_auto_off">Luminozitate automată, dezactivată</string>
     <string name="cd_brightness_slider">Luminozitate</string>
+    <string name="cd_volume_slider">Volum</string>
     <string name="cd_brightness_collapse">Ascunde luminozitatea</string>
     <string name="cd_brightness_expand">Arată luminozitatea</string>
     <string name="backup_preview_fonts">Fonturi personalizate</string>
@@ -643,6 +643,8 @@
     <string name="cd_reader_modes">Mod de citire</string>
     <string name="cd_speaker_pill">Vorbește acum: %1$s</string>
     <string name="listen_quote_sentence">Citează propoziția</string>
+    <string name="listen_bookmark">Marcaj</string>
+    <string name="listen_quote">Citat</string>
     <!-- Issue #75: several files, the linked folder and its sync -->
     <string name="import_title">Adaugă cărți</string>
     <string name="import_files">Alege fișiere</string>

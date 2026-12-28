@@ -6,7 +6,7 @@ import app.dinle.core.tts.EngineKind
 import app.dinle.data.cast.SentenceSpeaker
 
 /**
- * Who the Listen stage's pill names. Derived in the UI layer from the cast store and what really plays
+ * Who the Listen stage's voice button names. Derived in the UI layer from the cast store and what really plays
  * (PlaybackEngine.runtimeState), so neither the frozen contracts nor the playback actor carry it.
  */
 sealed interface ActiveSpeaker {
@@ -20,11 +20,11 @@ sealed interface ActiveSpeaker {
     data class Sona(val engine: EngineKind, val voiceId: Int?) : ActiveSpeaker
 }
 
-/** A character of the book's cast as the pill needs it. */
+/** A character of the book's cast as the button needs it. */
 data class SpeakerCharacter(val name: String, val voiceId: Int?)
 
 /**
- * Whether the pill speaks for Persona. While this book is heard ([engaged]), only what really plays counts: Persona
+ * Whether the button speaks for Persona. While this book is heard ([engaged]), only what really plays counts: Persona
  * stepped down to one voice (the lighter voice, no cast) reads as Sona. Before Play, the book's choice (or the global
  * default for a book on INHERIT), and only when the book has characters to voice.
  */
@@ -42,7 +42,7 @@ fun personaHeard(
 
 /**
  * The speaker of sentence [ref]. In Persona, the first character line of the sentence that is not a speaker cue
- * ("KING."), else the narrator. The pill changes once per sentence: a speaker change inside one sentence is not shown.
+ * ("KING."), else the narrator. The button changes once per sentence: a speaker change inside one sentence is not shown.
  */
 fun activeSpeaker(
     persona: Boolean,

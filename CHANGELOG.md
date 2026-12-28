@@ -16,7 +16,10 @@ This file starts with v1.8.0. Earlier notes are in [`docs/releases`](docs/releas
 - New covers for books that have none: the first letter, very large, in one of eight bright colors.
 - Now has two large buttons: Listen starts the voice where you left off, Read opens the page in silence. A book you have
   just added waits there for you.
-- Brightness in Listen: a sun beside Contents, bookmark and quote opens the reader's slider in their place.
+- Listen has two tall bars beside the cover, brightness and volume. Volume is the phone's own, so the bar and the volume keys
+  always agree. On small phones and at large text sizes the bars lie flat under the chapter's progress.
+- Listen shows who is speaking. In Persona the masks of comedy and tragedy trade places when the character changes; in Sona
+  a book turns a page at every new paragraph. With animations turned off in Android they change without moving.
 
 ### Changed
 
@@ -24,6 +27,9 @@ This file starts with v1.8.0. Earlier notes are in [`docs/releases`](docs/releas
   stay as they were; Auto follows the app.
 - A new look for Now, Library, Journal and Settings: large areas in the book's color and plain lists instead of rounded
   cards. The mini-player shows the time left in the chapter.
+- Listen fills the screen with the book's color, says how many minutes are left in the chapter, and names Contents, Bookmark
+  and Quote under their icons. On a phone held sideways every control fits without scrolling.
+- In Sync the controls are one row: speed, previous, play, next and sleep. The voice's name is in Listen and in Listening.
 - In the Library every book has a thin bar in its own color, filters are tabs, and the plus adds a book.
 - The streak and the daily goal live in the Journal; Now keeps today's minutes. Voices moved from the top bar into Settings.
 - The interface is set in Hanken Grotesk. Russian, Ukrainian, Hindi and Arabic use the phone's own font.

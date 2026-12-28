@@ -67,7 +67,6 @@
     <string name="cd_pause">Jeda</string>
     <string name="cd_resume">Lanjutkan</string>
     <string name="state_preparing_audio">Menyiapkan audio</string>
-    <string name="cd_engine">Suara: %1$s</string>
     <string name="cd_engine_lowered">Suara: suara utama, untuk sementara diringankan agar pemutaran tetap lancar</string>
     <string name="cd_engine_auto">Suara: untuk sementara suara ringan. Suara utamamu akan kembali sendiri.</string>
     <string name="cd_speed">Kecepatan %1$s</string>
@@ -545,6 +544,7 @@
     <string name="cd_brightness_auto_on">Kecerahan otomatis, aktif</string>
     <string name="cd_brightness_auto_off">Kecerahan otomatis, nonaktif</string>
     <string name="cd_brightness_slider">Kecerahan</string>
+    <string name="cd_volume_slider">Volume</string>
     <string name="cd_brightness_collapse">Sembunyikan kecerahan</string>
     <string name="cd_brightness_expand">Tampilkan kecerahan</string>
     <string name="backup_preview_fonts">Font kustom</string>
@@ -619,6 +619,8 @@
     <string name="cd_reader_modes">Mode pembaca</string>
     <string name="cd_speaker_pill">Sedang berbicara: %1$s</string>
     <string name="listen_quote_sentence">Kutip kalimat ini</string>
+    <string name="listen_bookmark">Penanda</string>
+    <string name="listen_quote">Kutipan</string>
     <!-- Issue #75: several files, the linked folder and its sync -->
     <string name="import_title">Tambah buku</string>
     <string name="import_files">Pilih file</string>
