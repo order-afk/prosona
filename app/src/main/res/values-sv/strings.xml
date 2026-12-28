@@ -67,7 +67,6 @@
     <string name="cd_pause">Pausa</string>
     <string name="cd_resume">Fortsätt</string>
     <string name="state_preparing_audio">Förbereder ljud</string>
-    <string name="cd_engine">Röst: %1$s</string>
     <string name="cd_engine_lowered">Röst: huvudrösten, lättad just nu så att uppspelningen flyter</string>
     <string name="cd_engine_auto">Röst: en lättare röst just nu. Din huvudröst kommer tillbaka av sig själv.</string>
     <string name="cd_speed">Hastighet %1$s</string>
@@ -562,6 +561,7 @@
     <string name="cd_brightness_auto_on">Automatisk ljusstyrka, på</string>
     <string name="cd_brightness_auto_off">Automatisk ljusstyrka, av</string>
     <string name="cd_brightness_slider">Ljusstyrka</string>
+    <string name="cd_volume_slider">Volym</string>
     <string name="cd_brightness_collapse">Dölj ljusstyrkan</string>
     <string name="cd_brightness_expand">Visa ljusstyrkan</string>
     <string name="backup_preview_fonts">Egna typsnitt</string>
@@ -638,6 +638,8 @@
     <string name="cd_reader_modes">Läsläge</string>
     <string name="cd_speaker_pill">Talar nu: %1$s</string>
     <string name="listen_quote_sentence">Citera meningen</string>
+    <string name="listen_bookmark">Bokmärke</string>
+    <string name="listen_quote">Citat</string>
     <!-- Issue #75: several files, the linked folder and its sync -->
     <string name="import_title">Lägg till böcker</string>
     <string name="import_files">Välj filer</string>

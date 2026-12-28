@@ -67,7 +67,6 @@
     <string name="cd_pause">Tạm dừng</string>
     <string name="cd_resume">Tiếp tục</string>
     <string name="state_preparing_audio">Đang chuẩn bị âm thanh</string>
-    <string name="cd_engine">Giọng: %1$s</string>
     <string name="cd_engine_lowered">Giọng: giọng chính, tạm thời được làm nhẹ để phát không bị ngắt</string>
     <string name="cd_engine_auto">Giọng: tạm thời dùng giọng nhẹ. Giọng chính của bạn sẽ tự quay lại.</string>
     <string name="cd_speed">Tốc độ %1$s</string>
@@ -545,6 +544,7 @@
     <string name="cd_brightness_auto_on">Độ sáng tự động, đang bật</string>
     <string name="cd_brightness_auto_off">Độ sáng tự động, đang tắt</string>
     <string name="cd_brightness_slider">Độ sáng</string>
+    <string name="cd_volume_slider">Âm lượng</string>
     <string name="cd_brightness_collapse">Ẩn độ sáng</string>
     <string name="cd_brightness_expand">Hiện độ sáng</string>
     <string name="backup_preview_fonts">Phông chữ tùy chỉnh</string>
@@ -619,6 +619,8 @@
     <string name="cd_reader_modes">Chế độ đọc</string>
     <string name="cd_speaker_pill">Đang nói: %1$s</string>
     <string name="listen_quote_sentence">Trích câu này</string>
+    <string name="listen_bookmark">Dấu trang</string>
+    <string name="listen_quote">Trích dẫn</string>
     <!-- Issue #75: several files, the linked folder and its sync -->
     <string name="import_title">Thêm sách</string>
     <string name="import_files">Chọn tệp</string>

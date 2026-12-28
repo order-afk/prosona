@@ -5,8 +5,10 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Surface
@@ -47,6 +49,7 @@ import app.dinle.data.AccentPalette
 import app.dinle.data.AppLanguage
 import app.dinle.data.AppTheme
 import app.dinle.data.ColorSource
+import app.dinle.data.Settings
 import app.dinle.data.repository.StatsBreakdown
 import app.dinle.domain.library.ShelfQuery
 import app.dinle.domain.library.ShelfStatus
@@ -88,17 +91,19 @@ import app.dinle.ui.now.GoalState
 import app.dinle.ui.now.HeroItem
 import app.dinle.ui.now.NowEmptyState
 import app.dinle.ui.now.NowHero
+import app.dinle.ui.reader.ActiveSpeaker
+import app.dinle.ui.reader.EnginePill
 import app.dinle.ui.reader.ListenBar
 import app.dinle.ui.reader.ListenState
+import app.dinle.ui.reader.ListenTopBar
 import app.dinle.ui.reader.ListeningSheet
-import app.dinle.ui.reader.MODE_BAR_LARGE_FONT_SCALE
-import app.dinle.ui.reader.MODE_ICON_DP
-import app.dinle.ui.reader.MODE_ICON_GAP_DP
-import app.dinle.ui.reader.MODE_LABEL_MIN_SP
-import app.dinle.ui.reader.MODE_SEGMENT_PADDING_DP
+import app.dinle.ui.reader.ManualHold
+import app.dinle.ui.reader.ReaderListenStage
 import app.dinle.ui.reader.ReaderMode
 import app.dinle.ui.reader.ReaderModeBar
 import app.dinle.ui.reader.ReaderViewModel
+import app.dinle.ui.reader.StageActions
+import app.dinle.ui.reader.StageState
 import app.dinle.ui.reader.VoiceChoice
 import app.dinle.ui.settings.ColorSheet
 import app.dinle.ui.settings.SettingsScreen
@@ -151,6 +156,7 @@ class LayoutMatrixTest {
             var shown by mutableStateOf<Surface?>(null)
             var density = Density(1f)
             lateinit var words: (Int) -> String
+            lateinit var transport: Set<String>
             scenario.onActivity { activity ->
                 val config = activity.resources.configuration
                 assertEquals("language", language, AppLanguage.fromLanguageTags(config.locales.toLanguageTags()))
@@ -158,6 +164,7 @@ class LayoutMatrixTest {
                 assertEquals("direction", language == AppLanguage.AR, config.layoutDirection == android.view.View.LAYOUT_DIRECTION_RTL)
                 density = Density(activity.resources.displayMetrics.density, scale)
                 words = { id -> activity.getString(id) }
+                transport = TRANSPORT.map(words).toSet() + activity.getString(R.string.cd_speed, "1.2×") + activity.getString(R.string.cd_sleep_on, activity.getString(R.string.sleep_end_of_chapter))
                 val app = activity.application as DinleApp
                 activity.setContent {
                     DinleTheme(AppTheme.PAPER, NO_BOOK_SEED) {
@@ -179,7 +186,7 @@ class LayoutMatrixTest {
                     listOf("nothing on screen")
                 } else {
                     ScreenAudit.layout(part, density, userText = setOf(BOOK.title), shrinks = surface.shrinks?.invoke(scale)) +
-                        ScreenAudit.accessibility(mergedPart, density, rtl, alwaysLtr = TRANSPORT.map(words).toSet()) +
+                        ScreenAudit.accessibility(mergedPart, density, rtl, alwaysLtr = transport) +
                         ScreenAudit.order(mergedPart, surface.fromStart.map(words).let { if (rtl) it.reversed() else it }) +
                         ScreenAudit.order(mergedPart, surface.fromLeft.map(words))
                 }
@@ -191,7 +198,7 @@ class LayoutMatrixTest {
 
     private companion object {
         val BOOK = Book(BookId("0123456789abcdef"), "Test", null, BookLanguage.EN, emptyList(), null, 2)
-        val TRANSPORT = listOf(R.string.cd_previous_sentence, R.string.cd_play, R.string.cd_pause, R.string.cd_next_sentence)
+        val TRANSPORT = listOf(R.string.cd_previous_sentence, R.string.cd_play, R.string.cd_pause, R.string.cd_next_sentence, R.string.cd_sleep_off)
 
         val IMPORTED = BatchSummary(
             added = 1888,
@@ -210,17 +217,16 @@ class LayoutMatrixTest {
             Surface(
                 "ReaderModeBar-${mode.name}",
                 fromStart = listOf(R.string.reader_mode_listen, R.string.reader_mode_sync, R.string.reader_mode_read),
-                shrinks = { scale ->
-                    val icon = if (scale >= MODE_BAR_LARGE_FONT_SCALE) 0f else MODE_ICON_DP + MODE_ICON_GAP_DP
-                    ScreenAudit.Shrinks(MODE_LABEL_MIN_SP, 2 * MODE_SEGMENT_PADDING_DP + icon)
-                },
             ) { AtBottom { ReaderModeBar(mode, onSelect = {}) } }
         } + listOf(
-            dock("ListenBar-idle", ListenState(), EngineKind.QUALITY),
-            // The widest state: the safety net's label beside a set sleep timer.
-            dock("ListenBar-auto", PLAYING.copy(engine = EngineKind.ECO, sleepTimer = SleepTimer.EndOfChapter), EngineKind.ECO, DowngradeReason.THERMAL),
-            dock("ListenBar-lowered", PLAYING.copy(degraded = true), EngineKind.QUALITY, DowngradeReason.THERMAL),
-            dock("ListenBar-noVoice", ListenState(PlaybackStatus.ERROR, error = PlaybackError.NO_MODEL.name), EngineKind.QUALITY),
+            dock("ListenBar-idle", ListenState()),
+            dock("ListenBar-sleep", PLAYING.copy(sleepTimer = SleepTimer.EndOfChapter)),
+            dock("ListenBar-noVoice", ListenState(PlaybackStatus.ERROR, error = PlaybackError.NO_MODEL.name)),
+            // Persona keeps room for a name of two lines; Sona's longest line is the safety net's.
+            stage("Stage-narrator", PLAYING.copy(sleepTimer = SleepTimer.EndOfChapter), ActiveSpeaker.Narrator(4), EnginePill.MAIN),
+            stage("Stage-sona", ListenState(), ActiveSpeaker.Sona(EngineKind.QUALITY, 10), EnginePill.MAIN),
+            stage("Stage-auto", PLAYING.copy(engine = EngineKind.ECO), ActiveSpeaker.Sona(EngineKind.ECO, null), EnginePill.LIGHTER_AUTO),
+            stage("Stage-noVoice", ListenState(PlaybackStatus.ERROR, error = PlaybackError.NO_MODEL.name), ActiveSpeaker.Sona(EngineKind.QUALITY, null), EnginePill.MAIN),
             Surface("ListeningSheet") { app ->
                 val vm = remember { app.readerViewModel(BOOK.id) }
                 ListeningSheet(
@@ -316,12 +322,34 @@ class LayoutMatrixTest {
 
         fun SemanticsNode.isTab(): Boolean = config.getOrNull(SemanticsProperties.Role) == Role.Tab
 
-        fun dock(name: String, listen: ListenState, engine: EngineKind, reason: DowngradeReason = DowngradeReason.NONE): Surface = Surface(
-            name,
-            fromLeft = listOf(R.string.cd_previous_sentence, if (listen.active) R.string.cd_pause else R.string.cd_play, R.string.cd_next_sentence),
-        ) {
+        fun buttons(listen: ListenState): List<Int> = listOf(R.string.cd_previous_sentence, if (listen.active) R.string.cd_pause else R.string.cd_play, R.string.cd_next_sentence)
+
+        fun dock(name: String, listen: ListenState): Surface = Surface(name, fromLeft = buttons(listen)) {
             AtBottom {
-                ListenBar(listen, engine, speed = 1.2f, chapterProgress = 0.4f, onPlayPause = {}, onSkip = {}, onOpenListening = {}, onOpenModels = {}, downgradeReason = reason)
+                ListenBar(listen, speed = 1.2f, chapterProgress = 0.4f, onPlayPause = {}, onSkip = {}, onOpenListening = {}, onOpenModels = {})
+            }
+        }
+
+        /** As it stands between its bars in the reader. */
+        fun stage(name: String, listen: ListenState, speaker: ActiveSpeaker, heard: EnginePill): Surface = Surface(
+            name,
+            fromStart = listOf(R.string.reader_contents, R.string.sentence_bookmark_add, R.string.listen_quote_sentence),
+            fromLeft = buttons(listen),
+        ) { _ ->
+            val state = StageState(
+                BOOK, chapterTitle = BOOK.title, listen, speaker, heard, paragraph = null, Settings(speed = 1.2f),
+                progress = 0.4f, minutesLeft = 85, bookmarked = false, canActOnSentence = true,
+            )
+            val actions = StageActions({}, {}, {}, {}, {}, {}, {}, {})
+            Column(Modifier.safeDrawingPadding()) {
+                ListenTopBar(state, actions, onBack = {}, WindowInsets(0))
+                ReaderListenStage(
+                    state,
+                    actions,
+                    remember { ManualHold() },
+                    Modifier.weight(1f),
+                )
+                ReaderModeBar(ReaderMode.LISTEN, onSelect = {})
             }
         }
 

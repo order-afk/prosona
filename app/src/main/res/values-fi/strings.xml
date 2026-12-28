@@ -66,7 +66,6 @@
     <string name="cd_pause">Keskeytä</string>
     <string name="cd_resume">Jatka</string>
     <string name="state_preparing_audio">Ääntä valmistellaan</string>
-    <string name="cd_engine">Ääni: %1$s</string>
     <string name="cd_engine_lowered">Ääni: pää-ääni, kevennettynä toistaiseksi, jotta toisto pysyy sujuvana</string>
     <string name="cd_engine_auto">Ääni: toistaiseksi kevyempi ääni. Pää-ääni palaa itsestään.</string>
     <string name="cd_speed">Nopeus %1$s</string>
@@ -553,6 +552,7 @@
     <string name="cd_brightness_auto_on">Automaattinen kirkkaus, käytössä</string>
     <string name="cd_brightness_auto_off">Automaattinen kirkkaus, pois käytöstä</string>
     <string name="cd_brightness_slider">Kirkkaus</string>
+    <string name="cd_volume_slider">Äänenvoimakkuus</string>
     <string name="cd_brightness_collapse">Piilota kirkkaus</string>
     <string name="cd_brightness_expand">Näytä kirkkaus</string>
     <string name="backup_preview_fonts">Omat fontit</string>
@@ -629,6 +629,8 @@
     <string name="cd_reader_modes">Lukutila</string>
     <string name="cd_speaker_pill">Nyt puhuu: %1$s</string>
     <string name="listen_quote_sentence">Lainaa tämä lause</string>
+    <string name="listen_bookmark">Kirjanmerkki</string>
+    <string name="listen_quote">Lainaus</string>
     <!-- Issue #75: several files, the linked folder and its sync -->
     <string name="import_title">Lisää kirjoja</string>
     <string name="import_files">Valitse tiedostot</string>

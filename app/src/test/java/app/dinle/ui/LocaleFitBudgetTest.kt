@@ -6,8 +6,7 @@ import org.junit.Test
 /**
  * Every translation but Turkish (found by its folder) in the fixed slots of a 360 dp phone at font scales 1.0, 1.3
  * and 2.0, by the estimate the other fit tests use (0.6 em per glyph, which overstates Roboto Medium by about 20 %).
- * Real widths are NEEDS-DEVICE. The Listen | Sync | Read bar, the segmented choices and the one-row dock are pinned
- * in their own tests.
+ * Real widths are NEEDS-DEVICE. The segmented choices and the dock are pinned in their own tests.
  */
 class LocaleFitBudgetTest {
     private val scales = listOf(1.0f, 1.3f, 2.0f)
@@ -28,13 +27,6 @@ class LocaleFitBudgetTest {
         }
     }
 
-    /** From 1.3 the voice pill has a row of its own: 360 - 24 (row padding) - 46 (pill padding, icon, gap). */
-    @Test fun listenBarVoicePill() = check(
-        listOf("engine_quality", "engine_quality_lowered", "engine_eco", "engine_eco_auto"),
-        sizeSp = 12f,
-        roomDp = 290f,
-    )
-
     /** Three tabs, one line each, ellipsized: 120 dp apiece. */
     @Test fun bottomNavigation() = check(listOf("tab_now", "tab_library", "tab_journal"), sizeSp = 12f, roomDp = 120f)
 
@@ -54,8 +46,8 @@ class LocaleFitBudgetTest {
         }
     }
 
-    /** The speaker pill ellipsizes by design; its fixed words stay about as short as English "Lighter voice". */
-    @Test fun speakerPillParts() {
+    /** Beside the cover the voice button has 96 dp: its fixed words stay about as short as English "Lighter voice". */
+    @Test fun speakerButtonParts() {
         for (language in FITTED_LOCALES) {
             val strings = localeStrings(language)
             listOf("cast_narrator", "engine_quality", "engine_eco").forEach {

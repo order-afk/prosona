@@ -13,6 +13,7 @@ import androidx.compose.runtime.Stable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -77,6 +78,52 @@ internal class ManualHold {
 }
 
 /**
+ * What a touch does to the reader's brightness, whichever control it is on: the strip's slider, or the bar of the Listen
+ * stage. All levels as the share of the track ([BrightnessControls.fractionOf]).
+ */
+@Stable
+internal class BrightnessTouch(
+    private val hold: ManualHold,
+    private val stored: () -> Float,
+    private val auto: () -> Boolean,
+    private val store: (level: Float) -> Unit,
+) {
+    /** The window level on the screen now: the finger's, else the settings'. */
+    val shown: Float get() = hold.level ?: stored()
+    val fraction: Float get() = BrightnessControls.fractionOf(shown)
+
+    fun move(to: Float) {
+        val first = !hold.touching
+        hold.touching = true
+        hold.show(BrightnessControls.valueAt(to))
+        // §2.4: a touch while auto is on turns auto off now and stores the level, not only at release.
+        if (first && auto()) commit()
+    }
+
+    fun release() {
+        commit()
+        hold.touching = false
+    }
+
+    private fun commit() {
+        hold.level?.let(store)
+    }
+}
+
+@Composable
+internal fun rememberBrightnessTouch(settings: Settings, onUpdate: ((Settings) -> Settings) -> Unit, hold: ManualHold): BrightnessTouch {
+    val palette by rememberUpdatedState(LocalPalette.current)
+    // While auto is on the thumb stands where the phone's own brightness is, and moves with it.
+    val system = rememberSystemBrightness(follow = settings.brightnessAuto)
+    val stored by rememberUpdatedState(BrightnessControls.shownValue(settings, palette, system))
+    val auto by rememberUpdatedState(settings.brightnessAuto)
+    val update by rememberUpdatedState(onUpdate)
+    return remember(hold) {
+        BrightnessTouch(hold, { stored }, { auto }) { level -> update { BrightnessControls.onSliderTouch(it, palette, level) } }
+    }
+}
+
+/**
  * v1.5.1 §2.2: the brightness slider: a 2 dp ember track and a plain round ember thumb drawn in one [Canvas], both on
  * the 48 dp box's centre line ([ScrubberGeometry.centreY]). The sun is the strip's leftmost button, not the thumb.
  *
@@ -93,19 +140,9 @@ internal fun BrightnessSlider(
     modifier: Modifier = Modifier,
 ) {
     val colors = MaterialTheme.colorScheme
-    val palette = LocalPalette.current
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-    // While auto is on the thumb stands where the phone's own brightness is, and moves with it.
-    val system = rememberSystemBrightness(follow = settings.brightnessAuto)
-    val stored by rememberUpdatedState(BrightnessControls.shownValue(settings, palette, system))
-    val shown = hold.level ?: stored
-    val auto by rememberUpdatedState(settings.brightnessAuto)
-    val update by rememberUpdatedState(onUpdate)
-    val currentPalette by rememberUpdatedState(palette)
-
-    val commit: () -> Unit = {
-        hold.level?.let { level -> update { BrightnessControls.onSliderTouch(it, currentPalette, level) } }
-    }
+    val touch = rememberBrightnessTouch(settings, onUpdate, hold)
+    val shown = touch.shown
 
     val description = stringResource(R.string.cd_brightness_slider)
     val percent = stringResource(R.string.percent_value, BrightnessControls.percent(shown))
@@ -123,18 +160,13 @@ internal fun BrightnessSlider(
                     val down = awaitFirstDown()
                     down.consume()
                     val width = size.width.toFloat()
-                    val at = { x: Float -> BrightnessControls.valueAt(ScrubberGeometry.fractionAt(x, width, thumbPx, rtl)) }
-                    hold.touching = true
                     // Like a slider, the press itself moves the thumb under the finger.
-                    hold.show(at(down.position.x))
-                    // §2.4: a touch while auto is on turns auto off now and stores the level, not only at release.
-                    if (auto) commit()
+                    touch.move(ScrubberGeometry.fractionAt(down.position.x, width, thumbPx, rtl))
                     drag(down.id) { change ->
-                        hold.show(at(change.position.x))
+                        touch.move(ScrubberGeometry.fractionAt(change.position.x, width, thumbPx, rtl))
                         change.consume()
                     }
-                    commit()
-                    hold.touching = false
+                    touch.release()
                 }
             }
             .onKeyEvent { event ->
@@ -144,8 +176,8 @@ internal fun BrightnessSlider(
                     Key.DirectionLeft -> if (rtl) KEY_STEP else -KEY_STEP
                     else -> return@onKeyEvent false
                 }
-                hold.show(BrightnessControls.valueAt(BrightnessControls.fractionOf(hold.level ?: stored) + step))
-                commit()
+                touch.move(touch.fraction + step)
+                touch.release()
                 true
             }
             .focusable()
@@ -154,8 +186,8 @@ internal fun BrightnessSlider(
                 stateDescription = percent
                 progressBarRangeInfo = ProgressBarRangeInfo(BrightnessControls.fractionOf(shown), 0f..1f)
                 setProgress { fraction ->
-                    hold.show(BrightnessControls.valueAt(fraction))
-                    commit()
+                    touch.move(fraction)
+                    touch.release()
                     true
                 }
             },

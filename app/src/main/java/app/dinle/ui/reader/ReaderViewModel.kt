@@ -135,7 +135,7 @@ class ReaderViewModel(
      * [settings], never written back to it.
      */
     val runtime: StateFlow<EffectivePlaybackState> = MutableStateFlow(EffectivePlaybackState()),
-    /** The voice cast store, read only, for the Listen stage's speaker pill; null shows the Sona voice alone. */
+    /** The voice cast store, read only, for the Listen stage's voice button; null shows the Sona voice alone. */
     private val castRepository: CastRepository? = null,
 ) : ViewModel() {
     private val _state = MutableStateFlow(ReaderUiState())
@@ -156,7 +156,7 @@ class ReaderViewModel(
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     /**
-     * The book's cast as the Listen stage's speaker pill reads it: who speaks in each sentence, re-read whenever the
+     * The book's cast as the Listen stage's voice button reads it: who speaks in each sentence, re-read whenever the
      * cast changes (an analysis, a voice pick). Never handed to playback, which keeps its own CastPlanner.
      */
     @OptIn(ExperimentalCoroutinesApi::class)
@@ -176,7 +176,7 @@ class ReaderViewModel(
     } ?: flowOf(CastView.EMPTY)
 
     /**
-     * The Listen stage's pill: the Persona character (or narrator) of the sentence heard, or the Sona voice. While
+     * The Listen stage's voice button: the Persona character (or narrator) of the sentence heard, or the Sona voice. While
      * heard it follows what really plays (runtime), so a step down to one voice reads as Sona, never as a choice.
      */
     val speaker: StateFlow<ActiveSpeaker> = combine(listen, runtime, voice, settings, castView) { l, rt, v, s, c ->

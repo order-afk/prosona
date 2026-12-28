@@ -47,8 +47,9 @@ Long descriptive text goes in subtitle or help strings (`cast_mode_single_sub`, 
 
 | Check | Pass condition |
 |---|---|
-| `ListenBar` height | Identical while playing, paused, buffering, with the sleep timer on, and in error; two status rows from font scale 1.3 |
-| `ListenBar` voice pill at 2.0 | Full "Lighter voice · auto" / "Hafif ses · oto" label on its own row, never truncated |
+| `ListenBar` height | Identical while playing, paused, buffering and with the sleep timer on; an error adds a row on top and Play stays where it is |
+| Listen stage at 2.0 | Bars flat, "Lighter voice · auto" / "Hafif ses · oto" whole under Sona, every control reachable by scrolling |
+| Listen stage, TalkBack | "Brightness" and "Volume" as sliders with a percentage; the voice button names the new speaker when focused and never by itself |
 | `ThemeSwatches` at 2.0, TR | "Otomatik" and "Siyah" on one line each; the row scrolls instead of clipping |
 | Settings at 2.0, TR | Four groups; voice rows read "Ana ses · Türkçe" with a friendly pack name, never a raw model id; Default speed and pause sliders keep their labels on one line |
 | `AdaptiveSegments` at 2.0 (Voice cast, three segments) | Stacked full-width rows; no word breaks; TalkBack still reads radio button and selected |
@@ -80,7 +81,8 @@ the table, at both font scales.
 
 Then `./gradlew :app:lintDebug :app:assembleDebug`. Relevant classes:
 
-- `EngineStatusTest`: notices and pills.
+- `EngineStatusTest`: notices and the voice that is heard.
+- `ListenStagePlanTest`, `MediaVolumeTest`, `LevelBarTest`, `SpeakerChangeTest`, `SpeakerIconsTest`; with `-PreleaseQa`: `FullscreenReaderTest`, `SpeakerButtonTest`.
 - `VoicePackNamesTest`: friendly pack labels, never raw ids.
 - `SettingsViewModelTest`: retired engine setters, default speed commit, legacy Power Saver store.
 - `VoiceCastViewModelTest`: Persona states and fallback.

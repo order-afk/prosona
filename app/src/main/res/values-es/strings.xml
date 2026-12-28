@@ -66,7 +66,6 @@
     <string name="cd_pause">Pausar</string>
     <string name="cd_resume">Continuar</string>
     <string name="state_preparing_audio">Preparando el audio</string>
-    <string name="cd_engine">Voz: %1$s</string>
     <string name="cd_engine_lowered">Voz: la voz principal, aligerada por ahora para que la reproducción sea fluida</string>
     <string name="cd_engine_auto">Voz: una voz ligera por ahora. Tu voz principal volverá sola.</string>
     <string name="cd_speed">Velocidad %1$s</string>
@@ -570,6 +569,7 @@
     <string name="cd_brightness_auto_on">Brillo automático, activado</string>
     <string name="cd_brightness_auto_off">Brillo automático, desactivado</string>
     <string name="cd_brightness_slider">Brillo</string>
+    <string name="cd_volume_slider">Volumen</string>
     <string name="cd_brightness_collapse">Ocultar brillo</string>
     <string name="cd_brightness_expand">Mostrar brillo</string>
     <string name="backup_preview_fonts">Fuentes propias</string>
@@ -648,6 +648,8 @@
     <string name="cd_reader_modes">Modo de lectura</string>
     <string name="cd_speaker_pill">Habla ahora: %1$s</string>
     <string name="listen_quote_sentence">Citar esta frase</string>
+    <string name="listen_bookmark">Marcador</string>
+    <string name="listen_quote">Cita</string>
     <!-- Issue #75: several files, the linked folder and its sync -->
     <string name="import_title">Añadir libros</string>
     <string name="import_files">Elegir archivos</string>

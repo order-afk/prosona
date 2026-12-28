@@ -1,7 +1,10 @@
 package app.dinle.qa
 
 import android.app.Activity
+import android.content.Intent
 import android.graphics.Rect
+import android.media.AudioManager
+import android.os.Looper
 import android.view.View
 import android.view.WindowInsets
 import androidx.activity.compose.setContent
@@ -17,12 +20,15 @@ import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipe
 import androidx.compose.ui.unit.Density
 import androidx.core.graphics.Insets
 import androidx.core.view.DisplayCutoutCompat
 import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModelProvider
@@ -36,6 +42,7 @@ import app.dinle.core.model.Book
 import app.dinle.core.model.BookId
 import app.dinle.data.AppLanguage
 import app.dinle.data.AppTheme
+import app.dinle.data.ColorSource
 import app.dinle.data.PageFlipMode
 import app.dinle.data.Settings
 import app.dinle.importer.ImportResult
@@ -59,6 +66,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
 
 /** Issue #75, on the app's own reader with a real book: what moves, what a tap does, and what is given back. */
 @RunWith(AndroidJUnit4::class)
@@ -198,7 +206,9 @@ class FullscreenReaderTest {
                     mode(mode)
                     val root = compose.onAllNodes(isRoot(), useUnmergedTree = true).fetchSemanticsNodes()[0]
                     val merged = compose.onAllNodes(isRoot()).fetchSemanticsNodes()[0]
-                    val transport = listOf(R.string.cd_previous_sentence, R.string.cd_play, R.string.cd_next_sentence).map { string(it) }
+                    lateinit var speed: String
+                    scenario.onActivity { speed = it.getString(R.string.cd_speed, "1.0×") }
+                    val transport = listOf(R.string.cd_previous_sentence, R.string.cd_play, R.string.cd_next_sentence, R.string.cd_sleep_off).map { string(it) } + speed
                     // The page lies under the chrome on purpose, and its first header is cut at 2.0x as it always was.
                     val under = listOf(MARK, MARK_AR, title, CHAPTER, string(R.string.chapter_of).substringBefore('%').trim())
                     val findings = ScreenAudit.layout(root, density, userText = setOf(title, CHAPTER)).filter { f -> !f.startsWith("overlap") || under.none { "\"$it" in f } } +
@@ -210,26 +220,25 @@ class FullscreenReaderTest {
         assertEquals("", found.joinToString("\n"))
     }
 
-    // --- Brightness on the Listen stage ---
+    // --- The Listen stage (v1.9.0 spec §5.1) ---
 
+    private fun audio(): AudioManager = app.getSystemService(AudioManager::class.java)
+
+    /** The bars stand up where the cover leaves them room, and lie flat on a low screen and at large text. */
     @Test
-    fun listensSunSwapsTheActionsForTheSliderAndMovesNothing() {
-        for (landscape in listOf(false, true)) for (language in LANGUAGES) for (scale in listOf(1f, 2f)) {
-            val case = "${language.tag} $scale landscape=$landscape"
-            RuntimeEnvironment.setQualifiers(if (landscape) "+w740dp-h360dp-land" else "+w360dp-h740dp-port")
+    fun theTwoBarsAreAlwaysThereStandingWhereTheyHaveRoom() {
+        val standing = listOf("w390dp-h844dp-port", "w360dp-h800dp-port", "w740dp-h360dp-land")
+        val flat = listOf("w360dp-h640dp-port", "w320dp-h568dp-port")
+        for (size in standing + flat) for (language in LANGUAGES) for (scale in listOf(1f, 2f)) {
+            val case = "$size ${language.tag} $scale"
+            RuntimeEnvironment.setQualifiers("+$size")
             open(language, scale, language == AppLanguage.AR, Settings()) {
+                phone()
                 mode(R.string.reader_mode_listen)
-                assertNull("$case: closed at first", described(R.string.cd_brightness_slider))
-                val play = described(R.string.cd_play)!!.boundsInRoot
-                press(R.string.cd_brightness_expand)
-                assertNotNull("$case: the slider", described(R.string.cd_brightness_slider))
-                assertNotNull("$case: the sun", described(R.string.cd_brightness_auto_on))
-                assertNull("$case: in the actions' place", described(R.string.listen_quote_sentence))
-                assertEquals("$case: the transport stays", play, described(R.string.cd_play)!!.boundsInRoot)
-                press(R.string.cd_brightness_collapse)
-                assertNull("$case: closed again", described(R.string.cd_brightness_slider))
-                assertNotNull("$case: the actions are back", described(R.string.listen_quote_sentence))
-                assertEquals("$case: still there", play, described(R.string.cd_play)!!.boundsInRoot)
+                val bars = listOf(R.string.cd_brightness_slider, R.string.cd_volume_slider).map { checkNotNull(described(it)) { "$case: ${string(it)}" } }
+                for (bar in bars) assertEquals("$case: ${bar.size}", scale == 1f && size in standing, bar.size.height > bar.size.width)
+                assertNull("$case: no button opens or closes them", described(R.string.cd_brightness_expand) ?: described(R.string.cd_brightness_collapse))
+                for (action in listOf(R.string.reader_contents, R.string.sentence_bookmark_add, R.string.listen_quote_sentence)) assertNotNull("$case: ${string(action)}", described(action))
             }
         }
     }
@@ -237,26 +246,79 @@ class FullscreenReaderTest {
     /** On a 360 dp phone the next-sentence button was cut off beside the cover, and the last row pushed out of sight. */
     @Test
     fun onASmallPhoneListenShowsEveryControlWholeWithoutScrolling() {
-        for (height in listOf(640, 740)) for (language in LANGUAGES) for (scale in listOf(1f, 1.3f)) {
-            RuntimeEnvironment.setQualifiers("+w360dp-h${height}dp-port")
+        for (size in listOf("w360dp-h640dp-port", "w360dp-h740dp-port", "w320dp-h600dp-port", "w740dp-h360dp-land", "w600dp-h480dp-land")) for (language in LANGUAGES) for (scale in listOf(1f, 1.3f)) {
+            if (scale > 1f && !size.startsWith("w360")) continue // scrolls
+            RuntimeEnvironment.setQualifiers("+$size")
             open(language, scale, language == AppLanguage.AR, Settings()) {
                 phone()
                 mode(R.string.reader_mode_listen)
-                val sizes = mapOf(R.string.cd_previous_sentence to 56, R.string.cd_play to 64, R.string.cd_next_sentence to 56, R.string.cd_brightness_expand to 40)
+                val skip = if (size.startsWith("w320")) 48 else 56
+                val sizes = mapOf(
+                    R.string.action_back to 48, R.string.listening_title to 48,
+                    R.string.cd_brightness_slider to 48, R.string.cd_volume_slider to 48,
+                    R.string.cd_previous_sentence to skip, R.string.cd_play to (if (size.endsWith("land")) 68 else 76), R.string.cd_next_sentence to skip, R.string.cd_sleep_off to 48,
+                    R.string.reader_contents to 48, R.string.sentence_bookmark_add to 48, R.string.listen_quote_sentence to 48,
+                )
                 for ((control, dp) in sizes) {
-                    val node = described(control)!!
+                    val node = checkNotNull(described(control)) { "$size ${language.tag} $scale ${string(control)}" }
                     // boundsInRoot is what the stage leaves visible of the node.
                     val seen = node.boundsInRoot.let { minOf(it.width, it.height) }
-                    assertTrue("$height ${language.tag} $scale ${string(control)}: $seen px", seen >= dp * density.density - 1f)
+                    assertTrue("$size ${language.tag} $scale ${string(control)}: $seen px", seen >= dp * density.density - 1f)
                 }
             }
         }
     }
 
     @Test
+    fun theVolumeBarIsThePhonesMediaVolumeBothWays() = open(AppLanguage.EN, 1f, false, Settings()) {
+        audio().setStreamVolume(AudioManager.STREAM_MUSIC, 6, 0)
+        mode(R.string.reader_mode_listen)
+        val bar = hasContentDescription(string(R.string.cd_volume_slider))
+        fun percent() = compose.onNode(bar).fetchSemanticsNode().config[SemanticsProperties.StateDescription]
+        assertEquals("40%", percent())
+        compose.onNode(bar).performSemanticsAction(SemanticsActions.SetProgress) { it(0.8f) }
+        compose.waitForIdle()
+        assertEquals(12, audio().getStreamVolume(AudioManager.STREAM_MUSIC))
+        assertEquals("80%", percent())
+        // The volume keys: the phone changes its volume and says so.
+        audio().setStreamVolume(AudioManager.STREAM_MUSIC, 3, 0)
+        app.sendBroadcast(Intent("android.media.VOLUME_CHANGED_ACTION"))
+        shadowOf(Looper.getMainLooper()).idle()
+        compose.waitForIdle()
+        assertEquals("20%", percent())
+        // A finger: the press itself sets the level, the foot of the bar is silence.
+        compose.onNode(bar).performTouchInput { down(percentOffset(0.5f, 0.5f)) }
+        compose.waitForIdle()
+        assertEquals("50%", percent())
+        compose.onNode(bar).performTouchInput { moveTo(percentOffset(0.5f, 1.2f)); up() }
+        compose.waitForIdle()
+        assertEquals("0%", percent())
+        assertEquals(0, audio().getStreamVolume(AudioManager.STREAM_MUSIC))
+    }
+
+    /** Lying flat the bars are in a page that may scroll: a finger that goes up or down passes over them. */
+    @Test
+    fun aScrollOverAFlatBarDoesNotChangeTheVolume() {
+        RuntimeEnvironment.setQualifiers("+w360dp-h640dp-port")
+        open(AppLanguage.EN, 2f, false, Settings()) {
+            phone()
+            audio().setStreamVolume(AudioManager.STREAM_MUSIC, 6, 0)
+            mode(R.string.reader_mode_listen)
+            fun volume() = audio().getStreamVolume(AudioManager.STREAM_MUSIC)
+            val bar = compose.onNode(hasContentDescription(string(R.string.cd_volume_slider)))
+            bar.performTouchInput { swipe(percentOffset(0.9f, 0.9f), percentOffset(0.9f, -4f)) }
+            assertEquals("a scroll", 6, volume())
+            bar.performScrollTo()
+            bar.performTouchInput { click(percentOffset(0.2f, 0.5f)) }
+            assertEquals("a tap", 3, volume())
+            bar.performTouchInput { swipe(percentOffset(0.2f, 0.5f), percentOffset(0.8f, 0.5f)) }
+            assertEquals("a drag along it", 12, volume())
+        }
+    }
+
+    @Test
     fun aLevelSetInListenIsTheOneReadShows() = open(AppLanguage.EN, 1f, false, Settings()) {
         mode(R.string.reader_mode_listen)
-        press(R.string.cd_brightness_expand)
         val slider = hasContentDescription(string(R.string.cd_brightness_slider))
         compose.onNode(slider).performSemanticsAction(SemanticsActions.SetProgress) { it(0.3f) }
         compose.waitUntil(15_000) { // written to the store in the background
@@ -267,6 +329,28 @@ class FullscreenReaderTest {
         assertEquals("30%", level)
         mode(R.string.reader_mode_read)
         assertEquals(level, compose.onNode(slider).fetchSemanticsNode().config[SemanticsProperties.StateDescription])
+        // The way back to the phone's own brightness is the sun, as it is there.
+        mode(R.string.reader_mode_listen)
+        press(R.string.cd_brightness_auto_off)
+        compose.waitUntil(15_000) {
+            compose.waitForIdle()
+            vm.settings.value.brightnessAuto
+        }
+    }
+
+    /** The clock stands on the book's colour in Listen, on the page in the other two. */
+    @Test
+    fun theStatusBarsIconsFollowTheColourUnderThem() = open(AppLanguage.EN, 1f, false, Settings(colorSource = ColorSource.ACCENT)) { // not the cover's: it is another one every time
+        fun darkIcons(): Boolean {
+            var dark = false
+            scenario.onActivity { dark = WindowCompat.getInsetsController(it.window, it.window.decorView).isAppearanceLightStatusBars }
+            return dark
+        }
+        assertTrue("a white page", darkIcons())
+        mode(R.string.reader_mode_listen)
+        assertFalse("a deep colour", darkIcons())
+        mode(R.string.reader_mode_sync)
+        assertTrue("back on the page", darkIcons())
     }
 
     // --- System bars ---

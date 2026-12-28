@@ -64,7 +64,6 @@
     <string name="cd_pause">Szünet</string>
     <string name="cd_resume">Folytatás</string>
     <string name="state_preparing_audio">Hang előkészítése</string>
-    <string name="cd_engine">Hang: %1$s</string>
     <string name="cd_engine_lowered">Hang: fő hang, most könnyítve, hogy a lejátszás folyamatos maradjon</string>
     <string name="cd_engine_auto">Hang: most egy könnyebb hang. A fő hangod magától visszatér.</string>
     <string name="cd_speed">Sebesség: %1$s</string>
@@ -549,6 +548,7 @@
     <string name="cd_brightness_auto_on">Automatikus fényerő, bekapcsolva</string>
     <string name="cd_brightness_auto_off">Automatikus fényerő, kikapcsolva</string>
     <string name="cd_brightness_slider">Fényerő</string>
+    <string name="cd_volume_slider">Hangerő</string>
     <string name="cd_brightness_collapse">Fényerő elrejtése</string>
     <string name="cd_brightness_expand">Fényerő megjelenítése</string>
     <string name="backup_preview_fonts">Saját betűtípusok</string>
@@ -625,6 +625,8 @@
     <string name="cd_reader_modes">Olvasó mód</string>
     <string name="cd_speaker_pill">Most beszél: %1$s</string>
     <string name="listen_quote_sentence">Mondat mentése idézetként</string>
+    <string name="listen_bookmark">Könyvjelző</string>
+    <string name="listen_quote">Idézet</string>
     <!-- Issue #75: several files, the linked folder and its sync -->
     <string name="import_title">Könyvek hozzáadása</string>
     <string name="import_files">Fájlok kiválasztása</string>

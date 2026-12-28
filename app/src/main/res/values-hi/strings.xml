@@ -67,7 +67,6 @@
     <string name="cd_pause">रोकें</string>
     <string name="cd_resume">फिर से चलाएँ</string>
     <string name="state_preparing_audio">आवाज़ तैयार हो रही है</string>
-    <string name="cd_engine">आवाज़: %1$s</string>
     <string name="cd_engine_lowered">आवाज़: मुख्य आवाज़, फ़िलहाल थोड़ी हल्की, ताकि सुनना बिना रुके चलता रहे</string>
     <string name="cd_engine_auto">आवाज़: फ़िलहाल एक हल्की आवाज़। आपकी मुख्य आवाज़ अपने आप लौट आएगी।</string>
     <string name="cd_speed">गति %1$s</string>
@@ -562,6 +561,7 @@
     <string name="cd_brightness_auto_on">अपने आप चमक, चालू</string>
     <string name="cd_brightness_auto_off">अपने आप चमक, बंद</string>
     <string name="cd_brightness_slider">चमक</string>
+    <string name="cd_volume_slider">वॉल्यूम</string>
     <string name="cd_brightness_collapse">चमक छिपाएँ</string>
     <string name="cd_brightness_expand">चमक दिखाएँ</string>
     <string name="backup_preview_fonts">मेरे जोड़े फ़ॉन्ट</string>
@@ -638,6 +638,8 @@
     <string name="cd_reader_modes">पढ़ने का तरीका</string>
     <string name="cd_speaker_pill">अभी की आवाज़: %1$s</string>
     <string name="listen_quote_sentence">यह वाक्य उद्धरण में सेव करें</string>
+    <string name="listen_bookmark">बुकमार्क</string>
+    <string name="listen_quote">उद्धरण</string>
     <!-- Issue #75: several files, the linked folder and its sync -->
     <string name="import_title">किताबें जोड़ें</string>
     <string name="import_files">फ़ाइलें चुनें</string>

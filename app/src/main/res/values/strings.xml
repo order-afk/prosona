@@ -68,7 +68,6 @@
     <string name="cd_pause">Pause</string>
     <string name="cd_resume">Resume</string>
     <string name="state_preparing_audio">Preparing audio</string>
-    <string name="cd_engine">Voice: %1$s</string>
     <string name="cd_engine_lowered">Voice: main voice, lightened for now to keep playback smooth</string>
     <string name="cd_engine_auto">Voice: a lighter voice for now. Your main voice returns on its own.</string>
     <string name="cd_speed">Speed %1$s</string>
@@ -569,6 +568,7 @@
     <string name="cd_brightness_auto_on">Automatic brightness, on</string>
     <string name="cd_brightness_auto_off">Automatic brightness, off</string>
     <string name="cd_brightness_slider">Brightness</string>
+    <string name="cd_volume_slider">Volume</string>
     <string name="cd_brightness_collapse">Hide brightness</string>
     <string name="cd_brightness_expand">Show brightness</string>
     <string name="backup_preview_fonts">Custom fonts</string>
@@ -645,6 +645,8 @@
     <string name="cd_reader_modes">Reader mode</string>
     <string name="cd_speaker_pill">Now speaking: %1$s</string>
     <string name="listen_quote_sentence">Quote this sentence</string>
+    <string name="listen_bookmark">Bookmark</string>
+    <string name="listen_quote">Quote</string>
     <!-- Issue #75: several files, the linked folder and its sync -->
     <string name="import_title">Add books</string>
     <string name="import_files">Choose files</string>

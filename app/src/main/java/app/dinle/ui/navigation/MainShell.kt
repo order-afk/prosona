@@ -2,43 +2,27 @@ package app.dinle.ui.navigation
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBarDefaults
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.saveable.SaveableStateHolder
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import app.dinle.AppContainer
 import app.dinle.ui.common.MiniPlayerBar
-import app.dinle.ui.common.rememberFittedStyle
+import app.dinle.ui.common.NameBar
+import app.dinle.ui.common.NameBarColors
 import app.dinle.ui.journal.JournalScreen
 import app.dinle.ui.library.LibraryScreen
 import app.dinle.ui.nav.Navigator
@@ -107,48 +91,15 @@ fun MainShell(
     }
 }
 
-/** The three tabs' names share one size, the largest at which the longest is whole. */
-private val TAB_SIDE = 4.dp
-private val TAB_MARK = 3.dp
-
-/**
- * v1.9.0 spec §5: names without pictures on the page's own surface, the chosen one marked at the top in the book's colour.
- * The height follows the font scale alone, so switching tabs moves nothing.
- */
+/** v1.9.0 spec §5: the three tabs on the page's own surface, the chosen one marked in the book's colour. */
 @Composable
 internal fun TabBar(selected: MainTab, onTab: (MainTab) -> Unit) {
     val colors = MaterialTheme.colorScheme
-    Surface(color = colors.surface) {
-        Column(Modifier.fillMaxWidth().windowInsetsPadding(NavigationBarDefaults.windowInsets)) {
-            HorizontalDivider(thickness = 1.dp, color = colors.outlineVariant)
-            BoxWithConstraints(Modifier.fillMaxWidth()) {
-                val names = MainTab.entries.map { stringResource(it.label) }
-                val room = constraints.maxWidth / MainTab.entries.size - with(LocalDensity.current) { (TAB_SIDE * 2).roundToPx() }
-                // Measured in the heavier weight, so a name keeps its size when it is chosen.
-                val style = rememberFittedStyle(names, MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.ExtraBold), room)
-                Row(Modifier.fillMaxWidth().selectableGroup()) {
-                    MainTab.entries.forEachIndexed { i, tab ->
-                        val chosen = tab == selected
-                        Box(
-                            Modifier
-                                .weight(1f)
-                                .selectable(selected = chosen, role = Role.Tab, onClick = { onTab(tab) })
-                                .drawBehind { if (chosen) drawRect(colors.primary, size = Size(size.width, TAB_MARK.toPx())) }
-                                .heightIn(min = 64.dp)
-                                .padding(horizontal = TAB_SIDE),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Text(
-                                names[i],
-                                style = if (chosen) style else style.copy(fontWeight = FontWeight.Medium),
-                                color = if (chosen) colors.onSurface else colors.onSurfaceVariant,
-                                maxLines = 1,
-                                softWrap = false,
-                            )
-                        }
-                    }
-                }
-            }
-        }
-    }
+    NameBar(
+        names = MainTab.entries.map { stringResource(it.label) },
+        selected = selected.ordinal,
+        onSelect = { onTab(MainTab.entries[it]) },
+        colors = NameBarColors(colors.surface, colors.onSurface, colors.onSurfaceVariant, colors.primary, colors.outlineVariant),
+        insets = NavigationBarDefaults.windowInsets,
+    )
 }

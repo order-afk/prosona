@@ -35,7 +35,6 @@ import app.dinle.core.model.ChapterText
 import app.dinle.core.model.PositionSource
 import app.dinle.core.model.ReadingPosition
 import app.dinle.core.search.SearchHit
-import app.dinle.core.tts.EngineKind
 import app.dinle.data.AppLanguage
 import app.dinle.data.AppTheme
 import app.dinle.data.repository.SentenceTarget
@@ -64,7 +63,6 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.runBlocking
 import org.junit.After
-import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -189,7 +187,7 @@ class FunctionalMatrixTest {
                 val layout = layouts().filter { it.layoutInput.text.text == title }.maxByOrNull { it.size.width } // the cover repeats it, small
                 report.record(ui.tag!!, "1.0", "Title, $pair", layout?.let { runsOn(it, 0, title.length, rtl = language.isRtl) } ?: listOf("title not on screen"), root)
             }
-            onScreen(ui, { ListenBar(ListenState(), EngineKind.QUALITY, speed = 1.2f, chapterProgress = 0.4f, onPlayPause = {}, onSkip = {}, onOpenListening = {}, onOpenModels = {}) }) { root ->
+            onScreen(ui, { ListenBar(ListenState(), speed = 1.2f, chapterProgress = 0.4f, onPlayPause = {}, onSkip = {}, onOpenListening = {}, onOpenModels = {}) }) { root ->
                 report.record(ui.tag!!, "1.0", "Speed, $pair", figures(layouts(), Regex("[0-9٠-٩.٫]+×")), root)
             }
             container.positionRepository.saveNow(ReadingPosition(book.id, 0, chapter(book).text.length / 2, PositionSource.MANUAL, System.currentTimeMillis()))

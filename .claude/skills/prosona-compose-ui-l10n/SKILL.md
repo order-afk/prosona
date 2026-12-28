@@ -48,7 +48,7 @@ StateFlow, Turkish-I and `Locale.ROOT` rules; this skill covers the screen-level
   no "use the main voice" override on any notice.
 - What plays comes from `PlaybackEngine.runtimeState` (`EffectivePlaybackState`). `runtimeNotice(runtime)` turns it
   into a `RuntimeNotice` (`AUTO_HOT`, `AUTO_RUNWAY`, `LOWERED`, `LOWERED_HOT`, `OTHER_ENGINE`), shown as a plain card
-  at the top of the Listening sheet. `enginePill(...)` gives the dock its `EnginePill` (`MAIN`, `MAIN_LOWERED`,
+  at the top of the Listening sheet. `enginePill(...)` gives the Listen stage's voice button (`SpeakerButton`) its `EnginePill` (`MAIN`, `MAIN_LOWERED`,
   `LIGHTER`, `LIGHTER_AUTO` = "Lighter voice · auto"). The Auto-Eco snackbar has no action.
 - A runtime value is never saved, and the UI has no path back to `switchEngine`.
 - The Persona fallback note is the shared `PersonaFallback.noteRes()`. The Listening sheet and Voice cast must
@@ -74,21 +74,25 @@ StateFlow, Turkish-I and `Locale.ROOT` rules; this skill covers the screen-level
 
 ## Rule 3: layout stability at 200%
 
-- **`ListenBar` never changes height with playback, sleep or error state.** Its status area uses one or two rows,
-  chosen from `LocalDensity.current.fontScale >= LARGE_FONT_SCALE` (1.3f) alone. It is never content-driven (no
-  `FlowRow` wrapping keyed on text).
+- **`ListenBar` is one row, the transport between speed and sleep, and never changes height with playback or sleep.**
+  Only an error adds a row, on top, so the transport never moves. The bars float over the text (D14), so no height of
+  theirs may move a line of it.
+- **The Listen stage's room is decided in `ListenStagePlan.kt`** (pure, dp): the cover shrinks before the brightness and
+  volume bars lie down, and goes before a control must be scrolled to. A new part of the stage is measured there too.
+  Nothing on it may change height from one speaker or sentence to the next (`speakerBlockHeight`).
 - **Never clamp label columns to a rigid width.** `ThemeSwatches` scrolls horizontally (`horizontalScroll`). Each
   swatch is `widthIn(min = 64.dp)` and widens to a one-line label (`maxLines = 1`, `softWrap = false`), so
   "Otomatik" and "Siyah" never clip.
 - **A segmented choice is an `AdaptiveSegments`** (`ui/common`), never a bare `SingleChoiceSegmentedButtonRow`. It
   measures the longest word of every option and stacks full-width rows when one would not fit, so no word breaks. It
   also holds the equal-height row and Material 3 1.5.0's label fix (the label is measured at the full width but
-  drawn after the check-mark slot). `ReaderModeBar` is the one exception: it shrinks its labels instead.
+  drawn after the check-mark slot). The app's tabs and `ReaderModeBar` are a `NameBar`: names in one fitted size.
 - **A line that must stay one line shrinks, it is never cut:** `FittedText`, or `rememberFittedStyle` for a row of labels
-  that must share one size (the tab bar). Longer text whose words may not break is `WholeWordText`. New tab content goes
+  that must share one size (the tab bar). `cramped = true` lets a small label in a fixed place go down to its size at 100%.
+  Longer text whose words may not break is `WholeWordText`. New tab content goes
   into `LayoutMatrixTest.SURFACES` with its widest state.
-- **The dock's voice pill takes the remainder** (`weight(1f)`); speed and sleep keep their natural width, and sleep is
-  the moon alone while it is off, with its full `contentDescription`.
+- **Speed and sleep share what the three transport buttons leave**; sleep is the moon alone while it is off, with its
+  words under it when set, and always with its full `contentDescription`.
 
 ## Rule 4: sliders and TalkBack
 
@@ -100,6 +104,10 @@ StateFlow, Turkish-I and `Locale.ROOT` rules; this skill covers the screen-level
   and `SpeedRow` (Settings) and `SpeedSection` (Listening sheet) all follow this.
 - Give it `Modifier.semantics { stateDescription = label }`, with the label formatted using `Locale.ROOT` (`"%.2f×"`
   for pause, `"%.1f×"` for speed). TalkBack then says "1.25×", not a raw percentage.
+- The Listen stage's volume bar is the phone's `STREAM_MUSIC`, in the phone's own steps, and never a volume of the app's.
+  Give a slider with few steps its `steps`: TalkBack moves by a twentieth, which can round back to the same step.
+- **Motion** (spec v1.9 §5.2): half a second at a change, nothing in between. Read the animated value in the draw phase
+  (`Canvas`, `graphicsLayer`), never in composition. "Remove animations" ends a Compose animation in the next frame by itself.
 - Decorative icons get `contentDescription = null` when the label already names the action.
 
 ## Rule 5: ReaderPager split turns
@@ -141,12 +149,12 @@ new input to the turn estimate becomes a key too.
 
 `ui/common/LayoutDirections.kt` is the only place that sets a layout direction. Say which one a new element belongs to:
 
-- **The UI's** (Android, from the app language): every screen, sheet, dialog and status pill. Inside the reader canvas,
+- **The UI's** (Android, from the app language): every screen, sheet and dialog. Inside the reader canvas,
   `UiDirection` returns to it (go-to-page dialog, return chip, the `9 / 40` counter).
 - **The book's** (`LanguageProfile.isRtl`, via `BookDirection`): pages, swipe, `tapZone`, `ReaderBlock` bars, the page
   scrubber, the Read-mode progress bar and the generated cover. Never derive it from the UI.
-- **Time's** (`MediaDirection`, always left to right, Material's rule for media): the transport and the audio progress
-  in `ListenBar` and the Listen stage. Their icons are never `autoMirrored`.
+- **Time's** (`MediaDirection`, always left to right, Material's rule for media): the transport (speed and sleep
+  included) and the audio progress in `ListenBar` and the Listen stage. Their icons are never `autoMirrored`.
 
 TalkBack reads a window left to right unless a traversal group says otherwise (Material's `Surface` is not one):
 `DinleTheme` sets it for the app; every `AlertDialog` / `Dialog` needs `Modifier.readInLayoutDirection()`.
@@ -158,7 +166,10 @@ bar goes through `progressSpan`. Tests: `LayoutDirectionsTest`, `RtlAuditTest`, 
 
 | Concern | File |
 |---|---|
-| Dock: status pills, transport, `LARGE_FONT_SCALE` | `app/src/main/java/app/dinle/ui/reader/ListenBar.kt` |
+| Dock, the shared transport (`Controls`), `LARGE_FONT_SCALE` | `app/src/main/java/app/dinle/ui/reader/ListenBar.kt` |
+| Listen stage and its room | `app/src/main/java/app/dinle/ui/reader/ReaderListenStage.kt`, `ListenStagePlan.kt` |
+| Brightness and volume bars; the phone's media volume | `app/src/main/java/app/dinle/ui/reader/LevelBar.kt`, `MediaVolume.kt` |
+| Who is speaking: button, masks and book, their motion | `app/src/main/java/app/dinle/ui/reader/SpeakerButton.kt`, `SpeakerIcons.kt`, `SpeakerMotion.kt` |
 | Listening sheet, `RuntimeNoticeCard`, `SpeedSection`, speed constants | `app/src/main/java/app/dinle/ui/reader/ListeningSheet.kt` |
 | `RuntimeNotice`, `EnginePill` | `app/src/main/java/app/dinle/ui/reader/EngineStatus.kt` |
 | Rhythm row and help strings | `app/src/main/java/app/dinle/ui/reader/RhythmSegments.kt` |

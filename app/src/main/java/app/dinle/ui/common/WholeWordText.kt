@@ -8,6 +8,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.sp
 
 private const val STEP_SP = 0.5f
@@ -19,17 +21,26 @@ private const val MIN_SP = 11f
  * label keeps the size of [style].
  */
 @Composable
-fun WholeWordText(text: String, style: TextStyle, modifier: Modifier = Modifier) {
+fun WholeWordText(
+    text: String,
+    style: TextStyle,
+    modifier: Modifier = Modifier,
+    maxLines: Int = Int.MAX_VALUE,
+    /** The app's own words: smaller until all of them are in [maxLines]. Else (a name from a book) they end in an ellipsis. */
+    whole: Boolean = false,
+) {
     val measurer = rememberTextMeasurer()
     val density = LocalDensity.current
     BoxWithConstraints(modifier) {
         val room = constraints.maxWidth
-        val fitted = remember(text, style, room, measurer, density) {
+        val fitted = remember(text, style, room, maxLines, whole, measurer, density) {
+            fun fits(at: TextStyle): Boolean = measurer.longestWordPx(text, at) <= room &&
+                (!whole || !measurer.measure(text, at, maxLines = maxLines, constraints = Constraints(maxWidth = room)).multiParagraph.didExceedMaxLines)
             // By steps, not by a ratio: Android 14 enlarges small text more than large text.
             generateSequence(style.fontSize.value) { it - STEP_SP }
                 .map { style.copy(fontSize = it.sp, lineHeight = style.lineHeight * (it / style.fontSize.value)) }
-                .first { it.fontSize.value <= MIN_SP || measurer.longestWordPx(text, it) <= room }
+                .first { it.fontSize.value <= MIN_SP || fits(it) }
         }
-        Text(text, style = fitted)
+        Text(text, style = fitted, maxLines = maxLines, overflow = TextOverflow.Ellipsis)
     }
 }

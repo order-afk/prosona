@@ -64,7 +64,6 @@
     <string name="cd_pause">Pozastavit</string>
     <string name="cd_resume">Pokračovat</string>
     <string name="state_preparing_audio">Připravuje se zvuk</string>
-    <string name="cd_engine">Hlas: %1$s</string>
     <string name="cd_engine_lowered">Hlas: hlavní hlas, teď odlehčený, aby přehrávání zůstalo plynulé</string>
     <string name="cd_engine_auto">Hlas: teď čte lehčí hlas. Hlavní hlas se vrátí sám.</string>
     <string name="cd_speed">Rychlost %1$s</string>
@@ -581,6 +580,7 @@
     <string name="cd_brightness_auto_on">Automatický jas zapnutý</string>
     <string name="cd_brightness_auto_off">Automatický jas vypnutý</string>
     <string name="cd_brightness_slider">Jas</string>
+    <string name="cd_volume_slider">Hlasitost</string>
     <string name="cd_brightness_collapse">Skrýt jas</string>
     <string name="cd_brightness_expand">Zobrazit jas</string>
     <string name="backup_preview_fonts">Vlastní písma</string>
@@ -661,6 +661,8 @@
     <string name="cd_reader_modes">Režim čtečky</string>
     <string name="cd_speaker_pill">Právě mluví: %1$s</string>
     <string name="listen_quote_sentence">Citovat tuto větu</string>
+    <string name="listen_bookmark">Záložka</string>
+    <string name="listen_quote">Citát</string>
     <!-- Issue #75: several files, the linked folder and its sync -->
     <string name="import_title">Přidat knihy</string>
     <string name="import_files">Vybrat soubory</string>

@@ -69,7 +69,6 @@
     <string name="cd_pause">إيقاف مؤقت</string>
     <string name="cd_resume">متابعة</string>
     <string name="state_preparing_audio">يجري تجهيز الصوت</string>
-    <string name="cd_engine">الصوت: %1$s</string>
     <string name="cd_engine_lowered">الصوت: الصوت الأساسي، مخفّف حاليًا لتبقى القراءة سلسة</string>
     <string name="cd_engine_auto">الصوت: صوت أخف في الوقت الحالي. سيعود صوتك الأساسي من تلقاء نفسه.</string>
     <string name="cd_speed">السرعة %1$s</string>
@@ -628,6 +627,7 @@
     <string name="cd_brightness_auto_on">السطوع التلقائي، مفعّل</string>
     <string name="cd_brightness_auto_off">السطوع التلقائي، متوقف</string>
     <string name="cd_brightness_slider">السطوع</string>
+    <string name="cd_volume_slider">مستوى الصوت</string>
     <string name="cd_brightness_collapse">إخفاء السطوع</string>
     <string name="cd_brightness_expand">إظهار السطوع</string>
     <string name="backup_preview_fonts">خطوط مخصّصة</string>
@@ -712,6 +712,8 @@
     <string name="cd_reader_modes">وضع القارئ</string>
     <string name="cd_speaker_pill">المتحدث الآن: %1$s</string>
     <string name="listen_quote_sentence">اقتباس هذه الجملة</string>
+    <string name="listen_bookmark">علامة</string>
+    <string name="listen_quote">اقتباس</string>
     <!-- Issue #75: several files, the linked folder and its sync -->
     <string name="import_title">إضافة كتب</string>
     <string name="import_files">اختيار ملفات</string>

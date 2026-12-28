@@ -79,8 +79,8 @@ import app.dinle.ui.theme.ButtonShape
 import app.dinle.ui.theme.CardShape
 import app.dinle.ui.theme.LocalPalette
 import app.dinle.ui.theme.TABULAR_NUMS
-import java.util.Locale
 import kotlinx.coroutines.launch
+import java.util.Locale
 
 /** Offline by construction: models come from the user's files; this link only opens the browser. */
 private const val MODELS_URL = "https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models"
@@ -289,9 +289,8 @@ private fun ModelRow(model: InstalledModel, onRemove: () -> Unit) {
     val colors = MaterialTheme.colorScheme
     val lighter = model.kind == EngineKind.ECO
     Row(Modifier.fillMaxWidth().padding(start = 16.dp, top = 12.dp, bottom = 12.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-        // The same icon and tint as the voice pill in the reader's dock, so a pack is recognised there.
         IconMedallion(
-            if (lighter) R.drawable.ic_eco else R.drawable.ic_spark,
+            if (lighter) R.drawable.ic_eco else R.drawable.ic_graphic_eq,
             containerColor = if (lighter) colors.tertiaryContainer else colors.secondaryContainer,
             contentColor = if (lighter) colors.onTertiaryContainer else colors.onSecondaryContainer,
         )

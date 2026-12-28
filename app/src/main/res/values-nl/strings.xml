@@ -66,7 +66,6 @@
     <string name="cd_pause">Pauzeren</string>
     <string name="cd_resume">Hervatten</string>
     <string name="state_preparing_audio">Audio wordt voorbereid</string>
-    <string name="cd_engine">Stem: %1$s</string>
     <string name="cd_engine_lowered">Stem: de hoofdstem, nu even lichter gemaakt om soepel af te spelen</string>
     <string name="cd_engine_auto">Stem: nu even een lichtere stem. Je hoofdstem komt vanzelf terug.</string>
     <string name="cd_speed">Snelheid %1$s</string>
@@ -554,6 +553,7 @@
     <string name="cd_brightness_auto_on">Automatische helderheid, aan</string>
     <string name="cd_brightness_auto_off">Automatische helderheid, uit</string>
     <string name="cd_brightness_slider">Helderheid</string>
+    <string name="cd_volume_slider">Volume</string>
     <string name="cd_brightness_collapse">Helderheid verbergen</string>
     <string name="cd_brightness_expand">Helderheid tonen</string>
     <string name="backup_preview_fonts">Eigen lettertypen</string>
@@ -630,6 +630,8 @@
     <string name="cd_reader_modes">Leesmodus</string>
     <string name="cd_speaker_pill">Nu aan het woord: %1$s</string>
     <string name="listen_quote_sentence">Deze zin citeren</string>
+    <string name="listen_bookmark">Bladwijzer</string>
+    <string name="listen_quote">Citaat</string>
     <!-- Issue #75: several files, the linked folder and its sync -->
     <string name="import_title">Boeken toevoegen</string>
     <string name="import_files">Bestanden kiezen</string>

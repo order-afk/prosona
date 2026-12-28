@@ -1,9 +1,9 @@
 package app.dinle
 
-import java.io.File
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.io.File
 
 /** What a right-to-left layout needs from the sources and no JVM test can draw: checked by reading them. */
 class RtlAuditTest {
@@ -33,12 +33,11 @@ class RtlAuditTest {
     @Test fun theTransportAndBothAudioBarsAreInMediaDirection() {
         fun body(file: String, function: String): String =
             source(file).substringAfter(Regex("""fun (\w+\.)?$function\(""").find(source(file))!!.value).substringBefore("\n}\n")
-        val bar = body("ListenBar.kt", "ListenBar")
-        assertTrue(bar.substringBefore("PROGRESS_HEIGHT").trimEnd().contains("MediaDirection {"))
-        assertTrue(body("ListenBar.kt", "Controls").substringBefore("Transport(").contains("MediaDirection {"))
-        assertTrue(body("ReaderListenStage.kt", "StageProgress").contains("MediaDirection {"))
+        assertTrue("MediaDirection { ThinBar(" in body("ListenBar.kt", "ListenBar"))
+        assertTrue("MediaDirection { ThinBar(" in body("ReaderListenStage.kt", "StageProgress"))
+        assertTrue(body("ListenBar.kt", "Controls").substringBefore("SkipButton(").contains("MediaDirection {"))
         // The dock and the Listen stage share that one transport; nobody else draws a skip button.
-        assertTrue("Controls(listen" in body("ReaderListenStage.kt", "StageDetails"))
+        assertTrue("Controls(" in body("ReaderListenStage.kt", "StageControls"))
         assertEquals(listOf("ListenBar.kt"), ui.filter { "ic_skip_" in it.readText() }.map { it.name })
     }
 
