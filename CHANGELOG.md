@@ -9,6 +9,20 @@ This file starts with v1.8.0. Earlier notes are in [`docs/releases`](docs/releas
 
 ## [Unreleased]
 
+### Added
+
+- Brightness in Listen: a sun beside Contents, bookmark and quote opens the reader's slider in their place.
+
+### Changed
+
+- The Library's title stands where Now's and Journal's do, instead of sliding up as you scroll.
+- The blue, green and red accents have names of their own in every language: Indigo, Pine and Claret in English.
+
+### Fixed
+
+- Listen on narrow phones (360 dp): the next-sentence button was cut off and Play was squeezed beside the cover. The cover
+  now stands above the controls, and makes itself smaller so that every control fits.
+
 ## [1.9.0] - 2026-12-28
 
 ### Added

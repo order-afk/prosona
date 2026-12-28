@@ -457,7 +457,8 @@ private fun ReaderContent(
                     chapterTitle = chapter?.let { book.chapters.getOrNull(it.chapterIndex)?.title }.orEmpty(),
                     listen = listen,
                     speaker = speaker,
-                    speed = settings.speed,
+                    settings = settings,
+                    brightnessHold = brightnessHold,
                     chapterProgress = chapterProgress,
                     bookmarked = heard?.let { vm.savedOn(it, BookmarkKind.BOOKMARK) } != null,
                     canActOnSentence = heard != null,
@@ -468,12 +469,13 @@ private fun ReaderContent(
                     onOpenContents = { sheet = ReaderSheet.Contents },
                     onToggleBookmark = { heard?.let(vm::toggleBookmark) },
                     onQuote = { heard?.let(vm::openSentenceActions) },
+                    onUpdateSettings = vm::updateSettings,
                     // The text beneath is larger than the stage's own place, so its colour covers it all.
                     modifier = Modifier.background(MaterialTheme.colorScheme.surface).blockTouches().padding(padding),
                 )
             }
-            // v1.4 §5: an overlay below the pinned top bar; it never moves the text (D14). Part of the chrome; not on
-            // the Listen stage, which has no text to light.
+            // v1.4 §5: an overlay below the pinned top bar; it never moves the text (D14). Part of the chrome. The
+            // Listen stage has the same slider in its own row of actions.
             if (chromeVisible && mode != ReaderMode.LISTEN && plan.strip) {
                 val place = Modifier
                     .align(Alignment.TopCenter)
