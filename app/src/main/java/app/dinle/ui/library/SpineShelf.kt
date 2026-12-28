@@ -82,7 +82,7 @@ fun SpineShelf(
             verticalArrangement = Arrangement.spacedBy(24.dp),
         ) {
             if (header != null) {
-                item(key = "header") { Box(Modifier.padding(horizontal = margin)) { header() } }
+                item(key = "header") { header() }
             }
             items(rows, key = { row -> row.first().book.id.value }) { row ->
                 ShelfRow(row, margin, onOpen, onOptions)

@@ -28,13 +28,13 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import app.dinle.R
 import app.dinle.domain.stats.StreakCalculator
-import app.dinle.ui.common.SectionTitle
 import app.dinle.ui.common.durationText
 import java.time.DayOfWeek
 import java.time.LocalDate
@@ -62,6 +62,15 @@ private fun tierOf(seconds: Long, goalMinutes: Int): Tier {
     }
 }
 
+/** "December 2026" in the UI's language, not the book's. */
+@Composable
+internal fun monthTitle(month: YearMonth): String {
+    val locale: Locale = LocalResources.current.configuration.locales[0]
+    return remember(month, locale) {
+        DateTimeFormatter.ofPattern("LLLL yyyy", locale).format(month).replaceFirstChar { it.titlecase(locale) }
+    }
+}
+
 /** One calendar month as a grid of squares; no numbers in the cells so 200% font cannot break it. */
 @Composable
 fun MonthHeatmap(
@@ -76,32 +85,31 @@ fun MonthHeatmap(
 ) {
     // The UI language, not the book's: month and weekday names follow the app.
     val locale: Locale = LocalResources.current.configuration.locales[0]
-    val monthTitle = remember(month, locale) {
-        DateTimeFormatter.ofPattern("LLLL yyyy", locale).format(month).replaceFirstChar { it.titlecase(locale) }
-    }
+    val monthTitle = monthTitle(month)
     val firstDay: DayOfWeek = remember(locale) { WeekFields.of(locale).firstDayOfWeek }
     val activeDays = (1..month.lengthOfMonth()).count { day ->
         (dailySeconds[month.atDay(day)] ?: 0L) >= StreakCalculator.QUALIFYING_SECONDS
     }
 
     Column(modifier.fillMaxWidth()) {
-        SectionTitle(stringResource(R.string.journal_activity))
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = onPrevious, modifier = Modifier.size(48.dp)) {
-                Icon(painterResource(R.drawable.ic_chevron_left), contentDescription = stringResource(R.string.journal_month_previous))
-            }
             Text(
                 monthTitle,
                 style = MaterialTheme.typography.titleMedium,
-                textAlign = TextAlign.Center,
                 // Announced when the month changes, so TalkBack users hear where the arrows took them.
-                modifier = Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite },
+                modifier = Modifier.weight(1f).semantics {
+                    heading()
+                    liveRegion = LiveRegionMode.Polite
+                },
             )
+            IconButton(onClick = onPrevious, modifier = Modifier.size(48.dp)) {
+                Icon(painterResource(R.drawable.ic_chevron_left), contentDescription = stringResource(R.string.journal_month_previous))
+            }
             IconButton(onClick = onNext, enabled = canGoNext, modifier = Modifier.size(48.dp)) {
                 Icon(painterResource(R.drawable.ic_chevron_right), contentDescription = stringResource(R.string.journal_month_next))
             }
         }
-        WeekdayHeader(firstDay, locale, Modifier.padding(top = 8.dp, bottom = CELL_GAP))
+        WeekdayHeader(firstDay, locale, Modifier.padding(bottom = CELL_GAP))
         MonthGrid(
             month = month,
             firstDay = firstDay,

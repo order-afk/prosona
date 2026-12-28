@@ -1,7 +1,10 @@
 package app.dinle.ui.library
 
 import androidx.annotation.StringRes
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
@@ -10,81 +13,127 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import app.dinle.R
+import app.dinle.core.cover.CoverSeed
 import app.dinle.core.language.LanguageProfile
 import app.dinle.core.model.BookLanguage
+import app.dinle.domain.library.BookProgress
+import app.dinle.domain.library.ShelfStatus
 import app.dinle.ui.common.BookCover
+import app.dinle.ui.common.FittedText
+import app.dinle.ui.common.ThinBar
 import app.dinle.ui.common.forBookText
-import app.dinle.ui.theme.TABULAR_NUMS
+import app.dinle.ui.reader.LARGE_FONT_SCALE
+import app.dinle.ui.theme.LocalPalette
+import app.dinle.ui.theme.bookColorsFor
+
+/** The height the options button and the words beside it share, under each cover. */
+private val FOOT = 48.dp
+
+/** The dots and the air before them. */
+private val DOTS = 24.dp
 
 /**
- * One book in the grid (spec §10.1.2): cover, title, author, progress and language; options open a sheet. A pending
- * book (v1.3) keeps its generated cover and saved percent and adds the "EPUB pending" badge.
+ * One book in the grid (spec §10.1.2, v1.9.0 §5): the cover, its title and a thin bar in the book's own colour ([seed]), full
+ * and ticked when it is finished, or the word "New". A long press, or the dots, opens its options. A pending book (v1.3) keeps its
+ * generated cover and saved percent and adds the "EPUB pending" badge.
  */
 @Composable
-fun BookCard(item: LibraryItem, onOpen: () -> Unit, onOptions: () -> Unit) {
+fun BookCard(item: LibraryItem, onOpen: () -> Unit, onOptions: () -> Unit, seed: CoverSeed? = null) {
     val book = item.book
-    val author = book.author.orEmpty().trim()
-    val progressLabel = if (item.started) stringResource(R.string.percent_value, item.progressPercent) else stringResource(R.string.library_new)
+    val colors = MaterialTheme.colorScheme
+    val palette = LocalPalette.current
+    val accent = remember(seed, palette) { seed?.let { bookColorsFor(it, palette).accent } } ?: colors.primary
     val description = bookDescription(item)
     val optionsLabel = stringResource(R.string.cd_book_options, book.title)
+    val large = LocalDensity.current.fontScale >= LARGE_FONT_SCALE
 
     Column {
-        Column(
+        BookCover(
+            book,
             Modifier
-                .semantics(mergeDescendants = true) { contentDescription = description }
+                .fillMaxWidth()
+                .aspectRatio(2f / 3f)
                 .combinedClickable(
                     onClickLabel = stringResource(openLabel(item)),
                     onLongClick = onOptions,
                     onLongClickLabel = optionsLabel,
                     onClick = onOpen,
-                ),
-        ) {
-            BookCover(book, Modifier.fillMaxWidth().aspectRatio(2f / 3f))
-            Text(
-                book.title,
-                style = MaterialTheme.typography.titleSmall.forBookText(),
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.padding(top = 8.dp),
-            )
-            if (author.isNotEmpty()) {
+                )
+                .semantics { contentDescription = description },
+        )
+        Box(Modifier.fillMaxWidth()) {
+            Column(
+                Modifier
+                    .fillMaxWidth()
+                    // The words belong to the cover: a tap opens the book too, and TalkBack has heard them there.
+                    .clearAndSetSemantics {}
+                    .clickable(onClick = onOpen)
+                    .heightIn(min = FOOT)
+                    .padding(top = 8.dp, bottom = 14.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
                 Text(
-                    author,
-                    style = MaterialTheme.typography.bodySmall.forBookText(),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
+                    book.title,
+                    style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold).forBookText(),
+                    maxLines = if (large) 2 else 1,
                     overflow = TextOverflow.Ellipsis,
                 )
+                // v1.3 spec §4.1: restored without its EPUB; a tap links it instead of opening the reader.
+                if (item.epubMissing) PendingBadge()
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Box(Modifier.weight(1f).heightIn(min = 20.dp), contentAlignment = Alignment.CenterStart) {
+                        if (item.started || item.status == ShelfStatus.FINISHED) {
+                            ThinBar(BookProgress.fraction(item.progressPercent), 5.dp, accent, colors.surfaceContainerHighest)
+                        } else {
+                            // Clear of the options button, whose touch area is wider than its dots.
+                            FittedText(
+                                stringResource(R.string.library_new),
+                                MaterialTheme.typography.bodySmall.copy(color = colors.onSurfaceVariant),
+                                Modifier.padding(end = FOOT - DOTS),
+                            )
+                        }
+                    }
+                    // "Finished" is too long a word for a third of a phone in half of the languages; a tick is one in all.
+                    if (item.status == ShelfStatus.FINISHED) {
+                        Icon(
+                            painterResource(R.drawable.ic_check),
+                            contentDescription = null,
+                            tint = accent,
+                            modifier = Modifier.padding(start = 4.dp).size(16.dp),
+                        )
+                    }
+                    Icon(
+                        painterResource(R.drawable.ic_more_vert),
+                        contentDescription = null,
+                        tint = colors.onSurfaceVariant,
+                        modifier = Modifier.padding(start = 4.dp).size(DOTS - 4.dp),
+                    )
+                }
             }
-            // v1.3 spec §4.1: restored without its EPUB; a tap links it instead of opening the reader.
-            if (item.epubMissing) PendingBadge(Modifier.padding(top = 6.dp))
-        }
-        Row(Modifier.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                // Language tags are data ("EN", "TR"), not a case transform of display text.
-                "$progressLabel · ${book.language.tag.uppercase()}",
-                style = MaterialTheme.typography.labelSmall.copy(fontFeatureSettings = TABULAR_NUMS),
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.weight(1f),
+            Box(
+                Modifier
+                    .align(Alignment.BottomEnd)
+                    .size(FOOT)
+                    .clickable(role = Role.Button, onClick = onOptions)
+                    .semantics { contentDescription = optionsLabel },
             )
-            IconButton(onClick = onOptions, modifier = Modifier.size(48.dp)) {
-                Icon(painterResource(R.drawable.ic_more_vert), contentDescription = optionsLabel, modifier = Modifier.size(20.dp))
-            }
         }
     }
 }

@@ -1,8 +1,14 @@
 package app.dinle.qa
 
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -13,6 +19,7 @@ import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsNode
@@ -21,6 +28,7 @@ import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import app.dinle.DinleApp
@@ -39,6 +47,10 @@ import app.dinle.data.AccentPalette
 import app.dinle.data.AppLanguage
 import app.dinle.data.AppTheme
 import app.dinle.data.ColorSource
+import app.dinle.data.repository.StatsBreakdown
+import app.dinle.domain.library.ShelfQuery
+import app.dinle.domain.library.ShelfStatus
+import app.dinle.domain.stats.RemainingTime
 import app.dinle.importer.BatchProgress
 import app.dinle.importer.BatchSummary
 import app.dinle.importer.FailedFile
@@ -49,13 +61,33 @@ import app.dinle.qa.ScreenAudit.flatten
 import app.dinle.ui.common.ConfirmRemoveDialog
 import app.dinle.ui.common.MiniPlayerBar
 import app.dinle.ui.common.MiniPlayerItem
+import app.dinle.ui.common.NoVoicesStrip
+import app.dinle.ui.journal.BreakdownBars
+import app.dinle.ui.journal.JournalRow
+import app.dinle.ui.journal.JournalUiState
+import app.dinle.ui.journal.MonthHeatmap
+import app.dinle.ui.journal.StreakHeader
+import app.dinle.ui.journal.TotalsRow
 import app.dinle.ui.library.AddBookSheet
+import app.dinle.ui.library.BookCard
+import app.dinle.ui.library.EmptyShelf
+import app.dinle.ui.library.FilterTabs
 import app.dinle.ui.library.FolderUnavailableDialog
 import app.dinle.ui.library.ImportProgressBar
 import app.dinle.ui.library.ImportSummarySheet
+import app.dinle.ui.library.LibraryItem
+import app.dinle.ui.library.NoResults
+import app.dinle.ui.library.TWO_COLUMN_FONT_SCALE
 import app.dinle.ui.nav.Navigator
 import app.dinle.ui.navigation.MainShell
 import app.dinle.ui.navigation.MainTab
+import app.dinle.ui.now.DeskCovers
+import app.dinle.ui.now.DeskItem
+import app.dinle.ui.now.GoalLine
+import app.dinle.ui.now.GoalState
+import app.dinle.ui.now.HeroItem
+import app.dinle.ui.now.NowEmptyState
+import app.dinle.ui.now.NowHero
 import app.dinle.ui.reader.ListenBar
 import app.dinle.ui.reader.ListenState
 import app.dinle.ui.reader.ListeningSheet
@@ -224,8 +256,63 @@ class LayoutMatrixTest {
             Surface("ImportSummary-stopped") { _ -> ImportSummarySheet(BatchSummary(added = 1, stopped = true), onDismiss = {}) },
             Surface("ImportSummary-empty") { _ -> ImportSummarySheet(BatchSummary(), onDismiss = {}) },
             Surface("FolderUnavailable") { _ -> FolderUnavailableDialog(onPickFolder = {}, onDismiss = {}) },
-            Surface("MiniPlayer") { _ -> AtBottom { MiniPlayerBar(MiniPlayerItem(BOOK, playing = true), onOpen = {}, onPlayPause = {}) } },
+            Surface("MiniPlayer") { _ -> AtBottom { MiniPlayerBar(MiniPlayerItem(BOOK, playing = true, chapterMinutes = 85), onOpen = {}, onPlayPause = {}) } },
+            Surface("MiniPlayer-paused") { _ -> AtBottom { MiniPlayerBar(MiniPlayerItem(BOOK, playing = false), onOpen = {}, onPlayPause = {}) } },
+            Surface("NowHero") { _ -> hero(null) },
+            Surface("NowHero-playing") { _ -> hero(PlaybackStatus.PLAYING) },
+            Surface("NowHero-paused") { _ -> hero(PlaybackStatus.PAUSED) },
+            Surface("NowRest") { _ ->
+                Column {
+                    NoVoicesStrip(onGetVoices = {})
+                    GoalLine(GoalState(todayMinutes = 118, goalMinutes = 120, goalMet = true, progress = 1f), onEdit = {})
+                    DeskCovers(List(3) { DeskItem(BOOK.copy(id = BookId("$it")), percent = 100, started = it > 0) }, onOpen = {})
+                }
+            },
+            Surface("NowEmpty") { _ -> NowEmptyState(importing = false, onImport = {}) },
+            Surface("NowEmpty-busy") { _ -> NowEmptyState(importing = true, onImport = {}) },
+            Surface("FilterTabs", fromStart = listOf(R.string.filter_all, R.string.status_reading)) { _ ->
+                FilterTabs(ShelfQuery(), emptyList(), onAll = {}, onStatus = {}, onShelf = {}, onNewShelf = {}, onManageShelves = {})
+            },
+            Surface("BookCards") { _ ->
+                Row(Modifier.padding(24.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    // As many beside each other as the Library's own grid puts there.
+                    val columns = if (LocalDensity.current.fontScale >= TWO_COLUMN_FONT_SCALE) 2 else 3
+                    for (item in listOf(card(ShelfStatus.UNREAD, 0), card(ShelfStatus.FINISHED, 100), card(ShelfStatus.READING, 42)).take(columns)) {
+                        Box(Modifier.weight(1f)) { BookCard(item, onOpen = {}, onOptions = {}) }
+                    }
+                }
+            },
+            Surface("LibraryEmpty") { _ -> Box(Modifier.padding(horizontal = 24.dp)) { EmptyShelf(importing = false, onAdd = {}) } },
+            Surface("LibraryNoResults") { _ -> Box(Modifier.padding(horizontal = 24.dp)) { NoResults() } },
+            journal("Journal", days = 128, longest = 365),
+            journal("Journal-new", days = 0, longest = 0),
         )
+
+        fun card(status: ShelfStatus, percent: Int): LibraryItem =
+            LibraryItem(BOOK, percent, started = percent > 0, status = status, shelfIds = emptySet(), estimatedChars = 0)
+
+        @Composable
+        fun hero(status: PlaybackStatus?) = Column(Modifier.verticalScroll(rememberScrollState())) {
+            NowHero(
+                HeroItem(BOOK, chapterIndex = 47, percent = 100, remaining = RemainingTime(85, 1_265), playerStatus = status),
+                onOpen = {}, onListen = {}, onRead = {}, onPause = {}, onResume = {},
+            )
+        }
+
+        fun journal(name: String, days: Int, longest: Int): Surface = Surface(name) { _ ->
+            val state = JournalUiState(
+                currentStreakDays = days,
+                longestStreakDays = longest,
+                allTime = StatsBreakdown(listenSeconds = 51_600, readSeconds = 21_900, turkishSeconds = 73_500),
+            )
+            Column(Modifier.verticalScroll(rememberScrollState())) {
+                StreakHeader(state)
+                TotalsRow(state, Modifier.padding(horizontal = 24.dp))
+                MonthHeatmap(state.month, state.today, emptyMap(), 30, canGoNext = false, onPrevious = {}, onNext = {}, modifier = Modifier.padding(horizontal = 24.dp))
+                JournalRow(stringResource(R.string.journal_quotes_title), stringResource(R.string.journal_quotes_empty), R.drawable.ic_chevron_right, onClick = {})
+                BreakdownBars(state.allTime, state.month, Modifier.padding(horizontal = 24.dp))
+            }
+        }
 
         fun SemanticsNode.isTab(): Boolean = config.getOrNull(SemanticsProperties.Role) == Role.Tab
 

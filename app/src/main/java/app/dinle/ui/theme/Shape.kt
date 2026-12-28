@@ -13,8 +13,11 @@ val DinleShapes: Shapes = Shapes(
     extraLarge = RoundedCornerShape(28.dp),
 )
 
-/** Real and generated book covers. */
-val CoverShape: RoundedCornerShape = RoundedCornerShape(6.dp)
+/** Real and generated book covers: a book's corners, not a card's. */
+val CoverShape: RoundedCornerShape = RoundedCornerShape(2.dp)
+
+/** v1.9.0 spec §5: buttons. Coloured areas have no corners at all. */
+val ButtonShape: RoundedCornerShape = RoundedCornerShape(8.dp)
 
 /** Cards and grouped settings. */
 val CardShape: RoundedCornerShape = RoundedCornerShape(16.dp)

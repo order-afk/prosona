@@ -14,12 +14,18 @@ This file starts with v1.8.0. Earlier notes are in [`docs/releases`](docs/releas
 - The app takes its color from the cover of the open book. Settings → Color goes back to one fixed color; anyone who had
   picked an accent keeps it.
 - New covers for books that have none: the first letter, very large, in one of eight bright colors.
+- Now has two large buttons: Listen starts the voice where you left off, Read opens the page in silence. A book you have
+  just added waits there for you.
 - Brightness in Listen: a sun beside Contents, bookmark and quote opens the reader's slider in their place.
 
 ### Changed
 
 - The app's own pages are plain white and near-black instead of cream and brown. Paper, Sepia, Night and Black in the reader
   stay as they were; Auto follows the app.
+- A new look for Now, Library, Journal and Settings: large areas in the book's color and plain lists instead of rounded
+  cards. The mini-player shows the time left in the chapter.
+- In the Library every book has a thin bar in its own color, filters are tabs, and the plus adds a book.
+- The streak and the daily goal live in the Journal; Now keeps today's minutes. Voices moved from the top bar into Settings.
 - The interface is set in Hanken Grotesk. Russian, Ukrainian, Hindi and Arabic use the phone's own font.
 - The Library's title stands where Now's and Journal's do, instead of sliding up as you scroll.
 - The blue, green and red accents have names of their own in every language: Indigo, Pine and Claret in English.
@@ -27,7 +33,9 @@ This file starts with v1.8.0. Earlier notes are in [`docs/releases`](docs/releas
 ### Fixed
 
 - The Now tab could open scrolled past the book in hand, most of all with large text.
-- Color names no longer break in the middle at large text sizes.
+- The Library and the Journal no longer show an empty shelf or a zero for a moment when first opened.
+- On a phone held sideways, the buttons on Now no longer need scrolling.
+- Words no longer break in the middle at large text sizes in color names, the Journal and the import bar.
 - Listen on narrow phones (360 dp): the next-sentence button was cut off and Play was squeezed beside the cover. The cover
   now stands above the controls, and makes itself smaller so that every control fits.
 

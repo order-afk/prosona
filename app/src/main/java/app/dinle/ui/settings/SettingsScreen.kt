@@ -60,6 +60,7 @@ import app.dinle.core.tts.EngineKind
 import app.dinle.data.ColorSource
 import app.dinle.ui.backup.BackupScreen
 import app.dinle.ui.cast.VoiceModeSegments
+import app.dinle.ui.common.ColorStrip
 import app.dinle.ui.common.SectionTitle
 import app.dinle.ui.common.SettingsGroup
 import app.dinle.ui.common.ThemeSwatches
@@ -136,7 +137,7 @@ fun SettingsScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(R.string.settings_title), style = MaterialTheme.typography.titleLarge) },
+                title = { Text(stringResource(R.string.settings_title), style = MaterialTheme.typography.headlineSmall) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(painterResource(R.drawable.ic_arrow_back), contentDescription = stringResource(R.string.action_back))
@@ -154,17 +155,22 @@ fun SettingsScreen(
                 .windowInsetsPadding(WindowInsets.navigationBars)
                 .padding(bottom = 24.dp),
         ) {
-            SectionTitle(stringResource(R.string.settings_section_appearance))
+            SectionTitle(stringResource(R.string.settings_section_appearance), accent = true)
             SettingsGroup(
                 listOf(
                     {
                         val color = if (s.colorSource == ColorSource.COVER) R.string.color_from_cover else s.accentPalette.label
-                        LinkRow(stringResource(R.string.settings_color), stringResource(color)) { pickingColor = true }
+                        LinkRow(
+                            stringResource(R.string.settings_color),
+                            stringResource(color),
+                            onClick = { pickingColor = true },
+                            trailing = { ColorStrip(s.colorSource, s.accentPalette) },
+                        )
                     },
                     {
-                        LinkRow(stringResource(R.string.settings_app_theme), stringResource(appThemeName(s.appTheme))) {
+                        LinkRow(stringResource(R.string.settings_app_theme), stringResource(appThemeName(s.appTheme)), onClick = {
                             pickingAppTheme = true
-                        }
+                        })
                     },
                     {
                         Column(Modifier.padding(16.dp)) {
@@ -194,7 +200,7 @@ fun SettingsScreen(
                 ),
             )
 
-            SectionTitle(stringResource(R.string.settings_listening))
+            SectionTitle(stringResource(R.string.settings_listening), accent = true)
             // The Listening sheet's order: Narration, Rhythm, Speed. No engine row: the main voice is always preferred
             // and the lighter one is an automatic safety net (v1.7.1), explained once above the voices.
             SettingsGroup(
@@ -224,9 +230,9 @@ fun SettingsScreen(
                     { SpeedRow(s.speed, vm::setSpeed) },
                     { PauseScaleRow(s.pauseScale, vm::setPauseScale) },
                     {
-                        LinkRow(stringResource(R.string.settings_battery_help), stringResource(R.string.settings_battery_help_sub)) {
+                        LinkRow(stringResource(R.string.settings_battery_help), stringResource(R.string.settings_battery_help_sub), onClick = {
                             showBatteryHelp = true
-                        }
+                        })
                     },
                 ),
             )
@@ -269,23 +275,23 @@ fun SettingsScreen(
                 modifier = Modifier.padding(top = 12.dp),
             )
 
-            SectionTitle(stringResource(R.string.settings_general))
+            SectionTitle(stringResource(R.string.settings_general), accent = true)
             SettingsGroup(
                 listOf(
                     {
-                        LinkRow(stringResource(R.string.settings_language), appLanguageName(state.appLanguage)) {
+                        LinkRow(stringResource(R.string.settings_language), appLanguageName(state.appLanguage), onClick = {
                             pickingLanguage = true
-                        }
+                        })
                     },
                     {
-                        LinkRow(stringResource(R.string.settings_backup_title), stringResource(R.string.settings_backup_summary)) {
+                        LinkRow(stringResource(R.string.settings_backup_title), stringResource(R.string.settings_backup_summary), onClick = {
                             showBackup = true
-                        }
+                        })
                     },
                 ),
             )
 
-            SectionTitle(stringResource(R.string.settings_about))
+            SectionTitle(stringResource(R.string.settings_about), accent = true)
             SettingsGroup(
                 listOf(
                     { LinkRow(stringResource(R.string.settings_licenses), stringResource(R.string.settings_licenses_help), onLicenses) },
@@ -446,7 +452,7 @@ internal fun SettingsSwitchRow(
 }
 
 @Composable
-private fun LinkRow(title: String, detail: String, onClick: () -> Unit) {
+private fun LinkRow(title: String, detail: String, onClick: () -> Unit, trailing: @Composable () -> Unit = {}) {
     Row(
         Modifier
             .fillMaxWidth()
@@ -459,6 +465,7 @@ private fun LinkRow(title: String, detail: String, onClick: () -> Unit) {
             WholeWordText(title, MaterialTheme.typography.bodyLarge)
             SettingsSupporting(detail)
         }
+        trailing()
         Icon(painterResource(R.drawable.ic_chevron_right), contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }

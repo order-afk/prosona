@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Hindi UI: polite "आप". Short labels in fixed slots are pinned by the fit-budget tests. -->
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <!-- A.1 Common -->
     <string name="action_back">वापस</string>
     <string name="action_close">बंद करें</string>
@@ -11,7 +11,6 @@
     <string name="action_get_voices">आवाज़ें जोड़ें</string>
     <string name="action_back_to_library">लाइब्रेरी पर वापस</string>
     <string name="cd_settings">सेटिंग</string>
-    <string name="cd_voices">आवाज़ें</string>
     <string name="percent_value">%1$d%%</string>
     <string name="chapter_of">अध्याय %1$d / %2$d</string>
     <string name="chapter_number">अध्याय %1$d</string>
@@ -238,8 +237,8 @@
     <string name="goal_edit">रोज़ का लक्ष्य बदलें</string>
     <string name="cd_goal_less">लक्ष्य घटाएँ</string>
     <string name="cd_goal_more">लक्ष्य बढ़ाएँ</string>
-    <string name="now_continue_listening">सुनना जारी रखें</string>
-    <string name="now_continue_reading">पढ़ना जारी रखें</string>
+    <string name="action_listen">सुनें</string>
+    <string name="action_read">पढ़ें</string>
     <string name="now_left_chapter">अध्याय: %1$s बाकी</string>
     <string name="now_left_book">किताब: %1$s बाकी</string>
     <string name="now_today">आज</string>
@@ -275,11 +274,9 @@
     <string name="shelf_error_duplicate">इस नाम की शेल्फ़ पहले से है।</string>
     <string name="cd_rename_shelf">%1$s का नाम बदलें</string>
     <string name="cd_delete_shelf">%1$s को मिटाएँ</string>
-    <string name="journal_streak_current">मौजूदा सिलसिला</string>
     <string name="journal_streak_longest">सबसे लंबा सिलसिला</string>
     <string name="journal_listening">सुनना</string>
     <string name="journal_reading">पढ़ना</string>
-    <string name="journal_activity">गतिविधि</string>
     <string name="journal_month_previous">पिछला महीना</string>
     <string name="journal_month_next">अगला महीना</string>
     <string name="journal_day_none">कुछ नहीं पढ़ा</string>
@@ -312,9 +309,10 @@
         <item quantity="one">आज: %2$d में से %1$d मिनट</item>
         <item quantity="other">आज: %2$d में से %1$d मिनट</item>
     </plurals>
-    <plurals name="streak_days">
-        <item quantity="one">%1$d दिन का सिलसिला</item>
-        <item quantity="other">%1$d दिनों का सिलसिला</item>
+    <!-- v1.9.0: stands beside the number, which is drawn on its own, very large: lint asks for a %d here in vain. -->
+    <plurals name="streak_in_a_row" tools:ignore="ImpliedQuantity">
+        <item quantity="one">दिन लगातार</item>
+        <item quantity="other">दिन लगातार</item>
     </plurals>
     <plurals name="days_count">
         <item quantity="one">%1$d दिन</item>

@@ -14,12 +14,12 @@ import org.junit.Test
 
 /** The one book the Now tab opens with, which since v1.9.0 also gives the whole app its colour. */
 class NowBookTest {
-    private fun item(id: String, status: ShelfStatus = ShelfStatus.READING, missing: Boolean = false) = LibraryBook(
+    private fun item(id: String, status: ShelfStatus = ShelfStatus.READING, missing: Boolean = false, added: Long = 0) = LibraryBook(
         book = Book(BookId(id), id, null, BookLanguage.EN, emptyList(), null, 2),
         estimatedChars = 0,
         status = status,
         finishedAtEpochMs = null,
-        addedAtMillis = 0,
+        addedAtMillis = added,
         shelfIds = emptySet(),
         epubMissing = missing,
     )
@@ -54,8 +54,15 @@ class NowBookTest {
     }
 
     @Test
-    fun `a book never opened, or one whose file is not here, is not it`() {
-        assertNull(nowBook(listOf(item("new")), emptyMap(), idle))
+    fun `before any book was opened it is the newest one waiting`() {
+        val library = listOf(item("first", ShelfStatus.UNREAD, added = 1), item("newest", ShelfStatus.UNREAD, added = 7), item("mid", ShelfStatus.UNREAD, added = 3))
+        assertEquals("newest", nowBook(library, emptyMap(), idle)?.book?.title)
+        assertEquals("an opened one goes before it", "first", nowBook(library, saved("first" to 1), idle)?.book?.title)
+    }
+
+    @Test
+    fun `a book whose file is not here is never it`() {
+        assertNull(nowBook(listOf(item("new", ShelfStatus.UNREAD, missing = true)), emptyMap(), idle))
         assertNull(nowBook(listOf(item("away", missing = true)), saved("away" to 1), idle))
         assertNull(nowBook(emptyList(), emptyMap(), idle))
     }

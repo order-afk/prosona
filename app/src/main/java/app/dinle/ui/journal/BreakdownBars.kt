@@ -1,8 +1,10 @@
 package app.dinle.ui.journal
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -11,13 +13,11 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -30,6 +30,7 @@ import app.dinle.ui.common.SectionTitle
 import app.dinle.ui.common.durationText
 import app.dinle.ui.library.languageName
 import app.dinle.ui.theme.TABULAR_NUMS
+import java.time.YearMonth
 
 private val BAR_HEIGHT = 12.dp
 
@@ -38,10 +39,12 @@ private data class Share(val label: String, val seconds: Long, val color: Color)
 
 /** The shown month split by mode, then by book language. Empty months get one quiet line instead of two bars. */
 @Composable
-fun BreakdownBars(breakdown: StatsBreakdown, modifier: Modifier = Modifier) {
+fun BreakdownBars(breakdown: StatsBreakdown, month: YearMonth, modifier: Modifier = Modifier) {
     val colors = MaterialTheme.colorScheme
     Column(modifier.fillMaxWidth()) {
         SectionTitle(stringResource(R.string.journal_mode_title))
+        // The calendar that chooses the month is further up, so the section names it.
+        Text(monthTitle(month), style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant, modifier = Modifier.padding(bottom = 8.dp))
         if (breakdown.totalSeconds <= 0L) {
             Text(
                 stringResource(R.string.journal_breakdown_empty),
@@ -76,8 +79,7 @@ private fun ShareBar(shares: List<Share>) {
         Modifier
             .fillMaxWidth()
             .height(BAR_HEIGHT)
-            .clip(RoundedCornerShape(BAR_HEIGHT / 2))
-            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                        .background(MaterialTheme.colorScheme.surfaceContainerHigh)
             .clearAndSetSemantics {},
     ) {
         shares.filter { it.seconds > 0L }.forEach { share ->
@@ -106,12 +108,13 @@ private fun LegendRow(share: Share, percent: Int) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(Modifier.size(12.dp).background(share.color, CircleShape))
-        Text(
-            share.label,
-            style = MaterialTheme.typography.bodyMedium,
-            modifier = Modifier.weight(1f).padding(horizontal = 12.dp),
-        )
-        Text(duration, style = numbers, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Text(percentText, style = numbers, modifier = Modifier.padding(start = 12.dp))
+        // The figures go under the name where both do not fit on a line.
+        FlowRow(Modifier.weight(1f).padding(start = 12.dp), horizontalArrangement = Arrangement.SpaceBetween) {
+            Text(share.label, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(end = 12.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text(duration, style = numbers, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(percentText, style = numbers)
+            }
+        }
     }
 }

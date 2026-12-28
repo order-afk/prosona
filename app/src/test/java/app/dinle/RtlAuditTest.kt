@@ -21,7 +21,7 @@ class RtlAuditTest {
     }
 
     @Test fun iconsThatPointAlongTheTextMirror() {
-        listOf("ic_arrow_back", "ic_chevron_left", "ic_chevron_right", "ic_open_in_new", "ic_toc", "ic_volume_up", "ic_file", "ic_tab_library")
+        listOf("ic_arrow_back", "ic_chevron_left", "ic_chevron_right", "ic_open_in_new", "ic_toc", "ic_volume_up", "ic_file")
             .forEach { assertTrue(it, mirrored(it)) }
     }
 
@@ -47,7 +47,7 @@ class RtlAuditTest {
         val absolute = Regex(
             """absolutePadding|Arrangement\.Absolute|AbsoluteAlignment|AbsoluteRoundedCorner|TextAlign\.(Left|Right)|absoluteOffset\(|padding\((left|right)\s*=""",
         )
-        val allowed = setOf("LayoutDirections.kt", "NowEmptyState.kt", "LibraryEmpty.kt")
+        val allowed = setOf("LayoutDirections.kt")
         assertEquals(emptyList<String>(), ui.filter { it.name !in allowed && absolute.containsMatchIn(it.readText()) }.map { it.name })
     }
 

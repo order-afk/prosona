@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Croatian UI: informal "ti". Short labels in fixed slots are pinned by the fit-budget tests. -->
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <!-- A.1 Common -->
     <string name="action_back">Natrag</string>
     <string name="action_close">Zatvori</string>
@@ -11,7 +11,6 @@
     <string name="action_get_voices">Nabavi glasove</string>
     <string name="action_back_to_library">Natrag na knjige</string>
     <string name="cd_settings">Postavke</string>
-    <string name="cd_voices">Glasovi</string>
     <string name="percent_value">%1$d %%</string>
     <string name="chapter_of">Poglavlje %1$d od %2$d</string>
     <string name="chapter_number">Poglavlje %1$d</string>
@@ -238,8 +237,8 @@
     <string name="goal_edit">Promijeni dnevni cilj</string>
     <string name="cd_goal_less">Kraći cilj</string>
     <string name="cd_goal_more">Duži cilj</string>
-    <string name="now_continue_listening">Nastavi slušati</string>
-    <string name="now_continue_reading">Nastavi čitati</string>
+    <string name="action_listen">Slušaj</string>
+    <string name="action_read">Čitaj</string>
     <string name="now_left_chapter">Poglavlje: još %1$s</string>
     <string name="now_left_book">Knjiga: još %1$s</string>
     <string name="now_today">Danas</string>
@@ -275,11 +274,9 @@
     <string name="shelf_error_duplicate">Polica s tim nazivom već postoji.</string>
     <string name="cd_rename_shelf">Preimenuj %1$s</string>
     <string name="cd_delete_shelf">Izbriši %1$s</string>
-    <string name="journal_streak_current">Trenutačni niz</string>
     <string name="journal_streak_longest">Najduži niz</string>
     <string name="journal_listening">Slušanje</string>
     <string name="journal_reading">Čitanje</string>
-    <string name="journal_activity">Aktivnost</string>
     <string name="journal_month_previous">Prethodni mjesec</string>
     <string name="journal_month_next">Sljedeći mjesec</string>
     <string name="journal_day_none">Bez čitanja</string>
@@ -316,10 +313,11 @@
         <item quantity="few">Danas: %1$d od %2$d minute</item>
         <item quantity="other">Danas: %1$d od %2$d minuta</item>
     </plurals>
-    <plurals name="streak_days">
-        <item quantity="one">Niz: %1$d dan</item>
-        <item quantity="few">Niz: %1$d dana</item>
-        <item quantity="other">Niz: %1$d dana</item>
+    <!-- v1.9.0: stands beside the number, which is drawn on its own, very large: lint asks for a %d here in vain. -->
+    <plurals name="streak_in_a_row" tools:ignore="ImpliedQuantity">
+        <item quantity="one">dan zaredom</item>
+        <item quantity="few">dana zaredom</item>
+        <item quantity="other">dana zaredom</item>
     </plurals>
     <plurals name="days_count">
         <item quantity="one">%1$d dan</item>

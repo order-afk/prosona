@@ -40,6 +40,7 @@ import app.dinle.data.db.BookmarkEntity
 import app.dinle.data.repository.BookmarkRepository
 import app.dinle.ui.common.DinleSheet
 import app.dinle.ui.common.forBookText
+import app.dinle.ui.theme.ButtonShape
 import kotlinx.coroutines.launch
 
 /**
@@ -118,7 +119,7 @@ fun QuoteItemSheet(
                     draft = item.note.orEmpty()
                     editing = false
                 }) { Text(stringResource(R.string.action_cancel)) }
-                Button(onClick = { onSaveNote(draft) }) { Text(stringResource(R.string.action_save)) }
+                Button(shape = ButtonShape, onClick = { onSaveNote(draft) }) { Text(stringResource(R.string.action_save)) }
             }
         } else {
             SheetAction(R.drawable.ic_edit, stringResource(R.string.quotes_edit_note)) { editing = true }

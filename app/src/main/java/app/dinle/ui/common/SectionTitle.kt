@@ -9,13 +9,13 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 
-/** A group or sheet section title: serif, quiet colour, a heading for TalkBack. */
+/** A group or sheet section title, a heading for TalkBack. [accent]: in the book's colour, over a list of settings. */
 @Composable
-fun SectionTitle(text: String, modifier: Modifier = Modifier) {
+fun SectionTitle(text: String, modifier: Modifier = Modifier, accent: Boolean = false) {
     Text(
         text,
-        style = MaterialTheme.typography.titleSmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        style = MaterialTheme.typography.titleMedium,
+        color = if (accent) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
         modifier = modifier.padding(top = 24.dp, bottom = 8.dp).semantics { heading() },
     )
 }

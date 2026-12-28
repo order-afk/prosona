@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Finnish UI: informal "sinä". Short labels in fixed slots are pinned by the fit-budget tests. -->
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <!-- A.1 Common -->
     <string name="action_back">Takaisin</string>
     <string name="action_close">Sulje</string>
@@ -11,7 +11,6 @@
     <string name="action_get_voices">Hanki ääniä</string>
     <string name="action_back_to_library">Takaisin kirjastoon</string>
     <string name="cd_settings">Asetukset</string>
-    <string name="cd_voices">Äänet</string>
     <string name="percent_value">%1$d %%</string>
     <string name="chapter_of">Luku %1$d/%2$d</string>
     <string name="chapter_number">Luku %1$d</string>
@@ -236,8 +235,8 @@
     <string name="goal_edit">Muuta päivätavoitetta</string>
     <string name="cd_goal_less">Lyhyempi tavoite</string>
     <string name="cd_goal_more">Pidempi tavoite</string>
-    <string name="now_continue_listening">Jatka kuuntelua</string>
-    <string name="now_continue_reading">Jatka lukemista</string>
+    <string name="action_listen">Kuuntele</string>
+    <string name="action_read">Lue</string>
     <string name="now_left_chapter">Luvussa jäljellä: %1$s</string>
     <string name="now_left_book">Kirjassa jäljellä: %1$s</string>
     <string name="now_today">Tänään</string>
@@ -273,11 +272,9 @@
     <string name="shelf_error_duplicate">Tämänniminen hylly on jo olemassa.</string>
     <string name="cd_rename_shelf">Nimeä hylly uudelleen: %1$s</string>
     <string name="cd_delete_shelf">Poista hylly %1$s</string>
-    <string name="journal_streak_current">Nykyinen putki</string>
     <string name="journal_streak_longest">Pisin putki</string>
     <string name="journal_listening">Kuuntelu</string>
     <string name="journal_reading">Lukeminen</string>
-    <string name="journal_activity">Aktiivisuus</string>
     <string name="journal_month_previous">Edellinen kuukausi</string>
     <string name="journal_month_next">Seuraava kuukausi</string>
     <string name="journal_day_none">Ei lukemista</string>
@@ -307,9 +304,10 @@
         <item quantity="one">Tänään: %1$d/%2$d minuutti</item>
         <item quantity="other">Tänään: %1$d/%2$d minuuttia</item>
     </plurals>
-    <plurals name="streak_days">
-        <item quantity="one">%1$d päivän putki</item>
-        <item quantity="other">%1$d päivän putki</item>
+    <!-- v1.9.0: stands beside the number, which is drawn on its own, very large: lint asks for a %d here in vain. -->
+    <plurals name="streak_in_a_row" tools:ignore="ImpliedQuantity">
+        <item quantity="one">päivä putkeen</item>
+        <item quantity="other">päivää putkeen</item>
     </plurals>
     <plurals name="days_count">
         <item quantity="one">%1$d päivä</item>

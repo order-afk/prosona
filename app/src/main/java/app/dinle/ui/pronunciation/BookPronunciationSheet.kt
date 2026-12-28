@@ -34,6 +34,7 @@ import app.dinle.R
 import app.dinle.core.model.Book
 import app.dinle.data.db.PronunciationRuleEntity
 import app.dinle.ui.common.DinleSheet
+import app.dinle.ui.theme.ButtonShape
 import app.dinle.ui.theme.CardShape
 
 /** From the reader: this book's rules and the same editor, scoped to [book]. [sampleText] is the sentence the reader long-pressed (pre-fills the live preview), or null. */
@@ -97,7 +98,7 @@ fun BookPronunciationSheet(container: AppContainer, book: Book, sampleText: Stri
                     modifier = Modifier.padding(top = 8.dp).semantics { liveRegion = LiveRegionMode.Polite },
                 )
             }
-            OutlinedButton(onClick = { openEditor(null) }, modifier = Modifier.padding(top = 16.dp)) {
+            OutlinedButton(shape = ButtonShape, onClick = { openEditor(null) }, modifier = Modifier.padding(top = 16.dp)) {
                 Icon(painterResource(R.drawable.ic_add), contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(8.dp))
                 Text(stringResource(R.string.pron_add))

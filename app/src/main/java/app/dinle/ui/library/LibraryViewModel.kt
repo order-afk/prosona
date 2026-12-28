@@ -3,6 +3,7 @@ package app.dinle.ui.library
 import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import app.dinle.core.cover.CoverSeed
 import app.dinle.core.model.Book
 import app.dinle.core.model.BookId
 import app.dinle.core.model.BookLanguage
@@ -23,6 +24,7 @@ import app.dinle.domain.library.ShelfFilter
 import app.dinle.domain.library.ShelfQuery
 import app.dinle.domain.library.ShelfStatus
 import app.dinle.domain.library.StatusFilter
+import app.dinle.domain.library.bookPercent
 import app.dinle.importer.BatchImporter
 import app.dinle.importer.BatchOutcome
 import app.dinle.importer.BatchProgress
@@ -31,6 +33,7 @@ import app.dinle.importer.EpubImporter
 import app.dinle.importer.ImportResult
 import app.dinle.importer.LinkedFolder
 import app.dinle.playback.endSessionFor
+import app.dinle.ui.theme.bookSeeds
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -38,6 +41,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -73,6 +77,8 @@ enum class ShelfNameError { BLANK, DUPLICATE }
 data class ShelfEditError(val shelfId: Long?, val error: ShelfNameError)
 
 data class LibraryUiState(
+    /** False until everything below has been read once. */
+    val loaded: Boolean = false,
     /** What the chips and search leave visible. */
     val items: List<LibraryItem> = emptyList(),
     /** Every book, unfiltered: sheets look books up here so a status change never closes them. */
@@ -90,6 +96,8 @@ data class LibraryUiState(
     val batch: BatchProgress? = null,
     val batchOutcome: BatchOutcome? = null,
     val linkedFolder: LinkedFolder? = null,
+    /** v1.9.0: the colours of the books being read, for the bars under their covers; empty while one colour is fixed. */
+    val seeds: Map<BookId, CoverSeed> = emptyMap(),
 ) {
     /** Tells "empty library" from "no results". */
     val totalBooks: Int get() = library.size
@@ -123,6 +131,8 @@ class LibraryViewModel(
     private val playback: PlaybackController,
     private val batchImporter: BatchImporter,
     linkedFolder: Flow<LinkedFolder?>,
+    /** v1.9.0: the colour of a book's cover. */
+    seedOf: suspend (Book) -> CoverSeed,
 ) : ViewModel() {
     private val importing = MutableStateFlow(false)
     private val message = MutableStateFlow<LibraryMessage?>(null)
@@ -160,8 +170,14 @@ class LibraryViewModel(
         LibraryFlags(busy || batch.progress != null, msg, hasVoices, error, batch, folder)
     }
 
-    val state: StateFlow<LibraryUiState> = combine(data, flags) { d, f ->
+    /** Of the books that show a bar; the library does not wait for them. */
+    private val seeds: Flow<Map<BookId, CoverSeed>> =
+        bookSeeds(settings.settings, library.map { list -> list.filter { it.started || it.status == ShelfStatus.FINISHED }.map { it.book } }, seedOf)
+            .onStart { emit(emptyMap()) }
+
+    val state: StateFlow<LibraryUiState> = combine(data, flags, seeds) { d, f, colours ->
         LibraryUiState(
+            loaded = true,
             items = d.items,
             library = d.library,
             shelves = d.shelves,
@@ -175,6 +191,7 @@ class LibraryViewModel(
             batch = f.batch.progress,
             batchOutcome = f.batch.outcome,
             linkedFolder = f.linkedFolder,
+            seeds = colours,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), LibraryUiState())
 

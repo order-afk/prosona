@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Ukrainian UI: informal "ти". Short labels in fixed slots are pinned by the fit-budget tests. -->
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <!-- A.1 Common -->
     <string name="action_back">Назад</string>
     <string name="action_close">Закрити</string>
@@ -11,7 +11,6 @@
     <string name="action_get_voices">Додати голоси</string>
     <string name="action_back_to_library">До бібліотеки</string>
     <string name="cd_settings">Налаштування</string>
-    <string name="cd_voices">Голоси</string>
     <string name="percent_value">%1$d %%</string>
     <string name="chapter_of">Розділ %1$d з %2$d</string>
     <string name="chapter_number">Розділ %1$d</string>
@@ -238,8 +237,8 @@
     <string name="goal_edit">Змінити ціль на день</string>
     <string name="cd_goal_less">Зменшити ціль</string>
     <string name="cd_goal_more">Збільшити ціль</string>
-    <string name="now_continue_listening">Слухати далі</string>
-    <string name="now_continue_reading">Читати далі</string>
+    <string name="action_listen">Слухати</string>
+    <string name="action_read">Читати</string>
     <string name="now_left_chapter">До кінця розділу: %1$s</string>
     <string name="now_left_book">До кінця книги: %1$s</string>
     <string name="now_today">Сьогодні</string>
@@ -275,11 +274,9 @@
     <string name="shelf_error_duplicate">Полиця з такою назвою вже є.</string>
     <string name="cd_rename_shelf">Перейменувати %1$s</string>
     <string name="cd_delete_shelf">Видалити %1$s</string>
-    <string name="journal_streak_current">Поточна серія</string>
     <string name="journal_streak_longest">Найдовша серія</string>
     <string name="journal_listening">Слухання</string>
     <string name="journal_reading">Читання</string>
-    <string name="journal_activity">Активність</string>
     <string name="journal_month_previous">Попередній місяць</string>
     <string name="journal_month_next">Наступний місяць</string>
     <string name="journal_day_none">Без читання</string>
@@ -320,11 +317,12 @@
         <item quantity="many">Сьогодні: %1$d з %2$d хвилин</item>
         <item quantity="other">Сьогодні: %1$d з %2$d хвилини</item>
     </plurals>
-    <plurals name="streak_days">
-        <item quantity="one">Серія: %1$d день</item>
-        <item quantity="few">Серія: %1$d дні</item>
-        <item quantity="many">Серія: %1$d днів</item>
-        <item quantity="other">Серія: %1$d дня</item>
+    <!-- v1.9.0: stands beside the number, which is drawn on its own, very large: lint asks for a %d here in vain. -->
+    <plurals name="streak_in_a_row" tools:ignore="ImpliedQuantity">
+        <item quantity="one">день поспіль</item>
+        <item quantity="few">дні поспіль</item>
+        <item quantity="many">днів поспіль</item>
+        <item quantity="other">дня поспіль</item>
     </plurals>
     <plurals name="days_count">
         <item quantity="one">%1$d день</item>

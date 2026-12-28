@@ -28,6 +28,7 @@ import app.dinle.domain.quotes.QuoteExportLabels
 import app.dinle.ui.common.AdaptiveSegments
 import app.dinle.ui.common.DinleSheet
 import app.dinle.ui.common.SegmentOption
+import app.dinle.ui.theme.ButtonShape
 
 private val FORMATS = listOf(
     QuoteExportFormat.PLAIN_TEXT to R.string.quotes_export_plain,
@@ -53,12 +54,12 @@ fun QuoteExportSheet(
         )
         AdaptiveSegments(FORMATS.map { (option, label) -> SegmentOption(option, stringResource(label)) }, format, onFormat)
         Spacer(Modifier.size(24.dp))
-        Button(onClick = onShare, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+        Button(shape = ButtonShape, onClick = onShare, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
             Icon(painterResource(R.drawable.ic_share), contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
             Spacer(Modifier.width(ButtonDefaults.IconSpacing))
             Text(stringResource(R.string.quotes_export_share))
         }
-        OutlinedButton(onClick = onSave, modifier = Modifier.padding(top = 8.dp).fillMaxWidth().heightIn(min = 48.dp)) {
+        OutlinedButton(shape = ButtonShape, onClick = onSave, modifier = Modifier.padding(top = 8.dp).fillMaxWidth().heightIn(min = 48.dp)) {
             Icon(painterResource(R.drawable.ic_save_file), contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
             Spacer(Modifier.width(ButtonDefaults.IconSpacing))
             Text(stringResource(R.string.quotes_export_save))

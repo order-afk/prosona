@@ -6,6 +6,7 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import app.dinle.core.cast.VoiceCastMode
 import app.dinle.core.epub.BookIndexer
 import app.dinle.core.epub.EpubArchive
 import app.dinle.core.epub.TocNavigation
@@ -26,7 +27,6 @@ import app.dinle.core.tts.PlaybackController
 import app.dinle.core.tts.PlaybackState
 import app.dinle.core.tts.PlaybackStatus
 import app.dinle.core.tts.SleepTimer
-import app.dinle.core.cast.VoiceCastMode
 import app.dinle.data.BookRepository
 import app.dinle.data.ChapterTextCache
 import app.dinle.data.InstalledModel
@@ -34,9 +34,9 @@ import app.dinle.data.PageFlipMode
 import app.dinle.data.PositionRepository
 import app.dinle.data.ReaderTheme
 import app.dinle.data.Settings
+import app.dinle.data.SettingsRepository
 import app.dinle.data.cast.CastRepository
 import app.dinle.data.cast.SentenceSpeaker
-import app.dinle.data.SettingsRepository
 import app.dinle.data.db.BookmarkEntity
 import app.dinle.data.repository.BookmarkRepository
 import app.dinle.data.repository.PronunciationRepository
@@ -58,6 +58,7 @@ import app.dinle.ui.reader.paging.modeSwitchAnchor
 import app.dinle.ui.reader.paging.pageBlocks
 import app.dinle.ui.reader.paging.segmentAtBlockOffset
 import app.dinle.ui.reader.paging.segmentOnPage
+import java.io.File
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -80,7 +81,6 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
-import java.io.File
 
 data class ReaderUiState(
     val book: Book? = null,
@@ -343,6 +343,23 @@ class ReaderViewModel(
         val l = listen.value
         _mode.value = entryMode(_mode.value.takeIf { modeChosen }, l.active, l.status == PlaybackStatus.PAUSED)
         modeChosen = true
+    }
+
+    /**
+     * v1.9.0: a visit that begins with the Now tab's Listen button. The stage hides the text, so there is no viewport to
+     * ask: the voice starts at the saved place, as soon as its chapter is there.
+     */
+    fun enterListening() {
+        _mode.value = ReaderMode.LISTEN
+        modeChosen = true
+        viewModelScope.launch {
+            val opened = _state.first { it.chapter != null || it.error != null }
+            val chapter = opened.chapter ?: return@launch
+            if (listen.value.active || playFromCover()) return@launch
+            val from = lastSpoken(chapter) ?: SegmentRef(opened.chapterIndex, chapter.segmentIndexAt(anchorOffset).coerceAtLeast(0))
+            _state.update { it.copy(selectedSegment = null, follow = true) }
+            controller.play(bookId, from)
+        }
     }
 
     /**

@@ -8,25 +8,18 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExtendedFloatingActionButton
-import androidx.compose.material3.FloatingActionButtonDefaults
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -35,9 +28,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalResources
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -46,20 +38,25 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import app.dinle.AppContainer
 import app.dinle.R
+import app.dinle.core.cover.CoverSeed
 import app.dinle.core.model.BookId
 import app.dinle.data.LibraryViewMode
 import app.dinle.importer.BatchOutcome
 import app.dinle.ui.common.BOOK_IMPORT_TYPES
-import app.dinle.ui.common.NoVoicesBanner
 import app.dinle.ui.common.ConfirmRemoveDialog
+import app.dinle.ui.common.NoVoicesStrip
+import app.dinle.ui.common.bleed
 import app.dinle.ui.common.messageRes
 import app.dinle.ui.common.screenMargin
 import app.dinle.ui.nav.Navigator
 import app.dinle.ui.nav.Route
-import app.dinle.ui.theme.LocalPalette
+import app.dinle.ui.theme.StatusBarOnFlood
 
-/** Room for the FAB under the last row. */
-private val FAB_CLEARANCE = 96.dp
+/** Under the last row. */
+private val LIST_END = 24.dp
+
+/** From here on a cover's words need more than a third of a phone's width. */
+internal const val TWO_COLUMN_FONT_SCALE = 1.5f
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -75,6 +72,7 @@ fun LibraryScreen(container: AppContainer, navigator: Navigator) {
                     container.playback,
                     container.batchImporter,
                     container.importLedger.folder,
+                    container::seedOf,
                 )
             }
         },
@@ -86,7 +84,6 @@ fun LibraryScreen(container: AppContainer, navigator: Navigator) {
     val folderPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri -> uri?.let(vm::linkFolder) }
     var addSheet by rememberSaveable { mutableStateOf(false) }
     val addBook = { if (!state.importing) addSheet = true }
-    val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
 
     var searching by rememberSaveable { mutableStateOf(false) }
     // Ids as strings: rememberSaveable keeps them across process death without a custom Saver.
@@ -127,37 +124,37 @@ fun LibraryScreen(container: AppContainer, navigator: Navigator) {
         vm.messageShown()
     }
 
+    StatusBarOnFlood(false)
     Scaffold(
-        modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             LibraryTopBar(
                 searching = searching,
                 searchText = state.query.text,
                 viewMode = state.viewMode,
-                scrollBehavior = scrollBehavior,
+                importing = state.importing,
+                hasBooks = state.totalBooks > 0,
                 onOpenSearch = { searching = true },
                 onSearchText = vm::setSearchText,
                 onCloseSearch = closeSearch,
                 onToggleView = {
                     vm.setViewMode(if (state.viewMode == LibraryViewMode.SPINES) LibraryViewMode.COVERS else LibraryViewMode.SPINES)
                 },
-                onVoices = { navigator.push(Route.Models) },
+                onAdd = addBook,
                 onSettings = { navigator.push(Route.Settings) },
             )
         },
-        floatingActionButton = {
-            if (state.totalBooks > 0) AddBookFab(state.importing, addBook)
-        },
         snackbarHost = { SnackbarHost(snackbar) },
     ) { padding ->
+        // Before that it would be an empty shelf, for a moment.
+        if (!state.loaded) return@Scaffold
         val banner: (@Composable () -> Unit)? = if (state.hasVoices) {
             null
         } else {
-            { NoVoicesBanner(onGetVoices = { navigator.push(Route.Models) }) }
+            { NoVoicesStrip(onGetVoices = { navigator.push(Route.Models) }) }
         }
         Column(Modifier.fillMaxSize().padding(padding)) {
             if (state.totalBooks > 0) {
-                FilterChipRow(
+                FilterTabs(
                     query = state.query,
                     shelves = state.shelves,
                     onAll = vm::showAll,
@@ -165,7 +162,6 @@ fun LibraryScreen(container: AppContainer, navigator: Navigator) {
                     onShelf = vm::toggleShelfFilter,
                     onNewShelf = { openShelfManager(true) },
                     onManageShelves = { openShelfManager(false) },
-                    modifier = Modifier.padding(vertical = 4.dp),
                 )
             }
             state.batch?.let { ImportProgressBar(it, onStop = vm::stopBatch) }
@@ -176,13 +172,14 @@ fun LibraryScreen(container: AppContainer, navigator: Navigator) {
                     }
                     state.viewMode == LibraryViewMode.SPINES -> SpineShelf(
                         items = state.items,
-                        contentPadding = PaddingValues(top = 8.dp, bottom = FAB_CLEARANCE),
+                        contentPadding = PaddingValues(top = if (banner == null) 16.dp else 0.dp, bottom = LIST_END),
                         header = banner,
                         onOpen = openBook,
                         onOptions = { optionsFor = it.book.id.value },
                     )
                     else -> CoverGrid(
                         items = state.items,
+                        seeds = state.seeds,
                         header = banner,
                         onOpen = openBook,
                         onOptions = { optionsFor = it.book.id.value },
@@ -295,23 +292,25 @@ fun LibraryScreen(container: AppContainer, navigator: Navigator) {
 @Composable
 private fun CoverGrid(
     items: List<LibraryItem>,
+    seeds: Map<BookId, CoverSeed>,
     header: (@Composable () -> Unit)?,
     onOpen: (LibraryItem) -> Unit,
     onOptions: (LibraryItem) -> Unit,
 ) {
     val margin = screenMargin()
+    val narrowest = if (LocalDensity.current.fontScale >= TWO_COLUMN_FONT_SCALE) 136.dp else 96.dp
     LazyVerticalGrid(
-        columns = GridCells.Adaptive(96.dp),
+        columns = GridCells.Adaptive(narrowest),
         modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(start = margin, end = margin, top = 8.dp, bottom = FAB_CLEARANCE),
+        // No room is added between rows: each book already ends with its options button's.
+        contentPadding = PaddingValues(start = margin, end = margin, top = if (header == null) 16.dp else 0.dp, bottom = LIST_END),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
-        verticalArrangement = Arrangement.spacedBy(20.dp),
     ) {
         if (header != null) {
-            item(key = "header", span = { GridItemSpan(maxLineSpan) }) { header() }
+            item(key = "header", span = { GridItemSpan(maxLineSpan) }) { Box(Modifier.bleed(margin).padding(bottom = 16.dp)) { header() } }
         }
         items(items, key = { it.book.id.value }) { item ->
-            BookCard(item = item, onOpen = { onOpen(item) }, onOptions = { onOptions(item) })
+            BookCard(item, onOpen = { onOpen(item) }, onOptions = { onOptions(item) }, seed = seeds[item.book.id])
         }
     }
 }
@@ -319,36 +318,8 @@ private fun CoverGrid(
 /** The empty and no-results states, scrollable so they never clip at large font sizes. */
 @Composable
 private fun MessageColumn(banner: (@Composable () -> Unit)?, content: @Composable () -> Unit) {
-    Column(
-        Modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(start = screenMargin(), end = screenMargin(), top = 8.dp, bottom = FAB_CLEARANCE),
-    ) {
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = LIST_END)) {
         banner?.invoke()
-        content()
+        Column(Modifier.fillMaxWidth().padding(horizontal = screenMargin())) { content() }
     }
-}
-
-@Composable
-private fun AddBookFab(importing: Boolean, onClick: () -> Unit) {
-    val light = LocalPalette.current.isLight
-    ExtendedFloatingActionButton(
-        text = { Text(stringResource(if (importing) R.string.library_adding else R.string.library_add_book)) },
-        icon = {
-            if (importing) {
-                CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp, color = MaterialTheme.colorScheme.onPrimaryContainer)
-            } else {
-                Icon(painterResource(R.drawable.ic_add), contentDescription = null)
-            }
-        },
-        // A taps-ignoring FAB while an import runs, as the old disabled buttons did.
-        onClick = { if (!importing) onClick() },
-        // §6.3: a shadow only in light palettes.
-        elevation = if (light) {
-            FloatingActionButtonDefaults.elevation(3.dp, 3.dp, 3.dp, 3.dp)
-        } else {
-            FloatingActionButtonDefaults.elevation(0.dp, 0.dp, 0.dp, 0.dp)
-        },
-    )
 }

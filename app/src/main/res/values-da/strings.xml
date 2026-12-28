@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Danish UI: informal "du". Short labels in fixed slots are pinned by the fit-budget tests. -->
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <!-- A.1 Common -->
     <string name="action_back">Tilbage</string>
     <string name="action_close">Luk</string>
@@ -11,7 +11,6 @@
     <string name="action_get_voices">Hent stemmer</string>
     <string name="action_back_to_library">Tilbage til biblioteket</string>
     <string name="cd_settings">Indstillinger</string>
-    <string name="cd_voices">Stemmer</string>
     <string name="percent_value">%1$d %%</string>
     <string name="chapter_of">Kapitel %1$d af %2$d</string>
     <string name="chapter_number">Kapitel %1$d</string>
@@ -236,8 +235,8 @@
     <string name="goal_edit">Skift dagligt mål</string>
     <string name="cd_goal_less">Kortere mål</string>
     <string name="cd_goal_more">Længere mål</string>
-    <string name="now_continue_listening">Lyt videre</string>
-    <string name="now_continue_reading">Læs videre</string>
+    <string name="action_listen">Lyt</string>
+    <string name="action_read">Læs</string>
     <string name="now_left_chapter">Kapitel: %1$s tilbage</string>
     <string name="now_left_book">Bog: %1$s tilbage</string>
     <string name="now_today">I dag</string>
@@ -273,11 +272,9 @@
     <string name="shelf_error_duplicate">Der findes allerede en hylde med det navn.</string>
     <string name="cd_rename_shelf">Omdøb %1$s</string>
     <string name="cd_delete_shelf">Slet %1$s</string>
-    <string name="journal_streak_current">Nuværende stime</string>
     <string name="journal_streak_longest">Længste stime</string>
     <string name="journal_listening">Lytning</string>
     <string name="journal_reading">Læsning</string>
-    <string name="journal_activity">Aktivitet</string>
     <string name="journal_month_previous">Forrige måned</string>
     <string name="journal_month_next">Næste måned</string>
     <string name="journal_day_none">Ingen læsning</string>
@@ -310,9 +307,10 @@
         <item quantity="one">I dag: %1$d af %2$d minut</item>
         <item quantity="other">I dag: %1$d af %2$d minutter</item>
     </plurals>
-    <plurals name="streak_days">
-        <item quantity="one">Stime på %1$d dag</item>
-        <item quantity="other">Stime på %1$d dage</item>
+    <!-- v1.9.0: stands beside the number, which is drawn on its own, very large: lint asks for a %d here in vain. -->
+    <plurals name="streak_in_a_row" tools:ignore="ImpliedQuantity">
+        <item quantity="one">dag i træk</item>
+        <item quantity="other">dage i træk</item>
     </plurals>
     <plurals name="days_count">
         <item quantity="one">%1$d dag</item>
