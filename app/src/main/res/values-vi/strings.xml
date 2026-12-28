@@ -142,8 +142,10 @@
     <string name="app_theme_night">Đêm</string>
     <string name="app_theme_amoled">AMOLED</string>
     <!-- v1.6.1: the accent palette, picked under App theme. -->
-    <string name="settings_app_theme_value">%1$s · %2$s</string>
-    <string name="settings_accent_color">Màu nhấn</string>
+    <string name="settings_color">Màu sắc</string>
+    <string name="color_from_cover">Theo bìa sách</string>
+    <string name="color_from_cover_help">Màn hình lấy màu của cuốn sách đang mở.</string>
+    <string name="color_fixed">Luôn một màu</string>
     <string name="accent_terracotta">Đất nung</string>
     <string name="accent_slate_blue">Chàm</string>
     <string name="accent_forest_green">Lá thông</string>
@@ -152,7 +154,6 @@
     <string name="accent_muted_teal">Xanh mòng két</string>
     <string name="accent_dusty_plum">Mận</string>
     <string name="accent_graphite_ink">Than chì</string>
-    <string name="cd_accent_color">Màu nhấn %1$s</string>
     <string name="settings_follow">Cuộn theo giọng đọc</string>
     <string name="settings_follow_help">Trang tự cuộn theo giọng đọc khi mở sách.</string>
     <string name="settings_pause">Quãng nghỉ giữa các câu</string>

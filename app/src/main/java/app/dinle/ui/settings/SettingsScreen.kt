@@ -57,6 +57,7 @@ import app.dinle.AppContainer
 import app.dinle.BuildConfig
 import app.dinle.R
 import app.dinle.core.tts.EngineKind
+import app.dinle.data.ColorSource
 import app.dinle.ui.backup.BackupScreen
 import app.dinle.ui.cast.VoiceModeSegments
 import app.dinle.ui.common.SectionTitle
@@ -128,6 +129,7 @@ fun SettingsScreen(
     var showBatteryHelp by rememberSaveable { mutableStateOf(false) }
     var pickingLanguage by rememberSaveable { mutableStateOf(false) }
     var pickingAppTheme by rememberSaveable { mutableStateOf(false) }
+    var pickingColor by rememberSaveable { mutableStateOf(false) }
     val activity = LocalActivity.current
     fun slot(key: Pair<EngineKind, Int>?) = key?.let { (k, l) -> state.slots.firstOrNull { it.kind == k && it.language.ordinal == l } }
 
@@ -156,12 +158,11 @@ fun SettingsScreen(
             SettingsGroup(
                 listOf(
                     {
-                        val themeValue = stringResource(
-                            R.string.settings_app_theme_value,
-                            stringResource(appThemeName(s.appTheme)),
-                            stringResource(s.accentPalette.label),
-                        )
-                        LinkRow(stringResource(R.string.settings_app_theme), themeValue) {
+                        val color = if (s.colorSource == ColorSource.COVER) R.string.color_from_cover else s.accentPalette.label
+                        LinkRow(stringResource(R.string.settings_color), stringResource(color)) { pickingColor = true }
+                    },
+                    {
+                        LinkRow(stringResource(R.string.settings_app_theme), stringResource(appThemeName(s.appTheme))) {
                             pickingAppTheme = true
                         }
                     },
@@ -340,10 +341,18 @@ fun SettingsScreen(
     if (pickingAppTheme) {
         AppThemeSheet(
             current = s.appTheme,
-            accent = s.accentPalette,
             onPick = vm::setAppTheme,
-            onPickAccent = vm::setAccentPalette,
             onDismiss = { pickingAppTheme = false },
+        )
+    }
+
+    if (pickingColor) {
+        ColorSheet(
+            source = s.colorSource,
+            accent = s.accentPalette,
+            onFromCover = vm::setColorFromCover,
+            onPickAccent = vm::setAccentPalette,
+            onDismiss = { pickingColor = false },
         )
     }
 

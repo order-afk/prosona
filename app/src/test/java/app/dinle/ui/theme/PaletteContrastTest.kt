@@ -3,8 +3,6 @@ package app.dinle.ui.theme
 import androidx.compose.material3.ColorScheme
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
-import app.dinle.ui.common.COVER_CLOTHS
-import app.dinle.ui.common.COVER_CREAM
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -26,7 +24,7 @@ class PaletteContrastTest {
 
     private fun each(palettes: List<Palette>, block: (Palette, ColorScheme, ReaderColors) -> Unit) = palettes.forEach {
         val scheme = colorSchemeFor(it)
-        block(it, scheme, readerColorsFor(it, scheme))
+        block(it, scheme, readerColorsFor(it, scheme, bookColorsFor(NO_BOOK_SEED, it)))
     }
 
     private val all = Palette.entries
@@ -41,16 +39,15 @@ class PaletteContrastTest {
             check("$p onSurface/highlightSelected", c.onSurface, r.highlightSelected, 7.0)
             check("$p inverseOnSurface/inverseSurface", c.inverseOnSurface, c.inverseSurface, 4.5)
         }
-        each(listOf(Palette.PAPER, Palette.NIGHT)) { p, c, _ ->
+        each(all) { p, c, _ ->
             check("$p onPrimaryContainer/primaryContainer", c.onPrimaryContainer, c.primaryContainer, 4.5)
         }
-        each(listOf(Palette.PAPER, Palette.NIGHT, Palette.SEPIA)) { p, c, _ ->
+        each(all) { p, c, _ ->
             check("$p onSecondary/secondary", c.onSecondary, c.secondary, 4.5)
         }
-        each(listOf(Palette.PAPER, Palette.NIGHT, Palette.BLACK)) { p, c, _ ->
+        each(all) { p, c, _ ->
             check("$p onTertiary/tertiary", c.onTertiary, c.tertiary, 4.5)
         }
-        COVER_CLOTHS.forEachIndexed { i, cloth -> check("cream/cloth $i", COVER_CREAM, cloth, 4.5) }
     }
 
     @Test fun noBaselinePurple() {

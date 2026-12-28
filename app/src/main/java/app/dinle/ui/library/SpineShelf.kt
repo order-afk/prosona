@@ -19,6 +19,7 @@ import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -47,13 +48,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.dinle.R
 import app.dinle.domain.library.SpineMetrics
-import app.dinle.ui.common.COVER_CLOTHS
-import app.dinle.ui.common.COVER_CREAM
-import app.dinle.ui.common.coverClothIndex
+import app.dinle.ui.common.generatedCoverSeed
 import app.dinle.ui.common.forBookText
 import app.dinle.ui.common.screenMargin
 import app.dinle.ui.theme.CoverShape
-import app.dinle.ui.theme.Literata
+import app.dinle.ui.theme.Palette
+import app.dinle.ui.theme.bookColorsFor
 
 private val ROW_HEIGHT = 176.dp
 private val SLOT_GAP = 4.dp
@@ -146,7 +146,7 @@ private fun ShelfRow(row: List<LibraryItem>, margin: Dp, onOpen: (LibraryItem) -
 private fun Spine(item: LibraryItem, onOpen: () -> Unit, onOptions: () -> Unit) {
     val book = item.book
     val spine = SpineMetrics.of(book.id.value, item.estimatedChars, book.title)
-    val cloth = COVER_CLOTHS[coverClothIndex(book.title, book.author.orEmpty())]
+    val colors = remember(book.title, book.author) { bookColorsFor(generatedCoverSeed(book.title, book.author.orEmpty()), Palette.LIGHT) }
     val description = bookDescription(item)
     val optionsLabel = stringResource(R.string.cd_book_options, book.title)
     val outline = MaterialTheme.colorScheme.onSurfaceVariant
@@ -178,14 +178,14 @@ private fun Spine(item: LibraryItem, onOpen: () -> Unit, onOptions: () -> Unit) 
                 .then(if (item.epubMissing) Modifier.pendingOutline(outline) else Modifier)
                 .alpha(if (item.epubMissing) PENDING_ALPHA else 1f)
                 .clip(CoverShape)
-                .background(cloth)
+                .background(colors.flood)
                 .drawBehind {
-                    // Two thin cream bands near head and foot, like stamped cloth.
+                    // Two thin bands near head and foot.
                     val band = 2.dp.toPx()
                     val inset = 14.dp.toPx()
-                    val cream = COVER_CREAM.copy(alpha = 0.35f)
-                    drawRect(cream, topLeft = Offset(0f, inset), size = Size(size.width, band))
-                    drawRect(cream, topLeft = Offset(0f, size.height - inset - band), size = Size(size.width, band))
+                    val line = colors.onFlood.copy(alpha = 0.35f)
+                    drawRect(line, topLeft = Offset(0f, inset), size = Size(size.width, band))
+                    drawRect(line, topLeft = Offset(0f, size.height - inset - band), size = Size(size.width, band))
                 }
                 .padding(vertical = 22.dp, horizontal = 2.dp),
             contentAlignment = Alignment.Center,
@@ -193,8 +193,7 @@ private fun Spine(item: LibraryItem, onOpen: () -> Unit, onOptions: () -> Unit) 
             Text(
                 book.title,
                 style = LocalTextStyle.current.forBookText(),
-                color = COVER_CREAM,
-                fontFamily = Literata,
+                color = colors.onFlood,
                 fontWeight = FontWeight.SemiBold,
                 fontSize = 13.sp,
                 lineHeight = 16.sp,

@@ -203,6 +203,11 @@ data class BackupPreferences(
      * v1.7, which leaves the local default alone. Written only when non-null, like [appTheme].
      */
     val defaultVoiceCastMode: String? = null,
+    /**
+     * v1.9.0 ColorSource.name ("COVER" or "ACCENT"); null for a file from before v1.9.0, whose [accentPalette] then
+     * decides. Written only when non-null, like [appTheme].
+     */
+    val colorSource: String? = null,
 )
 
 /**

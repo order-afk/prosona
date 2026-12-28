@@ -36,7 +36,6 @@ import app.dinle.core.model.PositionSource
 import app.dinle.core.model.ReadingPosition
 import app.dinle.core.search.SearchHit
 import app.dinle.core.tts.EngineKind
-import app.dinle.data.AccentPalette
 import app.dinle.data.AppLanguage
 import app.dinle.data.AppTheme
 import app.dinle.data.repository.SentenceTarget
@@ -57,6 +56,7 @@ import app.dinle.ui.reader.ListenBar
 import app.dinle.ui.reader.ListenState
 import app.dinle.ui.reader.SearchSheet
 import app.dinle.ui.theme.DinleTheme
+import app.dinle.ui.theme.NO_BOOK_SEED
 import com.tom_roush.pdfbox.android.PDFBoxResourceLoader
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -332,7 +332,7 @@ class FunctionalMatrixTest {
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
             scenario.onActivity { activity ->
                 activity.setContent {
-                    DinleTheme(AppTheme.PAPER, AccentPalette.TERRACOTTA) { Surface(Modifier.fillMaxSize()) { content() } }
+                    DinleTheme(AppTheme.PAPER, NO_BOOK_SEED) { Surface(Modifier.fillMaxSize()) { content() } }
                 }
             }
             compose.waitForIdle()

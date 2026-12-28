@@ -140,8 +140,10 @@
     <string name="app_theme_paper">Papier</string>
     <string name="app_theme_night">Nuit</string>
     <string name="app_theme_amoled">AMOLED</string>
-    <string name="settings_app_theme_value">%1$s · %2$s</string>
-    <string name="settings_accent_color">Couleur d’accent</string>
+    <string name="settings_color">Couleur</string>
+    <string name="color_from_cover">De la couverture du livre</string>
+    <string name="color_from_cover_help">L’écran prend la couleur du livre ouvert.</string>
+    <string name="color_fixed">Toujours la même couleur</string>
     <string name="accent_terracotta">Terre cuite</string>
     <string name="accent_slate_blue">Indigo</string>
     <string name="accent_forest_green">Sapin</string>
@@ -150,7 +152,6 @@
     <string name="accent_muted_teal">Turquoise</string>
     <string name="accent_dusty_plum">Prune</string>
     <string name="accent_graphite_ink">Graphite</string>
-    <string name="cd_accent_color">Accent %1$s</string>
     <string name="settings_follow">Suivre la voix</string>
     <string name="settings_follow_help">La page défile avec la voix à l’ouverture d’un livre.</string>
     <string name="settings_pause">Pause entre les phrases</string>

@@ -23,7 +23,7 @@ import androidx.compose.ui.unit.dp
 import app.dinle.ui.theme.SheetShape
 
 /**
- * The app's bottom sheet (spec §10.4): fully expanded, tonal, 24dp top corners and a serif title. It stays open after
+ * The app's bottom sheet (spec §10.4): fully expanded, tonal, 24dp top corners and a bold title. It stays open after
  * a choice and closes by swipe, scrim or back. [scrollable] = false for a sheet whose body is its own lazy list.
  */
 @OptIn(ExperimentalMaterial3Api::class)

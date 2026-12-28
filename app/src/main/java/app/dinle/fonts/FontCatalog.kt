@@ -39,7 +39,7 @@ object FontCatalog {
     private val CYRILLIC: Set<BookLanguage> = setOf(BookLanguage.UK, BookLanguage.RU)
 
     val builtIns: List<ReaderFont> = listOf(
-        // Literata keeps the v1.3 family (Regular/Italic/SemiBold): the UI typography shares it.
+        // Literata keeps the v1.3 family (Regular/Italic/SemiBold).
         builtIn("literata", "Literata", FontCategory.SERIF, Literata),
         builtIn(
             "merriweather", "Merriweather", FontCategory.SERIF,

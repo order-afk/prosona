@@ -12,6 +12,7 @@ import app.dinle.ui.common.segmentedLabelsFit
 import app.dinle.ui.localeStrings
 import app.dinle.ui.theme.Palette
 import app.dinle.ui.theme.colorSchemeFor
+import app.dinle.ui.theme.seed
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -73,7 +74,7 @@ class ReaderModeLayoutTest {
     @Test
     fun amoledKeepsEveryModeSurfacePureBlackForEveryAccent() {
         for (accent in AccentPalette.entries) {
-            assertEquals("$accent", Color.Black, colorSchemeFor(Palette.BLACK, accent).readerModeSurface())
+            assertEquals("$accent", Color.Black, colorSchemeFor(Palette.BLACK, accent.seed).readerModeSurface())
         }
     }
 

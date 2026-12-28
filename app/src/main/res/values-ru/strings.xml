@@ -142,8 +142,10 @@
     <string name="app_theme_night">Ночь</string>
     <string name="app_theme_amoled">AMOLED</string>
     <!-- v1.6.1: the accent palette, picked under App theme. -->
-    <string name="settings_app_theme_value">%1$s · %2$s</string>
-    <string name="settings_accent_color">Акцентный цвет</string>
+    <string name="settings_color">Цвет</string>
+    <string name="color_from_cover">С обложки книги</string>
+    <string name="color_from_cover_help">Экран принимает цвет открытой книги.</string>
+    <string name="color_fixed">Всегда один цвет</string>
     <string name="accent_terracotta">Терракота</string>
     <string name="accent_slate_blue">Индиго</string>
     <string name="accent_forest_green">Хвоя</string>
@@ -152,7 +154,6 @@
     <string name="accent_muted_teal">Бирюзовый</string>
     <string name="accent_dusty_plum">Сливовый</string>
     <string name="accent_graphite_ink">Графит</string>
-    <string name="cd_accent_color">Акцент: %1$s</string>
     <string name="settings_follow">Следовать за голосом</string>
     <string name="settings_follow_help">Прокручивать страницу вслед за голосом, когда книга открывается.</string>
     <string name="settings_pause">Пауза между фразами</string>

@@ -4,11 +4,13 @@ import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.Color
-import app.dinle.data.AccentPalette
+import androidx.compose.ui.graphics.toArgb
+import app.dinle.core.cover.CoverColors
+import app.dinle.core.cover.CoverSeed
 
 /**
- * Spec §4.1: every Material role of one palette. surface = background and onSurface = onBackground;
- * surfaceTint is primary; scrim is black in all four.
+ * Spec §4.1: every Material role of one palette that is the same whatever the book. surface = background and
+ * onSurface = onBackground; scrim is black in all six. The rest comes from the book's colour ([colorSchemeFor]).
  */
 private class Roles(
     val background: Color,
@@ -24,15 +26,8 @@ private class Roles(
     val surfaceVariant: Color,
     val surfaceDim: Color,
     val surfaceBright: Color,
-    val primary: Color,
-    val onPrimary: Color,
-    val primaryContainer: Color,
-    val onPrimaryContainer: Color,
-    val inversePrimary: Color,
     val secondary: Color,
     val onSecondary: Color,
-    val secondaryContainer: Color,
-    val onSecondaryContainer: Color,
     val tertiary: Color,
     val onTertiary: Color,
     val tertiaryContainer: Color,
@@ -46,12 +41,69 @@ private class Roles(
     val scrim: Color,
 )
 
+/** v1.9.0 spec §4: the app's own page. Plain white and a cool ink, so that the only colour in sight is the book's. */
+private val LightRoles = Roles(
+    background = Color(0xFFFFFFFF),
+    onBackground = Color(0xFF14171F),
+    onSurfaceVariant = Color(0xFF565B69),
+    outline = Color(0xFF7A8090),
+    outlineVariant = Color(0xFFD9DCE4),
+    surfaceContainerLowest = Color(0xFFFFFFFF),
+    surfaceContainerLow = Color(0xFFF7F8FB),
+    surfaceContainer = Color(0xFFF2F4F8),
+    surfaceContainerHigh = Color(0xFFECEEF3),
+    surfaceContainerHighest = Color(0xFFE1E4EB),
+    surfaceVariant = Color(0xFFECEEF3),
+    surfaceDim = Color(0xFFE1E4EB),
+    surfaceBright = Color(0xFFFFFFFF),
+    secondary = Color(0xFF4F5565),
+    onSecondary = Color(0xFFFFFFFF),
+    tertiary = Color(0xFF4A6636),
+    onTertiary = Color(0xFFFFFFFF),
+    tertiaryContainer = Color(0xFFD5E6C3),
+    onTertiaryContainer = Color(0xFF14250A),
+    error = Color(0xFFB3261E),
+    onError = Color(0xFFFFFFFF),
+    errorContainer = Color(0xFFF9DEDC),
+    onErrorContainer = Color(0xFF410E0B),
+    inverseSurface = Color(0xFF14171F),
+    inverseOnSurface = Color(0xFFF1F2F5),
+    scrim = Color(0xFF000000),
+)
+
+private val DarkRoles = Roles(
+    background = Color(0xFF15161A),
+    onBackground = Color(0xFFF1F2F5),
+    onSurfaceVariant = Color(0xFFB2B6C2),
+    outline = Color(0xFF8A8F9C),
+    outlineVariant = Color(0xFF34373F),
+    surfaceContainerLowest = Color(0xFF101114),
+    surfaceContainerLow = Color(0xFF1B1C21),
+    surfaceContainer = Color(0xFF202228),
+    surfaceContainerHigh = Color(0xFF282A31),
+    surfaceContainerHighest = Color(0xFF34373F),
+    surfaceVariant = Color(0xFF282A31),
+    surfaceDim = Color(0xFF15161A),
+    surfaceBright = Color(0xFF3A3D46),
+    secondary = Color(0xFFC3C8D4),
+    onSecondary = Color(0xFF262A33),
+    tertiary = Color(0xFFB2CE98),
+    onTertiary = Color(0xFF1F3410),
+    tertiaryContainer = Color(0xFF354C26),
+    onTertiaryContainer = Color(0xFFCFEAB4),
+    error = Color(0xFFF2B8B5),
+    onError = Color(0xFF601410),
+    errorContainer = Color(0xFF8C1D18),
+    onErrorContainer = Color(0xFFF9DEDC),
+    inverseSurface = Color(0xFFF1F2F5),
+    inverseOnSurface = Color(0xFF15161A),
+    scrim = Color(0xFF000000),
+)
+
 /*
- * v1.8.1: Paper and Night carry the brand's concept B (design/README.md). Parchment #E9E0CF and charcoal #292521 are each
- * the other's ink and inverse surface, and the raised container (cards' pills, chips) of their own palette. The pages
+ * The reader's own papers. v1.8.1: Paper and Night carry the brand's concept B (design/README.md). Parchment #E9E0CF and
+ * charcoal #292521 are each the other's ink and inverse surface, and the raised container of their own palette. The pages
  * stay lighter and darker than those two: parchment as a page would be darker than Sepia, charcoal brighter than Night.
- * Terracotta #CF5F33 itself is only 3.0:1 on parchment and 3.9:1 on charcoal, so primary is its hue deepened (Paper)
- * and lightened (Night) to hold AA on every surface. Sepia and AMOLED are the reader's own and keep their tables.
  */
 private val PaperRoles = Roles(
     background = Color(0xFFFAF6EF),
@@ -67,15 +119,8 @@ private val PaperRoles = Roles(
     surfaceVariant = Color(0xFFE9E0CF),
     surfaceDim = Color(0xFFE2DACD),
     surfaceBright = Color(0xFFFAF6EF),
-    primary = Color(0xFF9D4725),
-    onPrimary = Color(0xFFFFFFFF),
-    primaryContainer = Color(0xFFF6DACD),
-    onPrimaryContainer = Color(0xFF3B1306),
-    inversePrimary = Color(0xFFE3845F),
     secondary = Color(0xFF6B5B4B),
     onSecondary = Color(0xFFFFFFFF),
-    secondaryContainer = Color(0xFFEEDACA),
-    onSecondaryContainer = Color(0xFF292521),
     tertiary = Color(0xFF4A6636),
     onTertiary = Color(0xFFFFFFFF),
     tertiaryContainer = Color(0xFFD5E6C3),
@@ -103,15 +148,8 @@ private val NightRoles = Roles(
     surfaceVariant = Color(0xFF292521),
     surfaceDim = Color(0xFF16130F),
     surfaceBright = Color(0xFF3B352E),
-    primary = Color(0xFFE3845F),
-    onPrimary = Color(0xFF292521),
-    primaryContainer = Color(0xFF6B2D18),
-    onPrimaryContainer = Color(0xFFFFDBCC),
-    inversePrimary = Color(0xFF9D4725),
     secondary = Color(0xFFD8C3AE),
     onSecondary = Color(0xFF3A2E22),
-    secondaryContainer = Color(0xFF422F26),
-    onSecondaryContainer = Color(0xFFEFE0CC),
     tertiary = Color(0xFFB2CE98),
     onTertiary = Color(0xFF1F3410),
     tertiaryContainer = Color(0xFF354C26),
@@ -139,15 +177,8 @@ private val SepiaRoles = Roles(
     surfaceVariant = Color(0xFFE3D7BF),
     surfaceDim = Color(0xFFDCCFB5),
     surfaceBright = Color(0xFFF7EFE0),
-    primary = Color(0xFF8E3B22),
-    onPrimary = Color(0xFFFFFFFF),
-    primaryContainer = Color(0xFFEBCDB9),
-    onPrimaryContainer = Color(0xFF371105),
-    inversePrimary = Color(0xFFF0A889),
     secondary = Color(0xFF66573F),
     onSecondary = Color(0xFFFFFFFF),
-    secondaryContainer = Color(0xFFE4D6BC),
-    onSecondaryContainer = Color(0xFF2E251C),
     tertiary = Color(0xFF4A6636),
     onTertiary = Color(0xFFFFFFFF),
     tertiaryContainer = Color(0xFFD3DDB8),
@@ -162,7 +193,7 @@ private val SepiaRoles = Roles(
 )
 
 /**
- * The AMOLED palette: the reader's Black theme and, since v1.5.2, the AMOLED app theme. Pure #000000 behind
+ * The AMOLED palette: the reader's Black theme and, since v1.5.2, the AMOLED app theme (the one page both share). Pure #000000 behind
  * everything; cards and sheets (surfaceContainerLow) and containers lift only to #0D0D0D / #141414 (v1.5.2 §2.2).
  */
 private val BlackRoles = Roles(
@@ -179,15 +210,8 @@ private val BlackRoles = Roles(
     surfaceVariant = Color(0xFF1A1714),
     surfaceDim = Color(0xFF000000),
     surfaceBright = Color(0xFF2A2520),
-    primary = Color(0xFFE89E80),
-    onPrimary = Color(0xFF4D1A09),
-    primaryContainer = Color(0xFF5A2514),
-    onPrimaryContainer = Color(0xFFFFDBCC),
-    inversePrimary = Color(0xFF9A3F24),
     secondary = Color(0xFFD8C3AE),
     onSecondary = Color(0xFF3A2E22),
-    secondaryContainer = Color(0xFF2E2822),
-    onSecondaryContainer = Color(0xFFEFE0CC),
     tertiary = Color(0xFFA8C48F),
     onTertiary = Color(0xFF1F3410),
     tertiaryContainer = Color(0xFF2E4221),
@@ -201,24 +225,47 @@ private val BlackRoles = Roles(
     scrim = Color(0xFF000000),
 )
 
-/**
- * Spec §4.2, v1.6.1: [palette]'s scheme with [accent] on its interactive roles (see [withAccent]); the default
- * TERRACOTTA is the palette's own table unchanged.
- */
-fun colorSchemeFor(palette: Palette, accent: AccentPalette = AccentPalette.TERRACOTTA): ColorScheme =
-    baseColorSchemeFor(palette).withAccent(palette, accent)
-
-/**
- * Spec §4.2. Every role is passed, the `*Fixed` ones included (xFixed and xFixedDim = xContainer,
- * onXFixed and onXFixedVariant = onXContainer), so no baseline purple survives anywhere. Dynamic colour stays off.
- */
-private fun baseColorSchemeFor(palette: Palette): ColorScheme {
-    val r = when (palette) {
+private val Palette.roles: Roles
+    get() = when (this) {
+        Palette.LIGHT -> LightRoles
+        Palette.DARK -> DarkRoles
         Palette.PAPER -> PaperRoles
         Palette.SEPIA -> SepiaRoles
         Palette.NIGHT -> NightRoles
         Palette.BLACK -> BlackRoles
     }
+
+/** v1.9.0 spec §4: what [seed] gives a screen drawn on [palette]'s page. */
+fun bookColorsFor(seed: CoverSeed, palette: Palette): BookColors = bookColorsOn(palette.roles.background, seed, dark = !palette.isLight)
+
+private fun bookColorsOn(page: Color, seed: CoverSeed, dark: Boolean): BookColors {
+    val c = CoverColors.of(seed, dark, page.toArgb())
+    return BookColors(
+        flood = Color(c.flood),
+        onFlood = Color(c.onFlood),
+        onFloodSecondary = Color(c.onFloodSecondary),
+        floodTrack = Color(c.floodTrack),
+        accent = Color(c.accent),
+        tint = Color(c.tint),
+        highlight = Color(c.highlight),
+    )
+}
+
+/**
+ * Spec §4.2, v1.9.0: [palette]'s page with [seed]'s colour on the roles interactive UI draws with: primary (buttons,
+ * sliders, switches, rings, the play button), and the containers of selected chips, tabs and segments. Pages, text, the
+ * lighter voice's green and error stay the palette's own.
+ *
+ * Every role is passed, the `*Fixed` ones included (xFixed and xFixedDim = xContainer, onXFixed and
+ * onXFixedVariant = onXContainer), so no baseline purple survives anywhere. Dynamic colour stays off.
+ */
+fun colorSchemeFor(palette: Palette, seed: CoverSeed = NO_BOOK_SEED): ColorScheme {
+    val r = palette.roles
+    val book = bookColorsFor(seed, palette)
+    // The accent is readable on the page, so the page is readable on it; white is brighter still than a light page.
+    val onPrimary = if (palette.isLight) Color.White else r.background
+    // A snackbar's action sits on the opposite of the page.
+    val inversePrimary = bookColorsOn(r.inverseSurface, seed, dark = palette.isLight).accent
     return if (palette.isLight) {
         lightColorScheme(
             background = r.background,
@@ -236,15 +283,15 @@ private fun baseColorSchemeFor(palette: Palette): ColorScheme {
             surfaceVariant = r.surfaceVariant,
             surfaceDim = r.surfaceDim,
             surfaceBright = r.surfaceBright,
-            primary = r.primary,
-            onPrimary = r.onPrimary,
-            primaryContainer = r.primaryContainer,
-            onPrimaryContainer = r.onPrimaryContainer,
-            inversePrimary = r.inversePrimary,
+            primary = book.accent,
+            onPrimary = onPrimary,
+            primaryContainer = book.tint,
+            onPrimaryContainer = r.onBackground,
+            inversePrimary = inversePrimary,
             secondary = r.secondary,
             onSecondary = r.onSecondary,
-            secondaryContainer = r.secondaryContainer,
-            onSecondaryContainer = r.onSecondaryContainer,
+            secondaryContainer = book.tint,
+            onSecondaryContainer = r.onBackground,
             tertiary = r.tertiary,
             onTertiary = r.onTertiary,
             tertiaryContainer = r.tertiaryContainer,
@@ -256,15 +303,15 @@ private fun baseColorSchemeFor(palette: Palette): ColorScheme {
             inverseSurface = r.inverseSurface,
             inverseOnSurface = r.inverseOnSurface,
             scrim = r.scrim,
-            surfaceTint = r.primary,
-            primaryFixed = r.primaryContainer,
-            primaryFixedDim = r.primaryContainer,
-            onPrimaryFixed = r.onPrimaryContainer,
-            onPrimaryFixedVariant = r.onPrimaryContainer,
-            secondaryFixed = r.secondaryContainer,
-            secondaryFixedDim = r.secondaryContainer,
-            onSecondaryFixed = r.onSecondaryContainer,
-            onSecondaryFixedVariant = r.onSecondaryContainer,
+            surfaceTint = book.accent,
+            primaryFixed = book.tint,
+            primaryFixedDim = book.tint,
+            onPrimaryFixed = r.onBackground,
+            onPrimaryFixedVariant = r.onBackground,
+            secondaryFixed = book.tint,
+            secondaryFixedDim = book.tint,
+            onSecondaryFixed = r.onBackground,
+            onSecondaryFixedVariant = r.onBackground,
             tertiaryFixed = r.tertiaryContainer,
             tertiaryFixedDim = r.tertiaryContainer,
             onTertiaryFixed = r.onTertiaryContainer,
@@ -287,15 +334,15 @@ private fun baseColorSchemeFor(palette: Palette): ColorScheme {
             surfaceVariant = r.surfaceVariant,
             surfaceDim = r.surfaceDim,
             surfaceBright = r.surfaceBright,
-            primary = r.primary,
-            onPrimary = r.onPrimary,
-            primaryContainer = r.primaryContainer,
-            onPrimaryContainer = r.onPrimaryContainer,
-            inversePrimary = r.inversePrimary,
+            primary = book.accent,
+            onPrimary = onPrimary,
+            primaryContainer = book.tint,
+            onPrimaryContainer = r.onBackground,
+            inversePrimary = inversePrimary,
             secondary = r.secondary,
             onSecondary = r.onSecondary,
-            secondaryContainer = r.secondaryContainer,
-            onSecondaryContainer = r.onSecondaryContainer,
+            secondaryContainer = book.tint,
+            onSecondaryContainer = r.onBackground,
             tertiary = r.tertiary,
             onTertiary = r.onTertiary,
             tertiaryContainer = r.tertiaryContainer,
@@ -307,15 +354,15 @@ private fun baseColorSchemeFor(palette: Palette): ColorScheme {
             inverseSurface = r.inverseSurface,
             inverseOnSurface = r.inverseOnSurface,
             scrim = r.scrim,
-            surfaceTint = r.primary,
-            primaryFixed = r.primaryContainer,
-            primaryFixedDim = r.primaryContainer,
-            onPrimaryFixed = r.onPrimaryContainer,
-            onPrimaryFixedVariant = r.onPrimaryContainer,
-            secondaryFixed = r.secondaryContainer,
-            secondaryFixedDim = r.secondaryContainer,
-            onSecondaryFixed = r.onSecondaryContainer,
-            onSecondaryFixedVariant = r.onSecondaryContainer,
+            surfaceTint = book.accent,
+            primaryFixed = book.tint,
+            primaryFixedDim = book.tint,
+            onPrimaryFixed = r.onBackground,
+            onPrimaryFixedVariant = r.onBackground,
+            secondaryFixed = book.tint,
+            secondaryFixedDim = book.tint,
+            onSecondaryFixed = r.onBackground,
+            onSecondaryFixedVariant = r.onBackground,
             tertiaryFixed = r.tertiaryContainer,
             tertiaryFixedDim = r.tertiaryContainer,
             onTertiaryFixed = r.onTertiaryContainer,

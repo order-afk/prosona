@@ -10,6 +10,8 @@ import app.dinle.core.model.Book
 import app.dinle.core.model.BookId
 import app.dinle.core.model.BookLanguage
 import app.dinle.core.tts.EngineKind
+import app.dinle.data.AccentPalette
+import app.dinle.data.ColorSource
 import app.dinle.data.GovernorMode
 import app.dinle.data.InstalledModel
 import app.dinle.data.ModelRepository
@@ -101,6 +103,16 @@ class SettingsViewModelTest {
         assertEquals(GovernorMode.PREFER_QUALITY, shown.governorMode)
         assertTrue(shown.autoEco)
         assertEquals("ECO", store.data.first()[stringPreferencesKey("engine")])
+    }
+
+    /** v1.9.0: there is no separate switch, so picking a colour fixes it and "from the cover" lets it go. */
+    @Test fun pickingAColourFixesItAndTheCoverTakesOverAgain() = withRepository { repository, _ ->
+        val vm = SettingsViewModel(repository, ModelRepository(NoModels), flowOf(emptyList()))
+        vm.setAccentPalette(AccentPalette.DUSTY_PLUM)
+        repository.settings.first { it.accentPalette == AccentPalette.DUSTY_PLUM && it.colorSource == ColorSource.ACCENT }
+        vm.setColorFromCover()
+        val s = repository.settings.first { it.colorSource == ColorSource.COVER }
+        assertEquals("kept for a library without books", AccentPalette.DUSTY_PLUM, s.accentPalette)
     }
 
     private fun book(language: BookLanguage) = Book(

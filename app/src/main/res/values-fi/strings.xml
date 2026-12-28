@@ -140,8 +140,10 @@
     <string name="app_theme_paper">Paperi</string>
     <string name="app_theme_night">Yö</string>
     <string name="app_theme_amoled">AMOLED</string>
-    <string name="settings_app_theme_value">%1$s · %2$s</string>
-    <string name="settings_accent_color">Korostusväri</string>
+    <string name="settings_color">Väri</string>
+    <string name="color_from_cover">Kirjan kannesta</string>
+    <string name="color_from_cover_help">Näyttö saa avoinna olevan kirjan värin.</string>
+    <string name="color_fixed">Aina sama väri</string>
     <string name="accent_terracotta">Terrakotta</string>
     <string name="accent_slate_blue">Indigo</string>
     <string name="accent_forest_green">Havu</string>
@@ -150,7 +152,6 @@
     <string name="accent_muted_teal">Sinivihreä</string>
     <string name="accent_dusty_plum">Luumu</string>
     <string name="accent_graphite_ink">Grafiitti</string>
-    <string name="cd_accent_color">Korostusväri: %1$s</string>
     <string name="settings_follow">Seuraa ääntä</string>
     <string name="settings_follow_help">Näkymä vierii äänen mukana, kun kirja avataan.</string>
     <string name="settings_pause">Tauko lauseiden välissä</string>

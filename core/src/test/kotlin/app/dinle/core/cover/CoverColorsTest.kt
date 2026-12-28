@@ -73,6 +73,39 @@ class CoverColorsTest {
         }
     }
 
+    /** The reader's own pages: warmer than white, or darker than the app's dark page. Each with its ink. */
+    private val readerPages = listOf(
+        Triple("Paper", 0xFFFAF6EF, 0xFF292521),
+        Triple("Sepia", 0xFFF2E8D5, 0xFF3A2E22),
+        Triple("Night", 0xFF16130F, 0xFFE9E0CF),
+        Triple("Black", 0xFF000000, 0xFFDCD4C8),
+    )
+
+    @Test
+    fun `on the reader's own pages the colours fit the page and stay readable`() {
+        for ((name, page, ink) in readerPages) {
+            val dark = name in listOf("Night", "Black")
+            for (seed in SEEDS) {
+                val colors = CoverColors.of(seed, dark, page.toInt())
+                fun assertAtLeast(floor: Double, what: String, a: Int, b: Int) =
+                    assertTrue("$name $seed: $what is ${contrast(a, b)}:1", contrast(a, b) >= floor)
+                assertAtLeast(if (dark) 7.0 else 5.8, "accent on the page", colors.accent, page.toInt())
+                assertAtLeast(4.5, "accent on its tint", colors.accent, colors.tint)
+                assertAtLeast(7.0, "ink on the highlight", ink.toInt(), colors.highlight)
+                assertAtLeast(if (dark) 1.4 else 1.15, "the highlight against the page", colors.highlight, page.toInt())
+            }
+        }
+    }
+
+    @Test
+    fun `the flood does not depend on the page`() {
+        val seed = table.first().seed
+        for ((name, page, _) in readerPages) {
+            val dark = name in listOf("Night", "Black")
+            assertEquals(name, CoverColors.of(seed, dark).flood, CoverColors.of(seed, dark, page.toInt()).flood)
+        }
+    }
+
     /** Far more colours than covers have: every hue, from black to white and from pale to neon, and a grey. */
     private companion object {
         val SEEDS: List<CoverSeed> = buildList {

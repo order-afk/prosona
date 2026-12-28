@@ -142,8 +142,10 @@
     <string name="app_theme_night">रात</string>
     <string name="app_theme_amoled">AMOLED</string>
     <!-- v1.6.1: the accent palette, picked under App theme. -->
-    <string name="settings_app_theme_value">%1$s · %2$s</string>
-    <string name="settings_accent_color">ख़ास रंग</string>
+    <string name="settings_color">रंग</string>
+    <string name="color_from_cover">किताब के कवर से</string>
+    <string name="color_from_cover_help">स्क्रीन खुली किताब का रंग ले लेती है।</string>
+    <string name="color_fixed">हमेशा एक ही रंग</string>
     <string name="accent_terracotta">टेराकोटा</string>
     <string name="accent_slate_blue">नील</string>
     <string name="accent_forest_green">देवदार</string>
@@ -152,7 +154,6 @@
     <string name="accent_muted_teal">फ़िरोज़ी</string>
     <string name="accent_dusty_plum">जामुनी</string>
     <string name="accent_graphite_ink">ग्रेफ़ाइट</string>
-    <string name="cd_accent_color">ख़ास रंग: %1$s</string>
     <string name="settings_follow">आवाज़ के साथ चलें</string>
     <string name="settings_follow_help">किताब खुलने पर पन्ना आवाज़ के साथ-साथ आगे बढ़े।</string>
     <string name="settings_pause">वाक्यों के बीच ठहराव</string>

@@ -7,6 +7,7 @@ import app.dinle.core.backup.BackupEnvelope
 import app.dinle.core.backup.BackupPreferences
 import app.dinle.data.AccentPalette
 import app.dinle.data.AppTheme
+import app.dinle.data.ColorSource
 import app.dinle.data.ReaderTheme
 import app.dinle.data.Settings
 import org.junit.Assert.assertEquals
@@ -47,8 +48,9 @@ class PreferencesBackupAccentTest {
         AccentPalette.entries.forEach { accent ->
             assertEquals(accent.name, PreferencesBackup.toBackup(Settings(accentPalette = accent)).accentPalette)
         }
-        // TERRACOTTA is a real choice too: written explicitly, like SYSTEM for the app theme.
-        assertTrue(exportText(Settings()).contains(""""accentPalette":"TERRACOTTA""""))
+        ColorSource.entries.forEach { source ->
+            assertEquals(source.name, PreferencesBackup.toBackup(Settings(colorSource = source)).colorSource)
+        }
     }
 
     /** Export, change the accent, restore: the exported accent is back, and the app theme travels with it. */
@@ -64,27 +66,52 @@ class PreferencesBackupAccentTest {
         }
     }
 
-    /** A v1.3–v1.6.0 file has no key: it was made when terracotta was the only accent, so that look comes back. */
     @Test
-    fun aLegacyBackupRestoresTerracotta() {
-        val v160 = PreferencesBackup.toBackup(Settings(readerTheme = ReaderTheme.SEPIA, appTheme = AppTheme.NIGHT)).copy(accentPalette = null)
+    fun exportChangeRestoreBringsTheSourceBack() {
+        ColorSource.entries.forEach { exported ->
+            AccentPalette.entries.forEach { accent ->
+                val text = exportText(Settings(accentPalette = accent, colorSource = exported))
+                ColorSource.entries.forEach { current ->
+                    val restored = restore(Settings(colorSource = current), text)
+                    assertEquals("$exported $accent over $current", exported, restored.colorSource)
+                    assertEquals(accent, restored.accentPalette)
+                }
+            }
+        }
+    }
+
+    /** A v1.6.1–v1.8.1 file has an accent and no source: as on an updated phone, only Terracotta was no choice. */
+    @Test
+    fun aV181BackupKeepsAChosenAccentAndLetsTerracottaGo() {
+        AccentPalette.entries.forEach { accent ->
+            val restored = PreferencesBackup.applyPreferences(Settings(), BackupPreferences(accentPalette = accent.name))
+            assertEquals("$accent", accent, restored.accentPalette)
+            assertEquals("$accent", if (accent == AccentPalette.TERRACOTTA) ColorSource.COVER else ColorSource.ACCENT, restored.colorSource)
+        }
+        val unknown = BackupPreferences(accentPalette = "MUTED_TEAL", colorSource = "WALLPAPER")
+        assertEquals(ColorSource.ACCENT, PreferencesBackup.applyPreferences(Settings(), unknown).colorSource)
+    }
+
+    /** A v1.3–v1.6.0 file has no colour at all: it says nothing, so this phone's choice stands. */
+    @Test
+    fun aBackupWithoutAColourLeavesTheChoiceAlone() {
+        val v160 = PreferencesBackup.toBackup(Settings(readerTheme = ReaderTheme.SEPIA, appTheme = AppTheme.NIGHT)).copy(accentPalette = null, colorSource = null)
         val text = encode(BackupData(preferences = v160))
-        assertFalse(text, text.contains("accentPalette"))
-        AccentPalette.entries.forEach { current ->
-            val restored = restore(Settings(accentPalette = current), text)
-            assertEquals(AccentPalette.TERRACOTTA, restored.accentPalette)
+        assertFalse(text, text.contains("accentPalette") || text.contains("colorSource"))
+        ColorSource.entries.forEach { source ->
+            val restored = restore(Settings(accentPalette = AccentPalette.CLARET_RED, colorSource = source), text)
+            assertEquals(AccentPalette.CLARET_RED, restored.accentPalette)
+            assertEquals(source, restored.colorSource)
             assertEquals(ReaderTheme.SEPIA, restored.readerTheme)
             assertEquals(AppTheme.NIGHT, restored.appTheme)
         }
-        val v13 = BackupPreferences(readerTheme = "NIGHT", fontScale = 1.2)
-        assertEquals(AccentPalette.TERRACOTTA, PreferencesBackup.applyPreferences(Settings(accentPalette = AccentPalette.CLARET_RED), v13).accentPalette)
     }
 
     @Test
-    fun anUnknownAccentNameFallsBackToTerracotta() {
+    fun anUnknownAccentNameLeavesTheChoiceAlone() {
+        val current = Settings(accentPalette = AccentPalette.MUTED_TEAL, colorSource = ColorSource.ACCENT)
         listOf("NEON_PINK", "", "slate_blue", "Blue").forEach { name ->
-            val restored = PreferencesBackup.applyPreferences(Settings(accentPalette = AccentPalette.MUTED_TEAL), BackupPreferences(accentPalette = name))
-            assertEquals("'$name'", AccentPalette.TERRACOTTA, restored.accentPalette)
+            assertEquals("'$name'", current, PreferencesBackup.applyPreferences(current, BackupPreferences(accentPalette = name)))
         }
     }
 
@@ -92,13 +119,6 @@ class PreferencesBackupAccentTest {
     fun theAccentDoesNotTouchOtherSettings() {
         val current = Settings(appTheme = AppTheme.PAPER, readerTheme = ReaderTheme.BLACK, fontScale = 1.4f)
         val restored = PreferencesBackup.applyPreferences(current, BackupPreferences(accentPalette = "OCHRE_AMBER"))
-        assertEquals(current.copy(accentPalette = AccentPalette.OCHRE_AMBER), restored)
-    }
-
-    @Test
-    fun restoredAccentPaletteTable() {
-        AccentPalette.entries.forEach { assertEquals(it, PreferencesBackup.restoredAccentPalette(it.name)) }
-        assertEquals(AccentPalette.TERRACOTTA, PreferencesBackup.restoredAccentPalette(null))
-        assertEquals(AccentPalette.TERRACOTTA, PreferencesBackup.restoredAccentPalette("SEPIA"))
+        assertEquals(current.copy(accentPalette = AccentPalette.OCHRE_AMBER, colorSource = ColorSource.ACCENT), restored)
     }
 }

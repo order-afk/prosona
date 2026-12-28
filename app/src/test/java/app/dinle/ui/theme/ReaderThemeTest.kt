@@ -17,6 +17,6 @@ class ReaderThemeTest {
     }
 
     @Test fun lightness() {
-        assertEquals(listOf(true, true, false, false), listOf(Palette.PAPER, Palette.SEPIA, Palette.NIGHT, Palette.BLACK).map { it.isLight })
+        assertEquals(listOf(Palette.LIGHT, Palette.PAPER, Palette.SEPIA), Palette.entries.filter { it.isLight })
     }
 }

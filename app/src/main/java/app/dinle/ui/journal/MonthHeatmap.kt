@@ -203,7 +203,7 @@ private fun RowScope.DayCell(seconds: Long, goalMinutes: Int, isToday: Boolean, 
     Box(if (isToday) base.border(1.5.dp, MaterialTheme.colorScheme.onSurface, CELL_SHAPE) else base)
 }
 
-/** Muted ember on paper: one hue, stepped by alpha, so it reads in every palette including Night. */
+/** The book's colour, muted: one hue, stepped by alpha, so it reads in every palette including Night. */
 @Composable
 private fun tierColor(tier: Tier): Color {
     val primary = MaterialTheme.colorScheme.primary

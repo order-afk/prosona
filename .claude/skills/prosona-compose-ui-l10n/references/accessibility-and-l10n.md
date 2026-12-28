@@ -2,13 +2,18 @@
 
 ## 1. Palettes and contrast
 
-- Surface palettes: `Palette` = `PAPER`, `SEPIA`, `NIGHT`, `BLACK` (`app/src/main/java/app/dinle/ui/theme/Theme.kt`).
-  - The reader picks via `ReaderTheme` (`AUTO`, `PAPER`, `SEPIA`, `NIGHT`, `BLACK`).
-  - The app chrome picks via `AppTheme` (`SYSTEM`, `PAPER`, `NIGHT`, `AMOLED` → `BLACK`).
-- The interactive accent ("ember" in tests and comments) is `colorScheme.primary`. It comes from `AccentPalette`,
-  default `TERRACOTTA` (`app/src/main/java/app/dinle/ui/theme/Accent.kt`), and is applied by
-  `ColorScheme.withAccent`. Reading surfaces never change with the accent.
-- Contrast is test-enforced. Run `PaletteContrastTest`, `AccentPaletteSchemeTest`, `AppThemeResolutionTest`
+- Pages: `Palette` (`app/src/main/java/app/dinle/ui/theme/Theme.kt`). `LIGHT` and `DARK` are the app's own plain pages,
+  `PAPER`, `SEPIA` and `NIGHT` the reader's papers, `BLACK` the AMOLED page of both.
+  - The app picks via `AppTheme` (`SYSTEM`, `PAPER` → `LIGHT`, `NIGHT` → `DARK`, `AMOLED` → `BLACK`).
+  - The reader picks via `ReaderTheme`; `AUTO` takes the app's page.
+- One colour per screen (v1.9.0): a `CoverSeed` from the open book's cover, or from the fixed `AccentPalette` chosen in
+  Settings (`ColorSource`). `CoverColors` in `:core` turns it into readable colours for a page; `colorSchemeFor(palette,
+  seed)` puts them on `primary` ("ember" in older comments) and the containers, `LocalBookColors` carries the rest
+  (`flood`, `onFlood`, ...). Draw on a coloured area with `onFlood`, never with `onPrimary` or white. Pages, text, error and
+  the lighter voice's green never change with the book.
+- The interface is set in Hanken Grotesk, and in the phone's own font for `ru`, `uk`, `hi`, `ar` (`interfaceFont`).
+  Literata is for book text only.
+- Contrast is test-enforced. Run `PaletteContrastTest`, `BookSchemeTest`, `AppThemeResolutionTest`
   (AMOLED AA 4.5:1, body text 7:1) and `BrightnessStripContrastTest` after any colour change. Use `MaterialTheme`
   roles or `LocalPalette`, never hard-coded colours.
 

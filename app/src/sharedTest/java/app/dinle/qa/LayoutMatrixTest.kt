@@ -38,6 +38,7 @@ import app.dinle.core.tts.SleepTimer
 import app.dinle.data.AccentPalette
 import app.dinle.data.AppLanguage
 import app.dinle.data.AppTheme
+import app.dinle.data.ColorSource
 import app.dinle.importer.BatchProgress
 import app.dinle.importer.BatchSummary
 import app.dinle.importer.FailedFile
@@ -67,8 +68,10 @@ import app.dinle.ui.reader.ReaderMode
 import app.dinle.ui.reader.ReaderModeBar
 import app.dinle.ui.reader.ReaderViewModel
 import app.dinle.ui.reader.VoiceChoice
+import app.dinle.ui.settings.ColorSheet
 import app.dinle.ui.settings.SettingsScreen
 import app.dinle.ui.theme.DinleTheme
+import app.dinle.ui.theme.NO_BOOK_SEED
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Before
@@ -125,7 +128,7 @@ class LayoutMatrixTest {
                 words = { id -> activity.getString(id) }
                 val app = activity.application as DinleApp
                 activity.setContent {
-                    DinleTheme(AppTheme.PAPER, AccentPalette.TERRACOTTA) {
+                    DinleTheme(AppTheme.PAPER, NO_BOOK_SEED) {
                         Surface(Modifier.fillMaxSize()) { shown?.let { key(it.name) { it.content(app) } } }
                     }
                 }
@@ -201,6 +204,7 @@ class LayoutMatrixTest {
                 )
             },
             Surface("Settings") { app -> SettingsScreen(app.container, onBack = {}, onLicenses = {}, onModels = {}, onPronunciation = {}) },
+            Surface("ColorSheet") { _ -> ColorSheet(ColorSource.COVER, AccentPalette.SLATE_BLUE, onFromCover = {}, onPickAccent = {}, onDismiss = {}) },
             Surface(
                 "BottomNav",
                 fromStart = listOf(R.string.tab_now, R.string.tab_library, R.string.tab_journal),
