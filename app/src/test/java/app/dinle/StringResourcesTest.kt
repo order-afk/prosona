@@ -295,4 +295,45 @@ class StringResourcesTest {
             translations.forEach { (language, map) -> assertTrue("$language $key", key !in map) }
         }
     }
+
+    /** Blue, green and red as plain words, per language: three accents carried them between names like Amber and Plum. */
+    private val plainColours = mapOf(
+        "en" to "Blue|Green|Red",
+        "tr" to "Mavi|Yeşil|Kırmızı",
+        "es" to "Azul|Verde|Rojo",
+        "de" to "Blau|Grün|Rot",
+        "fr" to "Bleu|Vert|Rouge",
+        "it" to "Blu|Verde|Rosso",
+        "pt" to "Azul|Verde|Vermelho",
+        "ro" to "Albastru|Verde|Roșu",
+        "nl" to "Blauw|Groen|Rood",
+        "sv" to "Blå|Grön|Röd",
+        "da" to "Blå|Grøn|Rød",
+        "fi" to "Sininen|Vihreä|Punainen",
+        "pl" to "Niebieski|Zielony|Czerwony",
+        "cs" to "Modrá|Zelená|Červená",
+        "hu" to "Kék|Zöld|Vörös",
+        "hr" to "Plava|Zelena|Crvena",
+        "uk" to "Синій|Зелений|Червоний",
+        "ru" to "Синий|Зелёный|Красный",
+        "id" to "Biru|Hijau|Merah",
+        "vi" to "Xanh dương|Xanh lá|Đỏ",
+        "hi" to "नीला|हरा|लाल",
+        "ar" to "أزرق|أخضر|أحمر",
+    )
+
+    @Test
+    fun everyAccentHasANameOfItsOwn() {
+        val keys = en.keys.filter { it.startsWith("accent_") }
+        assertEquals(8, keys.size)
+        for ((language, strings) in all) {
+            val names = keys.map { strings.getValue(it).values.single() }
+            assertEquals("$language: $names", names.size, names.toSet().size)
+            val plain = plainColours.getValue(language).split('|')
+            assertEquals("$language", emptyList<String>(), names.filter { it in plain })
+            // The three names that replaced them: whole words in a 64 dp swatch.
+            val renamed = listOf("accent_slate_blue", "accent_forest_green", "accent_claret_red").map { strings.getValue(it).values.single() }
+            for (word in renamed.flatMap { it.split(' ') }) assertTrue("$language: $word", FontAdvances.BOLD.widthSp(word, 12f) <= 64f)
+        }
+    }
 }

@@ -143,9 +143,9 @@
     <string name="settings_app_theme_value">%1$s · %2$s</string>
     <string name="settings_accent_color">Color de acento</string>
     <string name="accent_terracotta">Terracota</string>
-    <string name="accent_slate_blue">Azul</string>
-    <string name="accent_forest_green">Verde</string>
-    <string name="accent_claret_red">Rojo</string>
+    <string name="accent_slate_blue">Índigo</string>
+    <string name="accent_forest_green">Pino</string>
+    <string name="accent_claret_red">Granate</string>
     <string name="accent_ochre_amber">Ámbar</string>
     <string name="accent_muted_teal">Turquesa</string>
     <string name="accent_dusty_plum">Ciruela</string>
