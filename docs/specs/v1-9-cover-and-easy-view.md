@@ -145,7 +145,7 @@ Standard Ebooks. Text on the flood never fell under 7:1, and no other text pair 
 - Interface type: Hanken Grotesk (OFL, 133 KB variable), bundled once. It has no Cyrillic, Devanagari or Arabic, so
   Russian, Ukrainian, Hindi and Arabic keep the system font. Literata stays the
   default for books and leaves the interface.
-- `ic_spark` goes. Persona gets a theatre mask.
+- `ic_spark` goes. Persona gets the two theatre masks (§5.2).
 - Corners: 8 dp on buttons, none on colour areas. No cards with shadows.
 
 ### 5.1 The two bars in Listen
@@ -162,6 +162,27 @@ Emir's request (2026-12-28): use the empty space above the voice name; long and 
   progress, at the same thickness *(call)*.
 - TalkBack: two sliders named Brightness and Volume, with a percentage.
 - Easy view keeps its large Brightness button and has no volume bar *(call)*: the phone's own keys do that.
+
+### 5.2 Who is speaking
+
+![Persona's masks trading places, and Sona's page turning](v1-9/speaker-icons.jpg)
+
+**Persona** (Emir's request, 2026-12-28): the masks of comedy and tragedy, one in front of the other. When the character
+changes, the one behind comes to the front.
+
+- Comedy stays on the left and tragedy on the right. The front one is full size and bright, the back one smaller and dim.
+- The change takes 0.52 s: the masks part (0.19 s), trade depth while they do not touch, and close (0.33 s). The name and
+  the voice fade over at the same moment.
+- It follows `activeSpeaker`, so at most once per sentence, and only when the speaker is another one. The narrator counts
+  as a speaker. A change that arrives during the motion is taken into it; motions never queue.
+- Which mask is in front says nothing about the character or the mood *(call)*.
+
+**Sona** *(proposal, waiting for Emir's choice)*: an open book. At the start of a new paragraph one page turns (0.56 s).
+The other drawing, a single calm mask whose mouth moves, is on the canvas.
+
+**Both:** nothing moves between changes, while paused, or off screen, so a cheap phone pays for half a second at a time.
+With animations removed in the phone's settings the icon changes at once. TalkBack reads the new name when the control is
+focused and never announces the change by itself, which would talk over the book.
 
 ## 6. Easy view
 
