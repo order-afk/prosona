@@ -28,17 +28,18 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.dinle.R
 import app.dinle.data.AccentPalette
+import app.dinle.data.ColorSource
 import app.dinle.data.ReaderTheme
 import app.dinle.ui.theme.Literata
 import app.dinle.ui.theme.LocalPalette
@@ -47,6 +48,7 @@ import app.dinle.ui.theme.bookColorsFor
 import app.dinle.ui.theme.colorSchemeFor
 import app.dinle.ui.theme.resolve
 import app.dinle.ui.theme.seed
+import kotlinx.coroutines.flow.map
 
 /**
  * The five reader themes as radio swatches (spec §10.5), in the reader's sheet and in Settings. The row scrolls, and
@@ -201,3 +203,18 @@ val AccentPalette.label: Int
         AccentPalette.DUSTY_PLUM -> R.string.accent_dusty_plum
         AccentPalette.GRAPHITE_INK -> R.string.accent_graphite_ink
     }
+
+/** Beside Settings → Color: a few book colours in a strip, or the one that was chosen. Decoration: the row names it. */
+@Composable
+fun ColorStrip(source: ColorSource, accent: AccentPalette, modifier: Modifier = Modifier) {
+    val palette = LocalPalette.current
+    val colors = remember(source, accent, palette) {
+        val seeds = if (source == ColorSource.COVER) COVER_SEEDS.take(STRIP_COLORS) else listOf(accent.seed)
+        seeds.map { bookColorsFor(it, palette).let { book -> if (palette.isLight) book.flood else book.accent } }
+    }
+    Row(modifier.clearAndSetSemantics {}) {
+        colors.forEach { Box(Modifier.size(width = if (colors.size == 1) 28.dp else 12.dp, height = 28.dp).background(it)) }
+    }
+}
+
+private const val STRIP_COLORS = 5

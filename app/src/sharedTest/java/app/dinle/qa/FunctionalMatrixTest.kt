@@ -194,7 +194,8 @@ class FunctionalMatrixTest {
             }
             container.positionRepository.saveNow(ReadingPosition(book.id, 0, chapter(book).text.length / 2, PositionSource.MANUAL, System.currentTimeMillis()))
             runBlocking { container.positionRepository.flush() }
-            onScreen(ui, { MainShell(container, remember { Navigator() }, MainTab.LIBRARY, onTab = {}, tabStates = rememberSaveableStateHolder()) }) { root ->
+            // The Library shows a bar; the number stands on Now, beside the book in hand.
+            onScreen(ui, { MainShell(container, remember { Navigator() }, MainTab.NOW, onTab = {}, tabStates = rememberSaveableStateHolder()) }) { root ->
                 val shown = { layouts().filter { PERCENT.containsMatchIn(it.layoutInput.text.text) } }
                 try {
                     compose.waitUntil(15_000) { shown().isNotEmpty() }

@@ -58,6 +58,7 @@ import app.dinle.ui.common.SettingsGroup
 import app.dinle.ui.common.screenMargin
 import app.dinle.ui.settings.SettingsSupporting
 import app.dinle.ui.settings.SettingsSwitchRow
+import app.dinle.ui.theme.ButtonShape
 import app.dinle.ui.theme.TABULAR_NUMS
 import java.text.DateFormat
 import java.text.NumberFormat
@@ -233,7 +234,7 @@ private fun RestoreAction(phase: RestorePhase, enabled: Boolean, onPick: () -> U
 /** A full-width filled button that shows a spinner and its busy label while work runs. */
 @Composable
 private fun ProgressButton(label: String, busy: Boolean, enabled: Boolean, onClick: () -> Unit) {
-    Button(onClick = onClick, enabled = enabled, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+    Button(shape = ButtonShape, onClick = onClick, enabled = enabled, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
         if (busy) {
             CircularProgressIndicator(
                 Modifier.padding(end = 12.dp).size(18.dp),
@@ -288,7 +289,7 @@ private fun PreviewCard(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     TextButton(onClick = onCancel) { Text(stringResource(R.string.backup_preview_cancel)) }
-                    Button(onClick = onConfirm) { Text(stringResource(R.string.backup_preview_confirm)) }
+                    Button(shape = ButtonShape, onClick = onConfirm) { Text(stringResource(R.string.backup_preview_confirm)) }
                 }
             }
         }
@@ -308,7 +309,7 @@ private fun ResultCard(summary: RestoreSummary, onDone: () -> Unit) {
         if (summary.showsFonts()) add { CountRow(stringResource(R.string.backup_result_fonts), summary.fontsAdded) }
         add {
             Row(Modifier.fillMaxWidth().padding(16.dp), horizontalArrangement = Arrangement.End) {
-                Button(onClick = onDone) { Text(stringResource(R.string.backup_result_done)) }
+                Button(shape = ButtonShape, onClick = onDone) { Text(stringResource(R.string.backup_result_done)) }
             }
         }
     }

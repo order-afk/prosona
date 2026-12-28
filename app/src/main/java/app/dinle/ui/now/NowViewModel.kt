@@ -3,7 +3,6 @@ package app.dinle.ui.now
 import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import app.dinle.core.model.Book
 import app.dinle.core.model.BookId
 import app.dinle.core.model.ReadingPosition
 import app.dinle.core.tts.PlaybackController
@@ -17,12 +16,14 @@ import app.dinle.data.repository.LibraryBook
 import app.dinle.data.repository.ReadingStatsRepository
 import app.dinle.domain.library.BookProgress
 import app.dinle.domain.library.ShelfStatus
+import app.dinle.domain.library.bookPercent
+import app.dinle.domain.library.bookPlace
 import app.dinle.domain.library.holds
 import app.dinle.domain.library.nowBook
-import app.dinle.domain.stats.RemainingTimeEstimator
 import app.dinle.domain.stats.StreakSummary
 import app.dinle.importer.EpubImporter
 import app.dinle.importer.ImportResult
+import java.time.LocalDate
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -32,7 +33,6 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import java.time.LocalDate
 
 /** The Now tab ("Reading Desk"): what to pick up, today's goal and the next few books. */
 class NowViewModel(
@@ -130,22 +130,15 @@ class NowViewModel(
         val unread = others.filter { it.status == ShelfStatus.UNREAD }.sortedByDescending { it.addedAtMillis }
         val desk = (reading + unread).take(DESK_SIZE).map { item ->
             val position = saved[item.book.id]
-            DeskItem(item.book, BookProgress.displayPercent(progress(item.book, position), item.status), started = item.status != ShelfStatus.UNREAD || position != null)
+            val percent = BookProgress.displayPercent(bookPercent(item.book, position), item.status)
+            DeskItem(item.book, percent, started = item.status != ShelfStatus.UNREAD || position != null)
         }
         return DeskContent(hero, desk, library.isEmpty())
     }
 
     private fun heroItem(item: LibraryBook, position: ReadingPosition?, status: PlaybackStatus?, rate: Float): HeroItem {
-        val chapterIndex = position?.chapterIndex ?: 0
-        val offset = position?.charOffset ?: 0
-        val chapter = item.book.chapters.getOrNull(chapterIndex)
-        val remaining = RemainingTimeEstimator.estimate(
-            estimatedChars = item.estimatedChars,
-            charsRead = ((chapter?.startCharInBook ?: 0) + offset).toLong(),
-            chapterCharsLeft = chapter?.let { (it.charCount - offset).toLong() },
-            speed = rate,
-        )
-        return HeroItem(item.book, chapterIndex, BookProgress.displayPercent(progress(item.book, position), item.status), remaining, status)
+        val place = bookPlace(item.book, item.estimatedChars, position, rate)
+        return HeroItem(item.book, place.chapterIndex, BookProgress.displayPercent(place.percent, item.status), place.remaining, status)
     }
 
     private fun goalState(streak: StreakSummary, minutes: Int): GoalState = GoalState(
@@ -153,19 +146,9 @@ class NowViewModel(
         goalMinutes = minutes,
         goalMet = streak.todayGoalMet,
         progress = streak.goalProgress.coerceIn(0f, 1f),
-        streakDays = streak.currentStreakDays,
-        streakQualifiedToday = streak.todayStreakQualified,
     )
 
-    /** (startCharInBook + charOffset) as a share of the book; 0 when either is unknown. */
-    private fun progress(book: Book, position: ReadingPosition?): Int {
-        val total = book.totalChars
-        if (total <= 0 || position == null) return 0
-        val chapter = book.chapters.getOrNull(position.chapterIndex) ?: return 0
-        return ((chapter.startCharInBook + position.charOffset).toLong() * 100 / total).toInt().coerceIn(0, 100)
-    }
-
-    private companion object {
+    companion object {
         const val DESK_SIZE = 3
     }
 }

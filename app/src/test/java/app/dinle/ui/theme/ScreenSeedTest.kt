@@ -82,4 +82,21 @@ class ScreenSeedTest {
         val quick = flow { delay(100); emit("book"); delay(5_000); emit("next") }
         assertEquals(listOf("book", "next"), quick.orAfter(700) { "fallback" }.toList())
     }
+
+    @Test
+    fun `every book has its own colour, read once`() = runTest(UnconfinedTestDispatcher()) {
+        val books = MutableStateFlow(listOf(book("red")))
+        val seen = ArrayList<Map<BookId, CoverSeed>>()
+        backgroundScope.launch { bookSeeds(MutableStateFlow(Settings(colorSource = ColorSource.COVER)), books, seedOf).collect(seen::add) }
+        books.value = listOf(book("red"), book("blue"))
+        assertEquals(mapOf(BookId("red") to red, BookId("blue") to blue), seen.last())
+        assertEquals(listOf("red", "blue"), asked)
+    }
+
+    @Test
+    fun `with one fixed colour no book has its own`() = runTest(UnconfinedTestDispatcher()) {
+        val settings = MutableStateFlow(Settings(colorSource = ColorSource.ACCENT))
+        assertEquals(emptyMap<BookId, CoverSeed>(), bookSeeds(settings, MutableStateFlow(listOf(book("red"))), seedOf).first())
+        assertEquals(emptyList<String>(), asked)
+    }
 }

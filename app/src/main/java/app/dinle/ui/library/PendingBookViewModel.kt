@@ -10,6 +10,7 @@ import app.dinle.data.db.PronunciationRuleEntity
 import app.dinle.data.repository.BookmarkRepository
 import app.dinle.data.repository.PronunciationRepository
 import app.dinle.domain.library.BookProgress
+import app.dinle.domain.library.bookPercent
 import app.dinle.importer.EpubImporter
 import app.dinle.importer.LinkResult
 import kotlinx.coroutines.flow.MutableStateFlow

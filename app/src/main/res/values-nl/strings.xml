@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Dutch UI: informal "je". Short labels in fixed slots are pinned by the fit-budget tests. -->
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <!-- A.1 Common -->
     <string name="action_back">Terug</string>
     <string name="action_close">Sluiten</string>
@@ -11,7 +11,6 @@
     <string name="action_get_voices">Stemmen halen</string>
     <string name="action_back_to_library">Terug naar bibliotheek</string>
     <string name="cd_settings">Instellingen</string>
-    <string name="cd_voices">Stemmen</string>
     <string name="percent_value">%1$d%%</string>
     <string name="chapter_of">Hoofdstuk %1$d van %2$d</string>
     <string name="chapter_number">Hoofdstuk %1$d</string>
@@ -236,8 +235,8 @@
     <string name="goal_edit">Dagdoel wijzigen</string>
     <string name="cd_goal_less">Korter doel</string>
     <string name="cd_goal_more">Langer doel</string>
-    <string name="now_continue_listening">Verder luisteren</string>
-    <string name="now_continue_reading">Verder lezen</string>
+    <string name="action_listen">Luisteren</string>
+    <string name="action_read">Lezen</string>
     <string name="now_left_chapter">Hoofdstuk: nog %1$s</string>
     <string name="now_left_book">Boek: nog %1$s</string>
     <string name="now_today">Vandaag</string>
@@ -273,11 +272,9 @@
     <string name="shelf_error_duplicate">Er is al een plank met deze naam.</string>
     <string name="cd_rename_shelf">Naam van %1$s wijzigen</string>
     <string name="cd_delete_shelf">%1$s verwijderen</string>
-    <string name="journal_streak_current">Huidige reeks</string>
     <string name="journal_streak_longest">Langste reeks</string>
     <string name="journal_listening">Luisteren</string>
     <string name="journal_reading">Lezen</string>
-    <string name="journal_activity">Activiteit</string>
     <string name="journal_month_previous">Vorige maand</string>
     <string name="journal_month_next">Volgende maand</string>
     <string name="journal_day_none">Niet gelezen</string>
@@ -307,9 +304,10 @@
         <item quantity="one">Vandaag: %1$d van %2$d minuut</item>
         <item quantity="other">Vandaag: %1$d van %2$d minuten</item>
     </plurals>
-    <plurals name="streak_days">
-        <item quantity="one">Reeks van %1$d dag</item>
-        <item quantity="other">Reeks van %1$d dagen</item>
+    <!-- v1.9.0: stands beside the number, which is drawn on its own, very large: lint asks for a %d here in vain. -->
+    <plurals name="streak_in_a_row" tools:ignore="ImpliedQuantity">
+        <item quantity="one">dag op rij</item>
+        <item quantity="other">dagen op rij</item>
     </plurals>
     <plurals name="days_count">
         <item quantity="one">%1$d dag</item>

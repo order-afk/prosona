@@ -171,6 +171,8 @@ fun ReaderScreen(
     onOpenModels: () -> Unit,
     /** v1.2: open at a saved sentence (from Bookmarks & Quotes) instead of the saved place; applied once. */
     jump: ReaderJump? = null,
+    /** v1.9.0: the Now tab's Listen button: open on the Listen stage and start the voice, once per visit. */
+    listen: Boolean = false,
 ) {
     val vm: ReaderViewModel = viewModel(
         key = "reader-${bookId.value}",
@@ -212,7 +214,7 @@ fun ReaderScreen(
         value = if (book != null && settings.colorSource == ColorSource.COVER) container.seedOf(book) else appSeed
     }
     DinleTheme(palette, seed) {
-        ReaderContent(container, vm, brightnessHold, onBack, onOpenModels)
+        ReaderContent(container, vm, brightnessHold, listen, onBack, onOpenModels)
     }
 }
 
@@ -238,6 +240,7 @@ private fun ReaderContent(
     container: AppContainer,
     vm: ReaderViewModel,
     brightnessHold: ManualHold,
+    startListening: Boolean,
     onBack: () -> Unit,
     onOpenModels: () -> Unit,
 ) {
@@ -292,7 +295,7 @@ private fun ReaderContent(
     LaunchedEffect(vm) {
         if (!modeEntered) {
             modeEntered = true
-            vm.enterReader()
+            if (startListening) vm.enterListening() else vm.enterReader()
         }
     }
     // A tap on the text (Pages: its middle) toggles the chrome; a new mode starts with it shown.

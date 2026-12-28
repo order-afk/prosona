@@ -1,14 +1,15 @@
 package app.dinle.ui.library
 
+import app.dinle.R
 import app.dinle.core.model.Book
 import app.dinle.core.model.BookId
 import app.dinle.core.model.BookLanguage
 import app.dinle.core.model.Chapter
 import app.dinle.core.model.PositionSource
 import app.dinle.core.model.ReadingPosition
-import app.dinle.R
 import app.dinle.data.db.PronunciationRuleEntity
 import app.dinle.domain.library.ShelfStatus
+import app.dinle.domain.library.bookPercent
 import org.junit.Assert.assertEquals
 import org.junit.Test
 

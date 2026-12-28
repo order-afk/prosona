@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Czech UI: informal "ty". Short labels in fixed slots are pinned by the fit-budget tests. -->
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <!-- A.1 Common -->
     <string name="action_back">Zpět</string>
     <string name="action_close">Zavřít</string>
@@ -11,7 +11,6 @@
     <string name="action_get_voices">Získat hlasy</string>
     <string name="action_back_to_library">Zpět do knihovny</string>
     <string name="cd_settings">Nastavení</string>
-    <string name="cd_voices">Hlasy</string>
     <string name="percent_value">%1$d %%</string>
     <string name="chapter_of">Kapitola %1$d z %2$d</string>
     <string name="chapter_number">Kapitola %1$d</string>
@@ -229,8 +228,8 @@
     <string name="goal_edit">Změnit denní cíl</string>
     <string name="cd_goal_less">Kratší cíl</string>
     <string name="cd_goal_more">Delší cíl</string>
-    <string name="now_continue_listening">Pokračovat v poslechu</string>
-    <string name="now_continue_reading">Pokračovat ve čtení</string>
+    <string name="action_listen">Poslouchat</string>
+    <string name="action_read">Číst</string>
     <string name="now_left_chapter">Kapitola: zbývá %1$s</string>
     <string name="now_left_book">Kniha: zbývá %1$s</string>
     <string name="now_today">Dnes</string>
@@ -266,11 +265,9 @@
     <string name="shelf_error_duplicate">Polička s tímto názvem už existuje.</string>
     <string name="cd_rename_shelf">Přejmenovat %1$s</string>
     <string name="cd_delete_shelf">Smazat %1$s</string>
-    <string name="journal_streak_current">Aktuální série</string>
     <string name="journal_streak_longest">Nejdelší série</string>
     <string name="journal_listening">Poslech</string>
     <string name="journal_reading">Čtení</string>
-    <string name="journal_activity">Aktivita</string>
     <string name="journal_month_previous">Předchozí měsíc</string>
     <string name="journal_month_next">Další měsíc</string>
     <string name="journal_day_none">Žádné čtení</string>
@@ -309,11 +306,12 @@
         <item quantity="many">Dnes: %1$d z %2$d minuty</item>
         <item quantity="other">Dnes: %1$d z %2$d minut</item>
     </plurals>
-    <plurals name="streak_days">
-        <item quantity="one">Série: %1$d den</item>
-        <item quantity="few">Série: %1$d dny</item>
-        <item quantity="many">Série: %1$d dne</item>
-        <item quantity="other">Série: %1$d dní</item>
+    <!-- v1.9.0: stands beside the number, which is drawn on its own, very large: lint asks for a %d here in vain. -->
+    <plurals name="streak_in_a_row" tools:ignore="ImpliedQuantity">
+        <item quantity="one">den v řadě</item>
+        <item quantity="few">dny v řadě</item>
+        <item quantity="many">dne v řadě</item>
+        <item quantity="other">dní v řadě</item>
     </plurals>
     <plurals name="days_count">
         <item quantity="one">%1$d den</item>

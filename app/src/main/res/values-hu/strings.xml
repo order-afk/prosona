@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Hungarian UI: informal "te". No suffix or article depends on an inserted value. Short labels in fixed slots are pinned by the fit-budget tests. -->
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <!-- A.1 Common -->
     <string name="action_back">Vissza</string>
     <string name="action_close">Bezárás</string>
@@ -11,7 +11,6 @@
     <string name="action_get_voices">Hangok beszerzése</string>
     <string name="action_back_to_library">Vissza a könyvtárba</string>
     <string name="cd_settings">Beállítások</string>
-    <string name="cd_voices">Hangok</string>
     <string name="percent_value">%1$d%%</string>
     <string name="chapter_of">Fejezet: %1$d / %2$d</string>
     <string name="chapter_number">%1$d. fejezet</string>
@@ -229,8 +228,8 @@
     <string name="goal_edit">Napi cél módosítása</string>
     <string name="cd_goal_less">Rövidebb cél</string>
     <string name="cd_goal_more">Hosszabb cél</string>
-    <string name="now_continue_listening">Hallgatás folytatása</string>
-    <string name="now_continue_reading">Olvasás folytatása</string>
+    <string name="action_listen">Hallgatás</string>
+    <string name="action_read">Olvasás</string>
     <string name="now_left_chapter">A fejezetből hátravan: %1$s</string>
     <string name="now_left_book">A könyvből hátravan: %1$s</string>
     <string name="now_today">Ma</string>
@@ -266,11 +265,9 @@
     <string name="shelf_error_duplicate">Már van ilyen nevű polc.</string>
     <string name="cd_rename_shelf">%1$s átnevezése</string>
     <string name="cd_delete_shelf">%1$s törlése</string>
-    <string name="journal_streak_current">Jelenlegi sorozat</string>
     <string name="journal_streak_longest">Leghosszabb sorozat</string>
     <string name="journal_listening">Hallgatás</string>
     <string name="journal_reading">Olvasás</string>
-    <string name="journal_activity">Aktivitás</string>
     <string name="journal_month_previous">Előző hónap</string>
     <string name="journal_month_next">Következő hónap</string>
     <string name="journal_day_none">Nem volt olvasás</string>
@@ -301,9 +298,10 @@
         <item quantity="one">Ma: %1$d / %2$d perc</item>
         <item quantity="other">Ma: %1$d / %2$d perc</item>
     </plurals>
-    <plurals name="streak_days">
-        <item quantity="one">%1$d napos sorozat</item>
-        <item quantity="other">%1$d napos sorozat</item>
+    <!-- v1.9.0: stands beside the number, which is drawn on its own, very large: lint asks for a %d here in vain. -->
+    <plurals name="streak_in_a_row" tools:ignore="ImpliedQuantity">
+        <item quantity="one">nap egymás után</item>
+        <item quantity="other">nap egymás után</item>
     </plurals>
     <plurals name="days_count">
         <item quantity="one">%1$d nap</item>

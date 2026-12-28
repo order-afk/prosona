@@ -26,6 +26,7 @@ import app.dinle.importer.BatchSummary
 import app.dinle.importer.FailedFile
 import app.dinle.importer.ImportResult
 import app.dinle.ui.common.DinleSheet
+import app.dinle.ui.common.WholeWordText
 import app.dinle.ui.common.forBookText
 import app.dinle.ui.common.messageRes
 import app.dinle.ui.common.readInLayoutDirection
@@ -37,14 +38,14 @@ fun ImportProgressBar(progress: BatchProgress, onStop: () -> Unit, modifier: Mod
     val total = progress.total
     Column(modifier.fillMaxWidth().padding(horizontal = screenMargin(), vertical = 4.dp)) {
         Row(Modifier.heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(
+            WholeWordText(
                 when {
                     progress.stopping -> stringResource(R.string.import_stopping)
                     total == null -> stringResource(R.string.import_scanning)
                     else -> stringResource(R.string.import_progress, progress.done, total)
                 },
-                style = MaterialTheme.typography.bodyMedium,
-                modifier = Modifier.weight(1f).padding(end = 8.dp),
+                MaterialTheme.typography.bodyMedium,
+                Modifier.weight(1f).padding(end = 8.dp),
             )
             // Gone rather than disabled: at 200% "stopping" needs the whole line in some languages.
             if (!progress.stopping) TextButton(onClick = onStop) { Text(stringResource(R.string.import_stop)) }

@@ -1,7 +1,7 @@
 # Prosona v1.9.0: Cover Colour and Easy View
 
 **Target version:** `v1.9.0`. The release waits for this work (Emir, 2026-12-28).
-**Status:** the look is approved by Emir (2026-12-28); phases 1 and 2 of §9 are built.
+**Status:** the look is approved by Emir (2026-12-28); phases 1 to 3 of §9 are built.
 **Scope:** a new look for every main screen, in which the screen takes its colour from the open book's cover, and an
 optional second layout, Easy view, with very large buttons and little text.
 
@@ -134,8 +134,8 @@ Standard Ebooks. Text on the flood never fell under 7:1, and no other text pair 
 
 | Screen | What changes |
 |---|---|
-| Now | The upper part is the cover's colour: cover, percent, time left in the chapter, title, and **Listen** and **Read** as real buttons. Today the hero card only offers "Open" unless something is playing or paused. Below: today's goal as one line, then the desk as covers |
-| Library | Covers without cards, each with a thin bar in its own colour. Same filters, shelves and spine view |
+| Now | The upper part is the cover's colour: cover, percent, time left in the chapter, title, and **Listen** and **Read** as real buttons. Below: today's goal as one line, then the desk as covers (§5.3) |
+| Library | Covers without cards, each with a thin bar in its own colour. Same filters, shelves and spine view (§5.3) |
 | Listen | The whole screen in the cover's colour. **Brightness** and **volume** are two tall bars in the space beside the cover, above the voice (§5.1). Contents, bookmark and quote stay below; the sun button of #81 goes |
 | Sync, Read | The page stays plain. Highlight, progress line and play button take the colour |
 | Journal | The streak on the cover's colour, then totals, month, saved sentences and finished books, without cards |
@@ -177,12 +177,31 @@ changes, the one behind comes to the front.
   as a speaker. A change that arrives during the motion is taken into it; motions never queue.
 - Which mask is in front says nothing about the character or the mood *(call)*.
 
-**Sona** *(proposal, waiting for Emir's choice)*: an open book. At the start of a new paragraph one page turns (0.56 s).
-The other drawing, a single calm mask whose mouth moves, is on the canvas.
+**Sona** (Emir's choice, 2026-12-28): an open book. At the start of a new paragraph one page turns (0.56 s). The other
+drawing, a single calm mask whose mouth moves, was left out: too close to Persona.
 
 **Both:** nothing moves between changes, while paused, or off screen, so a cheap phone pays for half a second at a time.
 With animations removed in the phone's settings the icon changes at once. TalkBack reads the new name when the control is
 focused and never announces the change by itself, which would talk over the book.
+
+### 5.3 What the tabs settled while they were built
+
+- **Listen** opens the reader on the Listen stage and starts the voice at the saved place, once per press: a rotation, or an
+  app brought back by the system, never starts talking. **Read** opens a silent page. While the book plays the first
+  button is Pause, while it is paused Resume. The cover and the title open the book as before.
+- Before any book was opened, the newest one waits on Now, so that the first book somebody adds has its Listen button. It
+  also gives the app its colour *(call)*.
+- On a window at least 600 dp wide (a phone on its side) the words and the buttons stand beside the cover.
+- The status bar's icons follow the text on the coloured area, not the theme.
+- Library: a finished book has a full bar and a tick instead of the word "Finished", which is too long for a third of a
+  phone in half of the languages *(call)*. The options dots stay beside the bar: a long press alone is hard to find. "Add
+  book" is the plus in the top bar. At 150% text and above there are two columns.
+- Voices has no button of its own on the tabs any more. It is in Settings, and in a strip under the book while no voice is
+  installed *(call)*.
+- Journal: the split by mode and language and the daily goal stay, below the finished books.
+- The tab bar has names without pictures, all in one size, the largest at which the longest is whole.
+- Settings rows are plain on every sub-screen too. **Screen layout** comes with Easy view (phase 5): before that it would
+  have nothing to switch.
 
 ## 6. Easy view
 

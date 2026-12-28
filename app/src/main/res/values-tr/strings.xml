@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Turkish UI (spec Appendix A): formal "siz" in sentences, bare imperative on buttons; no suffix on a format argument. -->
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <!-- A.1 Common -->
     <string name="action_back">Geri</string>
     <string name="action_close">Kapat</string>
@@ -11,7 +11,6 @@
     <string name="action_get_voices">Ses ekle</string>
     <string name="action_back_to_library">Kitaplığa dön</string>
     <string name="cd_settings">Ayarlar</string>
-    <string name="cd_voices">Sesler</string>
     <string name="percent_value">%%%1$d</string>
     <string name="chapter_of">Bölüm %1$d / %2$d</string>
     <string name="chapter_number">Bölüm %1$d</string>
@@ -238,8 +237,8 @@
     <string name="goal_edit">Günlük hedefi değiştir</string>
     <string name="cd_goal_less">Daha kısa hedef</string>
     <string name="cd_goal_more">Daha uzun hedef</string>
-    <string name="now_continue_listening">Dinlemeye devam edin</string>
-    <string name="now_continue_reading">Okumaya devam edin</string>
+    <string name="action_listen">Dinle</string>
+    <string name="action_read">Oku</string>
     <string name="now_left_chapter">Bölüm: %1$s kaldı</string>
     <string name="now_left_book">Kitap: %1$s kaldı</string>
     <string name="now_today">Bugün</string>
@@ -275,11 +274,9 @@
     <string name="shelf_error_duplicate">Bu adla bir raf zaten var.</string>
     <string name="cd_rename_shelf">%1$s: yeniden adlandır</string>
     <string name="cd_delete_shelf">%1$s: sil</string>
-    <string name="journal_streak_current">Şu anki seri</string>
     <string name="journal_streak_longest">En uzun seri</string>
     <string name="journal_listening">Dinleme</string>
     <string name="journal_reading">Okuma</string>
-    <string name="journal_activity">Etkinlik</string>
     <string name="journal_month_previous">Önceki ay</string>
     <string name="journal_month_next">Sonraki ay</string>
     <string name="journal_day_none">Okuma yok</string>
@@ -311,9 +308,10 @@
         <item quantity="one">Bugün: %1$d / %2$d dakika</item>
         <item quantity="other">Bugün: %1$d / %2$d dakika</item>
     </plurals>
-    <plurals name="streak_days">
-        <item quantity="one">%1$d günlük seri</item>
-        <item quantity="other">%1$d günlük seri</item>
+    <!-- v1.9.0: stands beside the number, which is drawn on its own, very large: lint asks for a %d here in vain. -->
+    <plurals name="streak_in_a_row" tools:ignore="ImpliedQuantity">
+        <item quantity="one">gün üst üste</item>
+        <item quantity="other">gün üst üste</item>
     </plurals>
     <plurals name="days_count">
         <item quantity="one">%1$d gün</item>

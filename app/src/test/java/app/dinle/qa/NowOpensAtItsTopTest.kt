@@ -1,5 +1,6 @@
 package app.dinle.qa
 
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
@@ -48,13 +49,14 @@ class NowOpensAtItsTopTest {
             app.container.positionRepository.flush()
         }
         ActivityScenario.launch(MainActivity::class.java).use {
-            val first = app.getString(R.string.tab_now)
-            val desk = app.getString(R.string.now_continue_reading)
-            compose.waitUntil(20_000) { compose.onAllNodes(hasText("Book 5"), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() || compose.onAllNodes(hasText(desk), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
+            val held = hasText("Book 1") and !hasClickAction()
+            compose.waitUntil(20_000) { compose.onAllNodes(held, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
             compose.waitForIdle()
-            val title = compose.onAllNodesWithText(first, useUnmergedTree = true).onFirst().fetchSemanticsNode()
-            val label = compose.onAllNodesWithText(desk, useUnmergedTree = true).fetchSemanticsNodes().firstOrNull()
-            assertTrue("the Continue card is not on screen", label != null && label.positionInRoot.y >= title.positionInRoot.y + title.size.height)
+            val title = compose.onAllNodesWithText(app.getString(R.string.tab_now), useUnmergedTree = true).onFirst().fetchSemanticsNode()
+            // Its percent is the first thing under the tab's own title.
+            val percent = compose.onAllNodes(hasText(app.getString(R.string.percent_value, 0).filter { !it.isDigit() }, substring = true), useUnmergedTree = true)
+                .fetchSemanticsNodes().firstOrNull()
+            assertTrue("the book in hand is not on screen", percent != null && percent.positionInRoot.y >= title.positionInRoot.y + title.size.height)
         }
     }
 }

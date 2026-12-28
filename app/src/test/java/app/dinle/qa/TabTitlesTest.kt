@@ -38,8 +38,10 @@ class TabTitlesTest {
                     .map { (tab, title) ->
                         lateinit var words: Pair<String, String>
                         scenario.onActivity { words = it.getString(tab) to it.getString(title) }
-                        compose.waitForIdle()
-                        compose.onNode(hasText(words.first) and hasClickAction()).performClick()
+                        val name = hasText(words.first) and hasClickAction()
+                        // The first frame waits for the settings and the colour of the book in hand.
+                        compose.waitUntil(20_000) { compose.onAllNodes(name).fetchSemanticsNodes().isNotEmpty() }
+                        compose.onNode(name).performClick()
                         compose.waitForIdle()
                         // The tab bar holds the same word: the title is the one without a click.
                         val bounds = compose.onNode(hasText(words.second) and !hasClickAction()).fetchSemanticsNode().boundsInRoot

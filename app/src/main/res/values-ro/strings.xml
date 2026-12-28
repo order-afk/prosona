@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Romanian UI: informal "tu". Short labels in fixed slots are pinned by the fit-budget tests. -->
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <!-- A.1 Common -->
     <string name="action_back">Înapoi</string>
     <string name="action_close">Închide</string>
@@ -11,7 +11,6 @@
     <string name="action_get_voices">Obține voci</string>
     <string name="action_back_to_library">Înapoi la bibliotecă</string>
     <string name="cd_settings">Setări</string>
-    <string name="cd_voices">Voci</string>
     <string name="percent_value">%1$d%%</string>
     <string name="chapter_of">Capitolul %1$d din %2$d</string>
     <string name="chapter_number">Capitolul %1$d</string>
@@ -229,8 +228,8 @@
     <string name="goal_edit">Schimbă obiectivul zilnic</string>
     <string name="cd_goal_less">Obiectiv mai scurt</string>
     <string name="cd_goal_more">Obiectiv mai lung</string>
-    <string name="now_continue_listening">Continuă ascultarea</string>
-    <string name="now_continue_reading">Continuă lectura</string>
+    <string name="action_listen">Ascultă</string>
+    <string name="action_read">Citește</string>
     <string name="now_left_chapter">Capitol: au rămas %1$s</string>
     <string name="now_left_book">Carte: au rămas %1$s</string>
     <string name="now_today">Azi</string>
@@ -266,11 +265,9 @@
     <string name="shelf_error_duplicate">Există deja un raft cu acest nume.</string>
     <string name="cd_rename_shelf">Redenumește %1$s</string>
     <string name="cd_delete_shelf">Șterge %1$s</string>
-    <string name="journal_streak_current">Seria actuală</string>
     <string name="journal_streak_longest">Cea mai lungă serie</string>
     <string name="journal_listening">Ascultare</string>
     <string name="journal_reading">Citire</string>
-    <string name="journal_activity">Activitate</string>
     <string name="journal_month_previous">Luna anterioară</string>
     <string name="journal_month_next">Luna următoare</string>
     <string name="journal_day_none">Fără lectură</string>
@@ -305,10 +302,11 @@
         <item quantity="few">Azi: %1$d din %2$d minute</item>
         <item quantity="other">Azi: %1$d din %2$d de minute</item>
     </plurals>
-    <plurals name="streak_days">
-        <item quantity="one">Serie de %1$d zi</item>
-        <item quantity="few">Serie de %1$d zile</item>
-        <item quantity="other">Serie de %1$d de zile</item>
+    <!-- v1.9.0: stands beside the number, which is drawn on its own, very large: lint asks for a %d here in vain. -->
+    <plurals name="streak_in_a_row" tools:ignore="ImpliedQuantity">
+        <item quantity="one">zi la rând</item>
+        <item quantity="few">zile la rând</item>
+        <item quantity="other">de zile la rând</item>
     </plurals>
     <plurals name="days_count">
         <item quantity="one">%1$d zi</item>

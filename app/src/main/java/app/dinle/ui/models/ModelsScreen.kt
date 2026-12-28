@@ -75,6 +75,7 @@ import app.dinle.ui.common.SectionTitle
 import app.dinle.ui.common.SettingsGroup
 import app.dinle.ui.common.readInLayoutDirection
 import app.dinle.ui.common.screenMargin
+import app.dinle.ui.theme.ButtonShape
 import app.dinle.ui.theme.CardShape
 import app.dinle.ui.theme.LocalPalette
 import app.dinle.ui.theme.TABULAR_NUMS
@@ -273,7 +274,7 @@ private fun IntroCard(startExpanded: Boolean, onOpenDownload: () -> Unit) {
                             Text(stringResource(step), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(start = 12.dp, top = 4.dp))
                         }
                     }
-                    FilledTonalButton(onClick = onOpenDownload) {
+                    FilledTonalButton(shape = ButtonShape, onClick = onOpenDownload) {
                         Icon(painterResource(R.drawable.ic_open_in_new), contentDescription = null, modifier = Modifier.size(18.dp))
                         Text(stringResource(R.string.voices_open_download), modifier = Modifier.padding(start = 8.dp))
                     }

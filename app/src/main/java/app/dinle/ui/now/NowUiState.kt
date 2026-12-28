@@ -7,7 +7,7 @@ import app.dinle.domain.stats.RemainingTime
 import app.dinle.domain.stats.StreakCalculator
 
 /**
- * The Continue card. [playerStatus] is the player's status while it holds this book, else null.
+ * The book in hand. [playerStatus] is the player's status while it holds this book, else null.
  * [remaining] is null when the book's length is unknown.
  */
 data class HeroItem(
@@ -18,18 +18,16 @@ data class HeroItem(
     val playerStatus: PlaybackStatus?,
 )
 
-/** One "On your desk" row. [started] false shows "New" instead of a percent. */
+/** One "On your desk" cover. [started] false shows "New" instead of a percent. */
 data class DeskItem(val book: Book, val percent: Int, val started: Boolean)
 
-/** Today's ring and the streak line. */
+/** Today's line. */
 data class GoalState(
     val todayMinutes: Int = 0,
     val goalMinutes: Int = StreakCalculator.DEFAULT_GOAL_MINUTES,
     val goalMet: Boolean = false,
-    /** 0..1, for the ring's sweep. */
+    /** 0..1, for the bar. */
     val progress: Float = 0f,
-    val streakDays: Int = 0,
-    val streakQualifiedToday: Boolean = false,
 )
 
 /** A snackbar to show, resolved to text by the screen. */

@@ -26,6 +26,7 @@ import app.dinle.R
 import app.dinle.core.text.StarterPack
 import app.dinle.ui.common.SettingsGroup
 import app.dinle.ui.library.languageName
+import app.dinle.ui.theme.ButtonShape
 
 /** The pack's name, by its language: "Starter pack: Türkçe". */
 @Composable
@@ -43,6 +44,7 @@ internal fun StarterPackButtons(packs: List<StarterPackStatus>, onImport: (Start
     Column(Modifier.fillMaxWidth().padding(top = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         packs.forEach { status ->
             OutlinedButton(
+                shape = ButtonShape,
                 onClick = { onImport(status.pack) },
                 enabled = !status.allAdded,
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),

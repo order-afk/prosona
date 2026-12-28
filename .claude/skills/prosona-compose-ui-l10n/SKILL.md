@@ -65,6 +65,9 @@ StateFlow, Turkish-I and `Locale.ROOT` rules; this skill covers the screen-level
   then the voices card: the safety-net note, one row per engine × language that has a book or its
   own voice pack (`voiceLanguages`), Manage voice packs, Pronunciation) ·
   **Data & Language** (app language, backup) · **About** (licences, version, offline note).
+- **No cards on the tabs and in Settings (v1.9.0).** Rows stand on the page: `SettingsGroup` draws the lines between them
+  and reaches 16 dp past its column, so a row keeps its own 16 dp side padding. Colour comes in full-width `FloodArea`s,
+  square and flat, with `FloodButton` on them. Buttons are `ButtonShape` (8 dp).
 - **Raw model ids** (`sherpa-onnx-supertonic-…`, `vits-piper-…`) appear only in Manage voice packs
   (`ui/models/ModelsScreen.kt`). Elsewhere a pack is named by `VoicePackNames.labels(...)`: the Piper speaker
   ("Lessac") or `voice_pack_default`, numbered when repeated.
@@ -81,6 +84,9 @@ StateFlow, Turkish-I and `Locale.ROOT` rules; this skill covers the screen-level
   measures the longest word of every option and stacks full-width rows when one would not fit, so no word breaks. It
   also holds the equal-height row and Material 3 1.5.0's label fix (the label is measured at the full width but
   drawn after the check-mark slot). `ReaderModeBar` is the one exception: it shrinks its labels instead.
+- **A line that must stay one line shrinks, it is never cut:** `FittedText`, or `rememberFittedStyle` for a row of labels
+  that must share one size (the tab bar). Longer text whose words may not break is `WholeWordText`. New tab content goes
+  into `LayoutMatrixTest.SURFACES` with its widest state.
 - **The dock's voice pill takes the remainder** (`weight(1f)`); speed and sleep keep their natural width, and sleep is
   the moon alone while it is off, with its full `contentDescription`.
 
@@ -167,6 +173,9 @@ bar goes through `progressSpan`. Tests: `LayoutDirectionsTest`, `RtlAuditTest`, 
 | Settings state, `setSpeed` | `app/src/main/java/app/dinle/ui/settings/SettingsViewModel.kt` |
 | Friendly voice-pack labels | `app/src/main/java/app/dinle/ui/common/VoicePackNames.kt` |
 | Manage voice packs (the only raw ids) | `app/src/main/java/app/dinle/ui/models/ModelsScreen.kt` |
+| Tabs: top bar, tab bar, coloured areas | `app/src/main/java/app/dinle/ui/common/TabTopBar.kt`, `Flood.kt`, `ThinBar.kt`, `app/src/main/java/app/dinle/ui/navigation/MainShell.kt` |
+| Status-bar icons over the book's colour | `StatusBarOnFlood` in `app/src/main/java/app/dinle/ui/theme/SystemBars.kt` |
+| Place, percent and time left of a book | `app/src/main/java/app/dinle/domain/library/BookPlace.kt` |
 | Theme swatches | `app/src/main/java/app/dinle/ui/common/ThemeSwatches.kt` |
 | Pages and the book's colour | `app/src/main/java/app/dinle/ui/theme/Theme.kt`, `Color.kt`, `BookColors.kt`, `ScreenSeed.kt`; the rule is `core/.../cover/CoverColors.kt` |
 | Covers for books without one | `app/src/main/java/app/dinle/ui/common/GeneratedCover.kt`, `CoverDesign.kt` |

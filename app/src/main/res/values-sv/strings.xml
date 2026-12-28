@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Swedish UI: informal "du". Short labels in fixed slots are pinned by the fit-budget tests. -->
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <!-- A.1 Common -->
     <string name="action_back">Tillbaka</string>
     <string name="action_close">Stäng</string>
@@ -11,7 +11,6 @@
     <string name="action_get_voices">Hämta röster</string>
     <string name="action_back_to_library">Tillbaka till biblioteket</string>
     <string name="cd_settings">Inställningar</string>
-    <string name="cd_voices">Röster</string>
     <string name="percent_value">%1$d %%</string>
     <string name="chapter_of">Kapitel %1$d av %2$d</string>
     <string name="chapter_number">Kapitel %1$d</string>
@@ -238,8 +237,8 @@
     <string name="goal_edit">Ändra dagligt mål</string>
     <string name="cd_goal_less">Kortare mål</string>
     <string name="cd_goal_more">Längre mål</string>
-    <string name="now_continue_listening">Fortsätt lyssna</string>
-    <string name="now_continue_reading">Fortsätt läsa</string>
+    <string name="action_listen">Lyssna</string>
+    <string name="action_read">Läs</string>
     <string name="now_left_chapter">Kapitel: %1$s kvar</string>
     <string name="now_left_book">Bok: %1$s kvar</string>
     <string name="now_today">I dag</string>
@@ -275,11 +274,9 @@
     <string name="shelf_error_duplicate">Det finns redan en hylla med det namnet.</string>
     <string name="cd_rename_shelf">Byt namn på %1$s</string>
     <string name="cd_delete_shelf">Radera %1$s</string>
-    <string name="journal_streak_current">Nuvarande svit</string>
     <string name="journal_streak_longest">Längsta sviten</string>
     <string name="journal_listening">Lyssning</string>
     <string name="journal_reading">Läsning</string>
-    <string name="journal_activity">Aktivitet</string>
     <string name="journal_month_previous">Föregående månad</string>
     <string name="journal_month_next">Nästa månad</string>
     <string name="journal_day_none">Ingen läsning</string>
@@ -312,9 +309,10 @@
         <item quantity="one">I dag: %1$d av %2$d minut</item>
         <item quantity="other">I dag: %1$d av %2$d minuter</item>
     </plurals>
-    <plurals name="streak_days">
-        <item quantity="one">%1$d dag i rad</item>
-        <item quantity="other">%1$d dagar i rad</item>
+    <!-- v1.9.0: stands beside the number, which is drawn on its own, very large: lint asks for a %d here in vain. -->
+    <plurals name="streak_in_a_row" tools:ignore="ImpliedQuantity">
+        <item quantity="one">dag i rad</item>
+        <item quantity="other">dagar i rad</item>
     </plurals>
     <plurals name="days_count">
         <item quantity="one">%1$d dag</item>

@@ -2,6 +2,7 @@ package app.dinle.ui.theme
 
 import app.dinle.core.cover.CoverSeed
 import app.dinle.core.model.Book
+import app.dinle.core.model.BookId
 import app.dinle.data.ColorSource
 import app.dinle.data.Settings
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -25,11 +26,29 @@ fun screenSeed(settings: Flow<Settings>, book: Flow<Book?>, seedOf: suspend (Boo
     settings.map { it.colorSource to it.accentPalette }.distinctUntilChanged().flatMapLatest { (source, accent) ->
         when (source) {
             ColorSource.ACCENT -> flowOf(accent.seed)
-            // Only what the colour depends on: a playing book's row changes every few seconds.
-            ColorSource.COVER -> book.distinctUntilChangedBy { b -> b?.let { listOf(it.id, it.title, it.author, it.coverPath) } }
+            ColorSource.COVER -> book.distinctUntilChangedBy { it?.colourKey() }
                 .mapLatest { b -> if (b == null) accent.seed else seedOf(b) }
         }
     }.distinctUntilChanged()
+
+/**
+ * v1.9.0 spec §5: the colour of each of [books], for the bar under its cover. Empty while one fixed colour is chosen: then
+ * everything has that one. A colour is asked for once, however often a playing book's row changes.
+ */
+@OptIn(ExperimentalCoroutinesApi::class)
+fun bookSeeds(settings: Flow<Settings>, books: Flow<List<Book>>, seedOf: suspend (Book) -> CoverSeed): Flow<Map<BookId, CoverSeed>> =
+    settings.map { it.colorSource }.distinctUntilChanged().flatMapLatest { source ->
+        when (source) {
+            ColorSource.ACCENT -> flowOf(emptyMap())
+            ColorSource.COVER -> {
+                val known = HashMap<List<Any?>, CoverSeed>()
+                books.mapLatest { list -> list.associate { book -> book.id to known.getOrPut(book.colourKey()) { seedOf(book) } } }
+            }
+        }
+    }.distinctUntilChanged()
+
+/** Only what the colour depends on: a playing book's row changes every few seconds. */
+private fun Book.colourKey(): List<Any?> = listOf(id, title, author, coverPath)
 
 /** This flow, with [fallback] in front when nothing has come after [timeoutMs]. */
 fun <T> Flow<T>.orAfter(timeoutMs: Long, fallback: suspend () -> T): Flow<T> = channelFlow {

@@ -94,6 +94,7 @@ class MainActivity : ComponentActivity() {
                                 onBack = navigator::pop,
                                 onOpenModels = { navigator.push(Route.Models) },
                                 jump = route.jump,
+                                listen = route.listen,
                             )
                         }
                         Route.Models -> ModelsScreen(container, onBack = navigator::pop)

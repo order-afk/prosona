@@ -2,7 +2,7 @@
 <!-- Arabic UI: plain Modern Standard Arabic. Buttons are verbal nouns, so they address no one's gender. U+200E keeps a
      file extension's dot in front of it, and U+200F keeps a line that opens with a Latin name right to left. Short
      labels are pinned by the fit-budget tests. -->
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <!-- A.1 Common -->
     <string name="action_back">رجوع</string>
     <string name="action_close">إغلاق</string>
@@ -13,7 +13,6 @@
     <string name="action_get_voices">إضافة أصوات</string>
     <string name="action_back_to_library">العودة إلى المكتبة</string>
     <string name="cd_settings">الإعدادات</string>
-    <string name="cd_voices">الأصوات</string>
     <string name="percent_value">%1$d%%</string>
     <string name="chapter_of">الفصل %1$d من %2$d</string>
     <string name="chapter_number">الفصل %1$d</string>
@@ -240,8 +239,8 @@
     <string name="goal_edit">تغيير الهدف اليومي</string>
     <string name="cd_goal_less">هدف أقصر</string>
     <string name="cd_goal_more">هدف أطول</string>
-    <string name="now_continue_listening">متابعة الاستماع</string>
-    <string name="now_continue_reading">متابعة القراءة</string>
+    <string name="action_listen">استمع</string>
+    <string name="action_read">اقرأ</string>
     <string name="now_left_chapter">الفصل: بقي %1$s</string>
     <string name="now_left_book">الكتاب: بقي %1$s</string>
     <string name="now_today">اليوم</string>
@@ -277,11 +276,9 @@
     <string name="shelf_error_duplicate">يوجد رف بهذا الاسم.</string>
     <string name="cd_rename_shelf">إعادة تسمية %1$s</string>
     <string name="cd_delete_shelf">حذف %1$s</string>
-    <string name="journal_streak_current">السلسلة الحالية</string>
     <string name="journal_streak_longest">أطول سلسلة</string>
     <string name="journal_listening">استماع</string>
     <string name="journal_reading">قراءة</string>
-    <string name="journal_activity">النشاط</string>
     <string name="journal_month_previous">الشهر السابق</string>
     <string name="journal_month_next">الشهر التالي</string>
     <string name="journal_day_none">لا قراءة</string>
@@ -330,13 +327,14 @@
         <item quantity="many">اليوم: %1$d من %2$d دقيقة</item>
         <item quantity="other">اليوم: %1$d من %2$d دقيقة</item>
     </plurals>
-    <plurals name="streak_days">
-        <item quantity="zero">سلسلة من %1$d يوم</item>
-        <item quantity="one">سلسلة من %1$d يوم</item>
-        <item quantity="two">سلسلة من يومين (%1$d)</item>
-        <item quantity="few">سلسلة من %1$d أيام</item>
-        <item quantity="many">سلسلة من %1$d يومًا</item>
-        <item quantity="other">سلسلة من %1$d يوم</item>
+    <!-- v1.9.0: stands beside the number, which is drawn on its own, very large: lint asks for a %d here in vain. -->
+    <plurals name="streak_in_a_row" tools:ignore="ImpliedQuantity">
+        <item quantity="zero">يوم متتالٍ</item>
+        <item quantity="one">يوم متتالٍ</item>
+        <item quantity="two">يومان متتاليان</item>
+        <item quantity="few">أيام متتالية</item>
+        <item quantity="many">يومًا متتاليًا</item>
+        <item quantity="other">يوم متتالٍ</item>
     </plurals>
     <plurals name="days_count">
         <item quantity="zero">%1$d يوم</item>

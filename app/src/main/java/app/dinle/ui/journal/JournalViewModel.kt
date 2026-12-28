@@ -12,6 +12,10 @@ import app.dinle.data.repository.StatsBreakdown
 import app.dinle.domain.library.ShelfStatus
 import app.dinle.domain.stats.StreakCalculator
 import app.dinle.domain.stats.StreakSummary
+import java.time.Instant
+import java.time.LocalDate
+import java.time.YearMonth
+import java.time.ZoneId
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -24,15 +28,15 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import java.time.Instant
-import java.time.LocalDate
-import java.time.YearMonth
-import java.time.ZoneId
 
 /** Everything the Journal draws; typed values only, the screen turns them into text. */
 data class JournalUiState(
+    /** False until everything below has been read once. */
+    val loaded: Boolean = false,
     val currentStreakDays: Int = 0,
     val longestStreakDays: Int = 0,
+    /** Today already counts toward the streak. */
+    val streakQualifiedToday: Boolean = false,
     /** All-time totals for the header tiles. */
     val allTime: StatsBreakdown = StatsBreakdown(),
     val goalMinutes: Int = StreakCalculator.DEFAULT_GOAL_MINUTES,
@@ -79,8 +83,10 @@ class JournalViewModel(
 
     val state: StateFlow<JournalUiState> = combine(totals, monthData, goal, finished) { t, (m, breakdown), g, (done, pending) ->
         JournalUiState(
+            loaded = true,
             currentStreakDays = t.streak.currentStreakDays,
             longestStreakDays = t.streak.longestStreakDays,
+            streakQualifiedToday = t.streak.todayStreakQualified,
             allTime = t.allTime,
             goalMinutes = g,
             month = m,

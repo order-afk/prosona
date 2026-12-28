@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- German UI: informal "du". Short labels in fixed slots are pinned by the fit-budget tests. -->
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <!-- A.1 Common -->
     <string name="action_back">Zurück</string>
     <string name="action_close">Schließen</string>
@@ -11,7 +11,6 @@
     <string name="action_get_voices">Stimmen holen</string>
     <string name="action_back_to_library">Zurück zur Bibliothek</string>
     <string name="cd_settings">Einstellungen</string>
-    <string name="cd_voices">Stimmen</string>
     <string name="percent_value">%1$d %%</string>
     <string name="chapter_of">Kapitel %1$d von %2$d</string>
     <string name="chapter_number">Kapitel %1$d</string>
@@ -236,8 +235,8 @@
     <string name="goal_edit">Tagesziel ändern</string>
     <string name="cd_goal_less">Kürzeres Ziel</string>
     <string name="cd_goal_more">Längeres Ziel</string>
-    <string name="now_continue_listening">Weiterhören</string>
-    <string name="now_continue_reading">Weiterlesen</string>
+    <string name="action_listen">Anhören</string>
+    <string name="action_read">Lesen</string>
     <string name="now_left_chapter">Kapitel: noch %1$s</string>
     <string name="now_left_book">Buch: noch %1$s</string>
     <string name="now_today">Heute</string>
@@ -273,11 +272,9 @@
     <string name="shelf_error_duplicate">Ein Regal mit diesem Namen gibt es schon.</string>
     <string name="cd_rename_shelf">%1$s umbenennen</string>
     <string name="cd_delete_shelf">%1$s löschen</string>
-    <string name="journal_streak_current">Aktuelle Serie</string>
     <string name="journal_streak_longest">Längste Serie</string>
     <string name="journal_listening">Zuhören</string>
     <string name="journal_reading">Lesen</string>
-    <string name="journal_activity">Aktivität</string>
     <string name="journal_month_previous">Voriger Monat</string>
     <string name="journal_month_next">Nächster Monat</string>
     <string name="journal_day_none">Nicht gelesen</string>
@@ -307,9 +304,10 @@
         <item quantity="one">Heute: %1$d von %2$d Minute</item>
         <item quantity="other">Heute: %1$d von %2$d Minuten</item>
     </plurals>
-    <plurals name="streak_days">
-        <item quantity="one">%1$d-Tage-Serie</item>
-        <item quantity="other">%1$d-Tage-Serie</item>
+    <!-- v1.9.0: stands beside the number, which is drawn on its own, very large: lint asks for a %d here in vain. -->
+    <plurals name="streak_in_a_row" tools:ignore="ImpliedQuantity">
+        <item quantity="one">Tag in Folge</item>
+        <item quantity="other">Tage in Folge</item>
     </plurals>
     <plurals name="days_count">
         <item quantity="one">%1$d Tag</item>

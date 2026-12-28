@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- French UI: informal "tu", no-break space before high punctuation and %. Short labels in fixed slots are pinned by the fit-budget tests. -->
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <!-- A.1 Common -->
     <string name="action_back">Retour</string>
     <string name="action_close">Fermer</string>
@@ -11,7 +11,6 @@
     <string name="action_get_voices">Obtenir des voix</string>
     <string name="action_back_to_library">Retour à la bibliothèque</string>
     <string name="cd_settings">Réglages</string>
-    <string name="cd_voices">Voix</string>
     <string name="percent_value">%1$d %%</string>
     <string name="chapter_of">Chapitre %1$d sur %2$d</string>
     <string name="chapter_number">Chapitre %1$d</string>
@@ -236,8 +235,8 @@
     <string name="goal_edit">Modifier l’objectif du jour</string>
     <string name="cd_goal_less">Objectif plus court</string>
     <string name="cd_goal_more">Objectif plus long</string>
-    <string name="now_continue_listening">Reprendre l’écoute</string>
-    <string name="now_continue_reading">Reprendre la lecture</string>
+    <string name="action_listen">Écouter</string>
+    <string name="action_read">Lire</string>
     <string name="now_left_chapter">Chapitre : encore %1$s</string>
     <string name="now_left_book">Livre : encore %1$s</string>
     <string name="now_today">Aujourd’hui</string>
@@ -273,11 +272,9 @@
     <string name="shelf_error_duplicate">Une étagère porte déjà ce nom.</string>
     <string name="cd_rename_shelf">Renommer %1$s</string>
     <string name="cd_delete_shelf">Supprimer %1$s</string>
-    <string name="journal_streak_current">Série en cours</string>
     <string name="journal_streak_longest">Plus longue série</string>
     <string name="journal_listening">Écoute</string>
     <string name="journal_reading">Lecture</string>
-    <string name="journal_activity">Activité</string>
     <string name="journal_month_previous">Mois précédent</string>
     <string name="journal_month_next">Mois suivant</string>
     <string name="journal_day_none">Pas de lecture</string>
@@ -311,10 +308,11 @@
         <item quantity="many">Aujourd’hui : %1$d sur %2$d minutes</item>
         <item quantity="other">Aujourd’hui : %1$d sur %2$d minutes</item>
     </plurals>
-    <plurals name="streak_days">
-        <item quantity="one">Série de %1$d jour</item>
-        <item quantity="many">Série de %1$d jours</item>
-        <item quantity="other">Série de %1$d jours</item>
+    <!-- v1.9.0: stands beside the number, which is drawn on its own, very large: lint asks for a %d here in vain. -->
+    <plurals name="streak_in_a_row" tools:ignore="ImpliedQuantity">
+        <item quantity="one">jour d’affilée</item>
+        <item quantity="many">jours d’affilée</item>
+        <item quantity="other">jours d’affilée</item>
     </plurals>
     <plurals name="days_count">
         <item quantity="one">%1$d jour</item>

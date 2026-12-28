@@ -15,8 +15,11 @@ sealed interface Route {
     /** v1.1: the tabbed home (Now · Library · Journal); which tab is shown lives in MainActivity, not here. */
     data object Main : Route
 
-    /** [jump]: v1.2, open at that sentence instead of the saved place. */
-    data class Reader(val bookId: BookId, val jump: ReaderJump? = null) : Route
+    /**
+     * [jump]: v1.2, open at that sentence instead of the saved place. [listen]: v1.9.0, the Now tab's Listen button: open on
+     * the Listen stage and start the voice. It is not saved, so an app brought back from the dead does not start talking.
+     */
+    data class Reader(val bookId: BookId, val jump: ReaderJump? = null, val listen: Boolean = false) : Route
     data object Models : Route
     data object Settings : Route
     data object Licenses : Route

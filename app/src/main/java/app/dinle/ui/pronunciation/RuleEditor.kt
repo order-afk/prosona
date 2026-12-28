@@ -51,6 +51,7 @@ import app.dinle.ui.common.SectionTitle
 import app.dinle.ui.library.languageName
 import app.dinle.ui.settings.LanguageSheet
 import app.dinle.ui.settings.bookLanguageOptions
+import app.dinle.ui.theme.ButtonShape
 import app.dinle.ui.theme.CardShape
 
 /** Which scopes the editor offers. */
@@ -160,7 +161,7 @@ internal fun RuleEditor(
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             TextButton(onClick = onCancel) { Text(stringResource(R.string.action_cancel)) }
-            Button(onClick = { submit() }, enabled = !draft.saving) { Text(stringResource(R.string.action_save)) }
+            Button(shape = ButtonShape, onClick = { submit() }, enabled = !draft.saving) { Text(stringResource(R.string.action_save)) }
         }
     }
 }
@@ -300,6 +301,7 @@ private fun PreviewCard(draft: RuleDraftState, vm: RuleEditingViewModel, rules: 
                 }
             }
             OutlinedButton(
+                shape = ButtonShape,
                 onClick = { vm.listen(input, scope.language, replacer) },
                 enabled = availability == PreviewAvailability.READY && !speaking && input.isNotBlank(),
                 modifier = Modifier.padding(top = 12.dp),

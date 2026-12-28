@@ -1,91 +1,67 @@
 package app.dinle.ui.library
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.absoluteOffset
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import app.dinle.R
-import app.dinle.ui.common.COVER_SEEDS
-import app.dinle.ui.theme.CoverShape
-import app.dinle.ui.theme.Palette
-import app.dinle.ui.theme.bookColorsFor
+import app.dinle.ui.common.WholeWordText
+import app.dinle.ui.theme.ButtonShape
 
-/** No books at all: an invitation to import the first EPUB. */
+/** No books at all: an invitation to import the first one. */
 @Composable
 fun EmptyShelf(importing: Boolean, onAdd: () -> Unit) {
-    Box(Modifier.fillMaxWidth().padding(top = 48.dp), contentAlignment = Alignment.TopCenter) {
-        Column(Modifier.widthIn(max = 360.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            // Three plain books leaning on each other: decoration only.
-            val blocks = remember { COVER_SEEDS.take(3).map { bookColorsFor(it, Palette.LIGHT).flood } }
-            Box(Modifier.size(width = 120.dp, height = 84.dp).clearAndSetSemantics {}, contentAlignment = Alignment.Center) {
-                listOf(-6f to -24.dp, 0f to 0.dp, 6f to 24.dp).forEachIndexed { i, (angle, dx) ->
-                    Box(
-                        Modifier
-                            // Absolute: a mirrored offset under an unmirrored tilt would make them fall inwards.
-                            .absoluteOffset(x = dx)
-                            .size(width = 48.dp, height = 72.dp)
-                            .rotate(angle)
-                            .background(blocks[i], CoverShape),
-                    )
-                }
+    Column(Modifier.fillMaxWidth().padding(top = 40.dp)) {
+        WholeWordText(stringResource(R.string.library_empty_title), MaterialTheme.typography.headlineMedium)
+        Text(
+            stringResource(R.string.library_empty_body),
+            style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(top = 8.dp),
+        )
+        Button(
+            onClick = onAdd,
+            enabled = !importing,
+            shape = ButtonShape,
+            modifier = Modifier.fillMaxWidth().padding(top = 24.dp).heightIn(min = 56.dp),
+        ) {
+            if (importing) {
+                CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 2.dp)
+            } else {
+                Icon(painterResource(R.drawable.ic_add), contentDescription = null, modifier = Modifier.size(24.dp))
             }
-            Spacer(Modifier.height(24.dp))
-            Text(stringResource(R.string.library_empty_title), style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
+            Spacer(Modifier.width(8.dp))
             Text(
-                stringResource(R.string.library_empty_body),
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.padding(top = 8.dp),
+                stringResource(if (importing) R.string.library_adding else R.string.library_add_book),
+                style = MaterialTheme.typography.titleLarge,
+                modifier = Modifier.weight(1f, fill = false),
             )
-            Spacer(Modifier.height(24.dp))
-            Button(onClick = onAdd, enabled = !importing) {
-                if (importing) {
-                    CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
-                } else {
-                    Icon(painterResource(R.drawable.ic_add), contentDescription = null, modifier = Modifier.size(18.dp))
-                }
-                Spacer(Modifier.size(8.dp))
-                Text(stringResource(if (importing) R.string.library_adding else R.string.library_add_book))
-            }
         }
     }
 }
 
-/** Books exist, but the search and chips leave none. */
+/** Books exist, but the search and the tabs leave none. */
 @Composable
 fun NoResults(modifier: Modifier = Modifier) {
-    Column(
-        modifier.fillMaxWidth().padding(top = 48.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Text(stringResource(R.string.library_no_results), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
+    Column(modifier.fillMaxWidth().padding(top = 40.dp)) {
+        WholeWordText(stringResource(R.string.library_no_results), MaterialTheme.typography.headlineSmall)
         Text(
             stringResource(R.string.library_no_results_body),
-            style = MaterialTheme.typography.bodyMedium,
+            style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = TextAlign.Center,
             modifier = Modifier.padding(top = 4.dp),
         )
     }

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- docs/specs/ui-polish-v1.md Appendix A. Keys: screen prefix, snake_case. -->
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <!-- A.1 Common -->
     <string name="app_name" translatable="false">Prosona</string>
     <string name="action_back">Back</string>
@@ -12,7 +12,6 @@
     <string name="action_get_voices">Get voices</string>
     <string name="action_back_to_library">Back to library</string>
     <string name="cd_settings">Settings</string>
-    <string name="cd_voices">Voices</string>
     <string name="percent_value">%1$d%%</string>
     <string name="chapter_of">Chapter %1$d of %2$d</string>
     <string name="chapter_number">Chapter %1$d</string>
@@ -241,8 +240,8 @@
     <string name="goal_edit">Change daily goal</string>
     <string name="cd_goal_less">Shorter goal</string>
     <string name="cd_goal_more">Longer goal</string>
-    <string name="now_continue_listening">Continue listening</string>
-    <string name="now_continue_reading">Continue reading</string>
+    <string name="action_listen">Listen</string>
+    <string name="action_read">Read</string>
     <string name="now_left_chapter">Chapter: %1$s left</string>
     <string name="now_left_book">Book: %1$s left</string>
     <string name="now_today">Today</string>
@@ -278,11 +277,9 @@
     <string name="shelf_error_duplicate">A shelf with this name already exists.</string>
     <string name="cd_rename_shelf">Rename %1$s</string>
     <string name="cd_delete_shelf">Delete %1$s</string>
-    <string name="journal_streak_current">Current streak</string>
     <string name="journal_streak_longest">Longest streak</string>
     <string name="journal_listening">Listening</string>
     <string name="journal_reading">Reading</string>
-    <string name="journal_activity">Activity</string>
     <string name="journal_month_previous">Previous month</string>
     <string name="journal_month_next">Next month</string>
     <string name="journal_day_none">No reading</string>
@@ -315,9 +312,10 @@
         <item quantity="one">Today: %1$d of %2$d minute</item>
         <item quantity="other">Today: %1$d of %2$d minutes</item>
     </plurals>
-    <plurals name="streak_days">
-        <item quantity="one">%1$d-day streak</item>
-        <item quantity="other">%1$d-day streak</item>
+    <!-- v1.9.0: stands beside the number, which is drawn on its own, very large: lint asks for a %d here in vain. -->
+    <plurals name="streak_in_a_row" tools:ignore="ImpliedQuantity">
+        <item quantity="one">day in a row</item>
+        <item quantity="other">days in a row</item>
     </plurals>
     <plurals name="days_count">
         <item quantity="one">%1$d day</item>

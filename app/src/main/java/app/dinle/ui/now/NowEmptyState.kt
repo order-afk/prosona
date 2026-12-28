@@ -1,74 +1,53 @@
 package app.dinle.ui.now
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.absoluteOffset
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.rotate
-import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import app.dinle.R
-import app.dinle.ui.common.COVER_SEEDS
-import app.dinle.ui.theme.CoverShape
-import app.dinle.ui.theme.Palette
-import app.dinle.ui.theme.bookColorsFor
+import app.dinle.ui.common.FloodArea
+import app.dinle.ui.common.FloodButton
+import app.dinle.ui.common.WholeWordText
+import app.dinle.ui.common.screenMargin
+import app.dinle.ui.reader.LARGE_FONT_SCALE
+import app.dinle.ui.theme.LocalBookColors
 
-/** No books yet: an empty desk and one way forward, importing an EPUB. */
+/** No books yet: an empty desk and one way forward, importing a book. */
 @Composable
 fun NowEmptyState(importing: Boolean, onImport: () -> Unit) {
-    Box(Modifier.fillMaxWidth().padding(top = 48.dp), contentAlignment = Alignment.TopCenter) {
-        Column(Modifier.widthIn(max = 360.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            // Three plain books leaning on each other: decoration only.
-            val blocks = remember { COVER_SEEDS.take(3).map { bookColorsFor(it, Palette.LIGHT).flood } }
-            Box(Modifier.size(width = 120.dp, height = 84.dp).clearAndSetSemantics {}, contentAlignment = Alignment.Center) {
-                listOf(-6f to -24.dp, 0f to 0.dp, 6f to 24.dp).forEachIndexed { i, (angle, dx) ->
-                    Box(
-                        Modifier
-                            // Absolute: a mirrored offset under an unmirrored tilt would make them fall inwards.
-                            .absoluteOffset(x = dx)
-                            .size(width = 48.dp, height = 72.dp)
-                            .rotate(angle)
-                            .background(blocks[i], CoverShape),
-                    )
-                }
-            }
-            Spacer(Modifier.height(24.dp))
-            Text(stringResource(R.string.now_empty_title), style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
-            Text(
-                stringResource(R.string.now_empty_body),
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.padding(top = 8.dp),
-            )
-            Spacer(Modifier.height(24.dp))
-            Button(onClick = onImport, enabled = !importing) {
-                if (importing) {
-                    CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
-                } else {
-                    Icon(painterResource(R.drawable.ic_add), contentDescription = null, modifier = Modifier.size(18.dp))
-                }
-                Spacer(Modifier.size(8.dp))
-                Text(stringResource(if (importing) R.string.library_adding else R.string.now_import))
-            }
-        }
+    val margin = screenMargin()
+    val density = LocalDensity.current
+    val tall = with(density) { LocalWindowInfo.current.containerSize.height.toDp() } >= 640.dp
+    val large = density.fontScale >= LARGE_FONT_SCALE
+    FloodArea {
+        Spacer(Modifier.height(if (tall && !large) 112.dp else 24.dp))
+        WholeWordText(
+            stringResource(R.string.now_empty_title),
+            MaterialTheme.typography.headlineMedium.let { if (large) it else it.copy(fontSize = 36.sp, lineHeight = 42.sp) },
+            Modifier.padding(horizontal = margin),
+        )
+        Text(
+            stringResource(R.string.now_empty_body),
+            style = MaterialTheme.typography.bodyLarge,
+            color = LocalBookColors.current.onFloodSecondary,
+            modifier = Modifier.padding(start = margin, end = margin, top = 8.dp),
+        )
+        FloodButton(
+            stringResource(if (importing) R.string.library_adding else R.string.now_import),
+            filled = true,
+            onClick = onImport,
+            modifier = Modifier.fillMaxWidth().padding(start = margin, end = margin, top = 24.dp, bottom = 24.dp),
+            icon = R.drawable.ic_add,
+            busy = importing,
+        )
     }
 }
