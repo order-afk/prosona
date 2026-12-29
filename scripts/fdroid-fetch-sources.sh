@@ -142,7 +142,17 @@ for dep in "${ORT_DEPS[@]}"; do
 done
 rm -rf "$DL"
 
-# ---- 4. Strip anything `fdroid scanner` treats as a binary --------------------------------------------------------
+# ---- 4. Drop what our build never uses -----------------------------------------------------------------------------
+# Examples and bindings for other platforms carry npm, Cargo, pub and Gradle files that `fdroid scanner` reports. These are
+# the removals that passed F-Droid's own pipeline as recipe lines; here they also hold for versions F-Droid adds by itself.
+log "Removing examples and bindings of other platforms"
+rm -rf "$SRC"/onnxruntime/{java,js,rust,samples}
+find "$SRC/onnxruntime" -name '*.onnx' -delete
+rm -rf "$SRC"/sherpa-onnx/{flutter*,dart-api-examples,nodejs*,react-examples,tauri-examples,.github}
+rm -rf "$SRC"/sherpa-onnx/scripts/{node-addon-api,nodejs} "$SRC"/sherpa-onnx/sherpa-onnx/rust "$SRC"/sherpa-onnx/android/*WearOs
+rm -rf "$SRC"/piper-phonemize/{flutter*,dart-api-examples,nodejs*,.github} "$SRC"/piper-phonemize/scripts/{npm,node-addon-api}
+
+# ---- 5. Strip anything `fdroid scanner` treats as a binary --------------------------------------------------------
 # Same rules as fdroidserver's scanner.scan_source() (flagged extensions; extension-less files whose first KiB is not
 # text), applied by deletion. Upstream test data, gradle wrappers and demo apps are never used by our build.
 log "Stripping prebuilt binaries from $SRC"
@@ -176,7 +186,7 @@ if len(removed) > 60:
 print(f"  {len(removed)} file(s) removed")
 PY
 
-# ---- 5. Self-check -------------------------------------------------------------------------------------------------
+# ---- 6. Self-check -------------------------------------------------------------------------------------------------
 left=$(find "$ROOT/app/libs" "$SRC" -name .git -prune -o -type f \( -name '*.aar' -o -name '*.so' -o -name '*.so.*' \
   -o -name '*.jar' -o -name '*.a' -o -name '*.zip' -o -name '*.gz' \) -print)
 [ -z "$left" ] || die "binaries still present:\n$left"

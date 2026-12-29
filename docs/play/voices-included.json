@@ -1,0 +1,106 @@
+{
+  "ar": {
+    "sentence": "الأصوات تأتي مع التطبيق، فيقرأ لك Prosona بصوت مسموع من البداية ويميّز كل جملة أثناء قراءتها.",
+    "bullet": "- أصوات عصبية جاهزة دون اتصال: يعمل Supertonic 3 (عشرة أصوات تقرأ 22 لغة) وصوتا Piper بالإنجليزية على جهازك مباشرة عبر sherpa-onnx. لا تنزيل إضافي ولا حاجة إلى الإنترنت."
+  },
+  "bn-BD": {
+    "sentence": "কণ্ঠগুলো অ্যাপের সঙ্গেই আসে, তাই Prosona শুরু থেকেই বই পড়ে শোনায় আর যে বাক্যটি পড়ছে তা রং দিয়ে দেখায়।",
+    "bullet": "- অফলাইন নিউরাল কণ্ঠ সঙ্গেই আছে: Supertonic 3 (দশটি কণ্ঠ, যেগুলো 22টি ভাষা পড়ে) আর Piper-এর দুটি ইংরেজি কণ্ঠ sherpa-onnx দিয়ে সরাসরি আপনার ফোনে চলে। আলাদা কিছু ডাউনলোড করতে হয় না, ইন্টারনেটও লাগে না। বাংলা বই খোলে ও পড়া যায়, তবে বাংলা কণ্ঠ এখনো নেই।"
+  },
+  "cs-CZ": {
+    "sentence": "Hlasy jsou součástí aplikace, takže Prosona umí číst nahlas hned od začátku a přitom zvýrazňuje větu po větě.",
+    "bullet": "- Neuronové hlasy offline už v aplikaci: Supertonic 3 (deset hlasů, které čtou 22 jazyků) a dva anglické hlasy Piper běží přímo v tvém zařízení přes sherpa-onnx. Nic dalšího nestahuješ a internet není potřeba."
+  },
+  "da-DK": {
+    "sentence": "Stemmerne følger med appen, så Prosona kan læse højt med det samme og markere sætning for sætning.",
+    "bullet": "- Neurale stemmer offline følger med: Supertonic 3 (ti stemmer, der læser 22 sprog) og to engelske Piper-stemmer kører lokalt på din enhed via sherpa-onnx. Ingen ekstra download og intet internet."
+  },
+  "de-DE": {
+    "sentence": "Die Stimmen sind schon dabei: Prosona liest von Anfang an vor und hebt dabei Satz für Satz hervor.",
+    "bullet": "- Neuronale Stimmen offline, schon enthalten: Supertonic 3 (zehn Stimmen, die 22 Sprachen lesen) und zwei englische Piper-Stimmen laufen über sherpa-onnx direkt auf deinem Gerät. Kein weiterer Download, kein Internet."
+  },
+  "en-US": {
+    "sentence": "The voices come with the app, so Prosona can read aloud from the start, highlighting each sentence as it goes.",
+    "bullet": "- Offline neural voices included: Supertonic 3 (ten voices that read 22 languages) and two English Piper voices run on your device via sherpa-onnx. Nothing more to download and no internet needed."
+  },
+  "es-ES": {
+    "sentence": "Las voces vienen con la app, así que Prosona puede leer en voz alta desde el principio y resaltar cada frase a la vez que suena.",
+    "bullet": "- Voces neuronales sin conexión incluidas: Supertonic 3 (diez voces que leen 22 idiomas) y dos voces Piper en inglés funcionan en tu propio dispositivo con sherpa-onnx. No hay que descargar nada más ni hace falta internet."
+  },
+  "fi-FI": {
+    "sentence": "Äänet tulevat sovelluksen mukana, joten Prosona voi lukea ääneen heti alusta ja korostaa tekstiä lause lauseelta.",
+    "bullet": "- Neuroverkkoäänet ilman verkkoa valmiina mukana: Supertonic 3 (kymmenen ääntä, jotka lukevat 22 kieltä) ja kaksi englanninkielistä Piper-ääntä toimivat omalla laitteellasi sherpa-onnxin avulla. Muuta ladattavaa ei ole, eikä internetiä tarvita."
+  },
+  "fr-FR": {
+    "sentence": "Les voix sont fournies avec l’appli : Prosona peut lire à voix haute dès le début, en surlignant chaque phrase au fil de la lecture.",
+    "bullet": "- Voix neuronales hors ligne incluses : Supertonic 3 (dix voix qui lisent 22 langues) et deux voix Piper en anglais tournent sur ton appareil avec sherpa-onnx. Rien d’autre à télécharger, pas besoin d’internet."
+  },
+  "hi-IN": {
+    "sentence": "आवाज़ें ऐप के साथ ही आती हैं, इसलिए Prosona शुरू से ही किताब पढ़कर सुनाता है और साथ-साथ हर वाक्य को हाइलाइट करता चलता है।",
+    "bullet": "- ऑफ़लाइन न्यूरल आवाज़ें साथ में: Supertonic 3 (दस आवाज़ें, जो 22 भाषाएँ पढ़ती हैं) और Piper की दो अंग्रेज़ी आवाज़ें sherpa-onnx के ज़रिए सीधे आपके फ़ोन पर चलती हैं। अलग से कुछ डाउनलोड नहीं करना, इंटरनेट भी नहीं चाहिए।"
+  },
+  "hr": {
+    "sentence": "Glasovi dolaze s aplikacijom, pa Prosona može čitati naglas od samog početka i pritom isticati svaku rečenicu.",
+    "bullet": "- Neuronski glasovi bez interneta već su uključeni: Supertonic 3 (deset glasova koji čitaju 22 jezika, među njima i hrvatski) i dva engleska glasa Piper rade na tvom uređaju putem sherpa-onnx. Ne treba ništa dodatno preuzimati ni internet."
+  },
+  "hu-HU": {
+    "sentence": "A hangok az alkalmazással együtt érkeznek, így a Prosona az elejétől fel tud olvasni, és mondatonként kiemeli a szöveget.",
+    "bullet": "- Offline neurális hangok, már benne: a Supertonic 3 (tíz hang, amely 22 nyelven olvas) és két angol Piper-hang helyben, az eszközödön fut a sherpa-onnx segítségével. Nincs további letöltés, és internet sem kell."
+  },
+  "id": {
+    "sentence": "Suara sudah disertakan dalam aplikasi, jadi Prosona dapat langsung membacakan sambil menyorot kalimat demi kalimat.",
+    "bullet": "- Suara neural offline sudah disertakan: Supertonic 3 (sepuluh suara yang membaca 22 bahasa) dan dua suara Piper berbahasa Inggris berjalan langsung di perangkatmu lewat sherpa-onnx. Tidak perlu unduhan tambahan maupun internet."
+  },
+  "it-IT": {
+    "sentence": "Le voci sono già nell’app: Prosona può leggere ad alta voce fin dall’inizio, evidenziando ogni frase mentre la senti.",
+    "bullet": "- Voci neurali offline incluse: Supertonic 3 (dieci voci che leggono 22 lingue) e due voci Piper in inglese funzionano direttamente sul tuo dispositivo tramite sherpa-onnx. Niente altro da scaricare e nessuna connessione a internet."
+  },
+  "ne-NP": {
+    "sentence": "आवाज एपसँगै आउँछ, त्यसैले Prosona ले सुरुदेखि नै किताब पढेर सुनाउँछ र पढिँदै गरेको वाक्य रङले देखाउँछ।",
+    "bullet": "- अफलाइन न्युरल आवाज सँगै छन्: Supertonic 3 (दस आवाज, जसले 22 भाषा पढ्छन्) र Piper का दुई अङ्ग्रेजी आवाज sherpa-onnx मार्फत तपाईंको फोनमै चल्छन्। अरू केही डाउनलोड गर्नु पर्दैन, इन्टरनेट पनि चाहिँदैन। नेपाली किताब खुल्छ र पढ्न सकिन्छ, तर नेपाली आवाज अझै छैन।"
+  },
+  "nl-NL": {
+    "sentence": "De stemmen zitten al in de app, dus Prosona kan meteen voorlezen en de tekst zin voor zin meemarkeren.",
+    "bullet": "- Neurale stemmen, offline en inbegrepen: Supertonic 3 (tien stemmen die 22 talen lezen) en twee Engelse Piper-stemmen draaien via sherpa-onnx op je eigen toestel. Je hoeft niets extra te downloaden en hebt geen internet nodig."
+  },
+  "pl-PL": {
+    "sentence": "Głosy są już w aplikacji, więc Prosona może od razu czytać na głos, podświetlając kolejne zdania.",
+    "bullet": "- Neuronowe głosy offline w zestawie: Supertonic 3 (dziesięć głosów, które czytają w 22 językach) i dwa angielskie głosy Piper działają na twoim urządzeniu przez sherpa-onnx. Nic więcej nie trzeba pobierać i internet nie jest potrzebny."
+  },
+  "pt-BR": {
+    "sentence": "As vozes já vêm no app, então o Prosona pode ler em voz alta desde o início, destacando cada frase em sincronia.",
+    "bullet": "- Vozes neurais offline incluídas: o Supertonic 3 (dez vozes que leem 22 idiomas) e duas vozes Piper em inglês rodam no seu próprio aparelho com sherpa-onnx. Não é preciso baixar mais nada nem ter internet."
+  },
+  "ro": {
+    "sentence": "Vocile vin odată cu aplicația, așa că Prosona poate citi cu voce tare de la început, evidențiind fiecare propoziție.",
+    "bullet": "- Voci neurale offline incluse: Supertonic 3 (zece voci care citesc în 22 de limbi) și două voci Piper în engleză rulează pe dispozitivul tău prin sherpa-onnx. Nu mai ai nimic de descărcat și nu ai nevoie de internet."
+  },
+  "ru-RU": {
+    "sentence": "Голоса уже есть в приложении, поэтому Prosona читает вслух с самого начала и подсвечивает предложение за предложением.",
+    "bullet": "- Нейронные голоса офлайн уже внутри: Supertonic 3 (десять голосов, которые читают на 22 языках) и два английских голоса Piper работают прямо на устройстве через sherpa-onnx. Ничего больше скачивать не нужно, интернет не требуется."
+  },
+  "sv-SE": {
+    "sentence": "Rösterna följer med appen, så Prosona kan läsa högt från början och markera mening för mening.",
+    "bullet": "- Neurala röster offline ingår: Supertonic 3 (tio röster som läser 22 språk) och två engelska Piper-röster körs lokalt på enheten via sherpa-onnx. Inget mer att ladda ner och inget internet behövs."
+  },
+  "sw": {
+    "sentence": "Sauti huja pamoja na programu, kwa hiyo Prosona inaweza kukusomea tangu mwanzo huku ikionyesha kwa rangi sentensi inayosomwa.",
+    "bullet": "- Sauti za neva bila mtandao zimo tayari: Supertonic 3 (sauti kumi zinazosoma lugha 22) na sauti mbili za Kiingereza za Piper hufanya kazi moja kwa moja kwenye simu yako kupitia sherpa-onnx. Hakuna cha ziada cha kupakua wala haja ya intaneti. Vitabu vya Kiswahili hufunguka na kusomeka, lakini bado hakuna sauti ya Kiswahili."
+  },
+  "tr-TR": {
+    "sentence": "Sesler uygulamayla birlikte gelir: Prosona ilk açılıştan itibaren sesli okur ve okuduğu cümleyi vurgular.",
+    "bullet": "- Çevrimdışı nöral sesler içinde: Supertonic 3 (22 dil okuyan on ses) ve iki İngilizce Piper sesi, sherpa-onnx üzerinden doğrudan cihazınızda çalışır. Ayrıca bir şey indirmeniz ya da internete bağlanmanız gerekmez."
+  },
+  "uk": {
+    "sentence": "Голоси вже є в застосунку, тож Prosona читає вголос від самого початку й підсвічує речення за реченням.",
+    "bullet": "- Нейронні голоси офлайн уже всередині: Supertonic 3 (десять голосів, які читають 22 мовами) і два англійські голоси Piper працюють просто на пристрої через sherpa-onnx. Більше нічого завантажувати не треба, інтернет не потрібен."
+  },
+  "ur": {
+    "sentence": "آوازیں ایپ کے ساتھ ہی آتی ہیں، اس لیے Prosona شروع سے کتاب پڑھ کر سناتا ہے اور جو جملہ پڑھا جا رہا ہو اسے رنگ سے دکھاتا ہے۔",
+    "bullet": "- آف لائن نیورل آوازیں ساتھ ہیں: Supertonic 3 (دس آوازیں جو 22 زبانیں پڑھتی ہیں) اور Piper کی دو انگریزی آوازیں sherpa-onnx کے ذریعے براہِ راست آپ کے فون پر چلتی ہیں۔ الگ سے کچھ ڈاؤن لوڈ نہیں کرنا، انٹرنیٹ بھی نہیں چاہیے۔ اردو کتابیں کھلتی اور پڑھی جا سکتی ہیں، مگر اردو آواز ابھی نہیں ہے۔"
+  },
+  "vi": {
+    "sentence": "Giọng đọc có sẵn trong ứng dụng, nên Prosona đọc thành tiếng được ngay từ đầu và tô sáng từng câu.",
+    "bullet": "- Có sẵn giọng đọc AI ngoại tuyến: Supertonic 3 (mười giọng đọc được 22 ngôn ngữ) và hai giọng Piper tiếng Anh chạy ngay trên máy qua sherpa-onnx. Không phải tải thêm gì và không cần internet."
+  }
+}

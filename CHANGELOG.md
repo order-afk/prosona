@@ -9,6 +9,13 @@ This file starts with v1.8.0. Earlier notes are in [`docs/releases`](docs/releas
 
 ## [Unreleased]
 
+## [1.9.1] - 2026-12-29
+
+### Changed
+
+- A new app icon: an open book with text on one page and a sound wave on the other. The themed icon, the notification and the
+  store pictures match.
+
 ## [1.9.0] - 2026-12-29
 
 ### Added
@@ -129,6 +136,7 @@ This file starts with v1.8.0. Earlier notes are in [`docs/releases`](docs/releas
 - Vulnerable build-time libraries (among them BouncyCastle, Guava and jose4j) are raised to fixed versions. They are not
   part of the app.
 
+[1.9.1]: https://github.com/order-afk/Prosona/compare/v1.9.0...v1.9.1
 [1.9.0]: https://github.com/order-afk/Prosona/compare/v1.8.1...v1.9.0
 [1.8.1]: https://github.com/order-afk/Prosona/compare/v1.8.0...v1.8.1
 [1.8.0]: https://github.com/order-afk/Prosona/compare/v1.7.1...v1.8.0

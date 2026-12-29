@@ -12,22 +12,25 @@ RepoType: git
 Repo: https://github.com/order-afk/Prosona.git
 
 Builds:
-  - versionName: 1.5.5
-    versionCode: 12
-    commit: v1.5.5
+  - versionName: 1.9.1
+    versionCode: 21
+    commit: v1.9.1
     subdir: app
     sudo:
       - apt-get update
-      - apt-get install -y --no-install-recommends build-essential cmake ninja-build patch python3 git curl
+      - apt-get install -y --no-install-recommends build-essential cmake ninja-build
+        patch python3 git curl
     gradle:
       - yes
-    prebuild:
-      - ../scripts/fdroid-fetch-sources.sh
-    build:
-      - ../scripts/fdroid-build-libs.sh
+    prebuild: ../scripts/fdroid-fetch-sources.sh
+    scanignore:
+      - third_party_src/ort-deps-mirror/github.com/google/re2/archive/refs/tags/2024-07-02.zip
+      - third_party_src/ort-deps-mirror/github.com/google/flatbuffers/archive/refs/tags/v23.5.26.zip
+      - third_party_src/ort-deps-mirror/github.com/protocolbuffers/protobuf/archive/refs/tags/v21.12.zip
+    build: ../scripts/fdroid-build-libs.sh
     ndk: r28c
 
 AutoUpdateMode: Version
-UpdateCheckMode: Tags
-CurrentVersion: 1.5.5
-CurrentVersionCode: 12
+UpdateCheckMode: Tags ^v[0-9.]+$
+CurrentVersion: 1.9.1
+CurrentVersionCode: 21

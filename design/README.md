@@ -1,7 +1,7 @@
 # Brand studies
 
 Open [`brand-preview.html`](brand-preview.html) in a browser. It needs no server and no network. It shows the
-earlier icon, three concepts for a new one and two layouts for the Google Play feature graphic.
+earlier icon, four concepts for a new one and two layouts for the Google Play feature graphic.
 
 **Locked: concept D and layout 2 (halftone).** The app icon and `docs/assets/logo.svg` use concept D; store images use both. Concepts A, B and C and layout 1 stay only as a record.
 
@@ -45,9 +45,9 @@ The colours are in the app's Paper and Night palettes (`Color.kt`):
 
 | Colour | Paper (light) | Night (dark) |
 |---|---|---|
-| Parchment `#E9E0CF` | raised containers, text on dark | text, inverse surface |
-| Charcoal `#292521` | text, inverse surface | raised containers, text on the accent |
-| Terracotta `#CF5F33` | deepened to `#9D4725` | lightened to `#E3845F` |
+| Parchment `#E9E0CF` (icon `#F2E9D8`) | raised containers, text on dark | text, inverse surface |
+| Charcoal `#292521` (icon `#231F1B`) | text, inverse surface | raised containers, text on the accent |
+| Terracotta `#CF5F33` (icon `#D46134`) | deepened to `#9D4725` | lightened to `#E3845F` |
 
 Terracotta itself is 3.0:1 on parchment and 3.9:1 on charcoal, under the 4.5:1 that text needs. It stays as it is only in
 the artwork. Sepia and AMOLED keep their own colours.
