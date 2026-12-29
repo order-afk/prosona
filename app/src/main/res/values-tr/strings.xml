@@ -685,4 +685,9 @@
     <string name="easy_empty_title">Henüz kitabınız yok</string>
     <string name="easy_slower">Yavaşlat</string>
     <string name="easy_faster">Hızlandır</string>
+    <!-- v1.9.0 spec §7: the first launch. -->
+    <string name="start_title">Ekran nasıl olsun?</string>
+    <string name="start_later">Sonra Ayarlar’dan değiştirebilirsiniz.</string>
+    <string name="start_easy">Büyük düğmeler, az yazı</string>
+    <string name="start_full">Bütün araçlar ekranda</string>
 </resources>

@@ -1,7 +1,7 @@
 # Prosona v1.9.0: Cover Colour and Easy View
 
 **Target version:** `v1.9.0`. The release waits for this work (Emir, 2026-12-28).
-**Status:** the look is approved by Emir (2026-12-28); phases 1 to 5 of §9 are built.
+**Status:** the look is approved by Emir (2026-12-28); all six phases of §9 are built.
 **Scope:** a new look for every main screen, in which the screen takes its colour from the open book's cover, and an
 optional second layout, Easy view, with very large buttons and little text.
 
@@ -300,6 +300,28 @@ choice retired in v1.7.1.
   description.
 - Then Now with no book: "Add a book" as the one large action.
 
+### 7.1 What the first launch settled while it was built
+
+- **Whether to ask is decided once, when the app starts** (`openingView`). Removing the last book in the middle of a session
+  asks nothing. The question and the answer are one flow, so nobody who picks Easy sees Full view for a moment first.
+- **The answers look alike.** Both take one size of word and picture, measured from the longer one, and split the height
+  evenly. The picture shrinks first. Where a word would not fit beside it (200% on a phone) both go without.
+- With large text the question itself gets smaller, down to two lines, so that both answers and the language stay on the
+  screen. On the smallest phones at 200% it scrolls.
+- **On its side** the question and the language share the first column and the answers stand beside it. That column is one
+  traversal group: TalkBack reads the language before the answers, not after them.
+- The language row names the language on the screen in its own words ("Türkçe"), not "System default", which would tell a
+  newcomer nothing. On a phone in a language without a translation it says English.
+- The small pictures mirror in a right-to-left UI, except the play triangle.
+
+### 7.2 Pictures for the READMEs and the stores
+
+- `StoreScreenshotsTest` draws the captures with the app itself, in English and Turkish, and `scripts/frame-screenshots.py`
+  frames them. A redesign no longer needs an evening with a phone and adb. They show no status bar and no real voice; the
+  guide in `docs/screenshots/README.md` says so.
+- Store pictures are flat pages in the colours of the captures, with captions in the interface font, instead of the cream
+  and brown ones. The icon, the feature graphic and the badges keep the brand's colours *(call)*.
+
 ## 8. Settings and backup
 
 | Preference | Values | Default | Backup |
@@ -335,6 +357,7 @@ Each phase is one PR that leaves `main` usable.
 - Backup: a v1.8.1 file restores unchanged; a new file restores both choices.
 - `EasyScreensTest`: every Easy screen from 320 × 568 to 412 × 915 and on its side, at 100% and 200%; every button at
   least 56 dp and on the screen, the main one the largest. `EasyViewTest`: what the buttons do, in the real app.
+- `OpeningViewTest` and `FirstLaunchTest`: who is asked, that nobody is asked twice, and that Back leaves the app.
 - **NEEDS-DEVICE:** TalkBack through first launch, Now, Listen and Sync in Easy view; 200% font; Paper in sunlight and
   Night in the dark; the Poco X7 Pro.
 - **NEEDS-PEOPLE:** at least two or three people who read little, are old or have low vision start a book in Easy view

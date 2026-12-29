@@ -120,7 +120,7 @@ android {
                 test.filter.includeTestsMatching("app.dinle.qa.*")
                 test.maxHeapSize = "3g"
                 test.systemProperty("releaseQa.out", releaseQaDir.get().asFile.path)
-                listOf("releaseQa.probes", "releaseQa.langs").forEach { key ->
+                listOf("releaseQa.probes", "releaseQa.langs", "releaseQa.shots").forEach { key ->
                     providers.gradleProperty(key).orNull?.let { test.systemProperty(key, it) }
                 }
                 test.outputs.upToDateWhen { false }

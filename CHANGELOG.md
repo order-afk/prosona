@@ -9,6 +9,8 @@ This file starts with v1.8.0. Earlier notes are in [`docs/releases`](docs/releas
 
 ## [Unreleased]
 
+## [1.9.0] - 2026-12-29
+
 ### Added
 
 - The app takes its color from the cover of the open book. Settings → Color goes back to one fixed color; anyone who had
@@ -23,7 +25,13 @@ This file starts with v1.8.0. Earlier notes are in [`docs/releases`](docs/releas
 - Easy view: large buttons and few words, for anyone who reads little, sees poorly or has a small phone. The colored area is
   the one to press. It has screens of its own for Now, Library, Journal, Listen, Sync and Read, with a text size of its own.
   Settings → Screen layout turns it on and off, and the book, the place and the voice carry on.
+- The first launch asks how the screen should look, Easy or Full, once and only while there are no books. The app's language
+  can be changed on the same screen.
 - Backups keep the screen layout and Easy view's text size.
+- Import several books at once: pick any number of EPUB and PDF files. A bar shows how far it is and can stop it, and a
+  summary lists what was added, what was there already and what could not be read.
+- Link a book folder and tap Sync to add its new books, subfolders included. Sync only adds: a file that leaves the folder
+  never takes a book, position, bookmark or quote with it. A book you removed stays away until you import it yourself.
 
 ### Changed
 
@@ -39,6 +47,10 @@ This file starts with v1.8.0. Earlier notes are in [`docs/releases`](docs/releas
 - The interface is set in Hanken Grotesk. Russian, Ukrainian, Hindi and Arabic use the phone's own font.
 - The Library's title stands where Now's and Journal's do, instead of sliding up as you scroll.
 - The blue, green and red accents have names of their own in every language: Indigo, Pine and Claret in English.
+- The reader is full screen: in Read and Sync the text fills the display, and a tap shows or hides the controls together
+  with the clock and battery. The text never moves when they do.
+- In Sync with scrolling, a tap no longer selects a sentence. Long-press it for "Listen from here", bookmarks and quotes.
+- With automatic brightness on, the reader's slider shows the phone's own level, and it follows Android's brightness curve.
 
 ### Fixed
 
@@ -49,25 +61,6 @@ This file starts with v1.8.0. Earlier notes are in [`docs/releases`](docs/releas
 - Words no longer break in the middle at large text sizes in color names, the Journal and the import bar.
 - Listen on narrow phones (360 dp): the next-sentence button was cut off and Play was squeezed beside the cover. The cover
   now stands above the controls, and makes itself smaller so that every control fits.
-
-## [1.9.0] - 2026-12-28
-
-### Added
-
-- Import several books at once: pick any number of EPUB and PDF files. A bar shows how far it is and can stop it, and a
-  summary lists what was added, what was there already and what could not be read.
-- Link a book folder and tap Sync to add its new books, subfolders included. Sync only adds: a file that leaves the folder
-  never takes a book, position, bookmark or quote with it. A book you removed stays away until you import it yourself.
-
-### Changed
-
-- The reader is full screen: in Read and Sync the text fills the display, and a tap shows or hides the controls together
-  with the clock and battery. The text never moves when they do.
-- In Sync with scrolling, a tap no longer selects a sentence. Long-press it for "Listen from here", bookmarks and quotes.
-- With automatic brightness on, the reader's slider shows the phone's own level, and it follows Android's brightness curve.
-
-### Fixed
-
 - In landscape at large text sizes, the Sync controls no longer leave the text almost no room.
 - The brightness slider no longer jumps back under the finger, and phones that keep an app's brightness after it closes
   (HyperOS 4) get their own level back when you leave a book.

@@ -677,4 +677,9 @@
     <string name="easy_empty_title">Sinulla ei ole vielä kirjoja</string>
     <string name="easy_slower">Hitaammin</string>
     <string name="easy_faster">Nopeammin</string>
+    <!-- v1.9.0 spec §7: the first launch. -->
+    <string name="start_title">Millaisen näytön haluat?</string>
+    <string name="start_later">Voit vaihtaa sen myöhemmin asetuksissa.</string>
+    <string name="start_easy">Isot painikkeet, vähän tekstiä</string>
+    <string name="start_full">Kaikki työkalut näytöllä</string>
 </resources>

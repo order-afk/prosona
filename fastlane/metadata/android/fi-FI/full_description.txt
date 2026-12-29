@@ -5,6 +5,7 @@ Tuo omat EPUB-tiedostosi ja tekstipohjaiset PDF-tiedostosi (Prosonassa ei ole va
 Versioon 1.5.3 asti Prosonan nimi oli Dinle. Dinlellä tehdyt varmuuskopiot (.dinle.json, .dinle.zip) palautuvat Prosonaan sellaisinaan.
 
 Tärkeimmät ominaisuudet:
+- Helppo näkymä: hyvin isot painikkeet ja vähän tekstiä niille, jotka lukevat vähän, näkevät huonosti tai käyttävät pientä puhelinta. Valitaan ensimmäisellä käynnistyksellä tai asetuksissa.
 - Miellyttävä lukeminen: vaihda vaakasuuntaisten sivujen ja pystysuuntaisen vierityksen välillä, valitse 14 mukana tulevasta fontista tai tuo omia .ttf/.otf-fontteja, säädä kirkkautta lukunäkymässä ilman järjestelmäasetusten lupia ja valitse teemaksi Paperi, Seepia, Yö tai AMOLED-musta.
 - Valinnainen neuroverkkopuhesynteesi ilman verkkoa: Supertonic 3 toimii omalla laitteellasi sherpa-onnxin avulla: kymmenen ääntä, jotka lukevat 22 kieltä. Valinnainen Piper-ääni voi hetkeksi ottaa vuoron, kun puhelin on lämmin. Internetiä ei tarvita sen jälkeen, kun olet tuonut äänimallit.
 - Moniääninen roolijako ilman verkkoa: kun Prosona tunnistaa puhujat (etenkin näytelmissä), valitset itse kunkin hahmon äänen. Automaattinen äänten jako ei ole vielä käytössä suomenkielisissä kirjoissa.

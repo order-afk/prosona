@@ -5,6 +5,7 @@ Traga seus próprios arquivos EPUB e PDF com texto (o Prosona não inclui livros
 O Prosona se chamava Dinle até a versão 1.5.3. Backups feitos com o Dinle (.dinle.json, .dinle.zip) são restaurados no Prosona como estão.
 
 Principais recursos:
+- Tela Fácil: botões muito grandes e pouco texto, para quem lê pouco, enxerga mal ou tem um celular pequeno. Escolha na primeira abertura ou em Configurações.
 - Leitura confortável: alterne entre páginas horizontais e rolagem vertical, escolha entre 14 fontes incluídas ou importe as suas (.ttf/.otf), ajuste o brilho no leitor sem permissões de configurações do sistema e escolha os temas Papel, Sépia, Noite ou Preto AMOLED.
 - Voz neural offline opcional: execute o Supertonic 3 no seu próprio aparelho com sherpa-onnx: dez vozes que leem 22 idiomas. Uma voz Piper opcional pode assumir por um tempo quando o celular esquenta. Não é preciso internet depois de importar os modelos de voz.
 - Elenco de vozes offline: quando o Prosona identifica quem fala (principalmente em peças), você escolhe a voz de cada personagem. A atribuição automática de vozes ainda não está disponível para livros em português.

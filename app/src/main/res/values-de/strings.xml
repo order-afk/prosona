@@ -678,4 +678,9 @@
     <string name="easy_empty_title">Du hast noch keine Bücher</string>
     <string name="easy_slower">Langsamer</string>
     <string name="easy_faster">Schneller</string>
+    <!-- v1.9.0 spec §7: the first launch. -->
+    <string name="start_title">Wie soll der Bildschirm aussehen?</string>
+    <string name="start_later">Du kannst das später in den Einstellungen ändern.</string>
+    <string name="start_easy">Große Tasten, wenig Text</string>
+    <string name="start_full">Alle Werkzeuge auf dem Bildschirm</string>
 </resources>

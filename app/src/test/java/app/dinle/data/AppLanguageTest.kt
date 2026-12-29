@@ -71,4 +71,13 @@ class AppLanguageTest {
     @Test fun everyLanguageRoundTripsThroughItsTag() {
         AppLanguage.entries.forEach { assertEquals(it, AppLanguage.fromLanguageTags(it.tag)) }
     }
+
+    /** What the first launch names as the app's language, before anyone picked one. */
+    @Test fun theLanguageShownIsThePhonesFirstOneWithATranslation() {
+        assertEquals(AppLanguage.TR, AppLanguage.shownFor("tr-TR,en-US"))
+        assertEquals(AppLanguage.HI, AppLanguage.shownFor("ne-NP,hi-IN,en-US"))
+        assertEquals(AppLanguage.ID, AppLanguage.shownFor("in-ID"))
+        assertEquals(AppLanguage.EN, AppLanguage.shownFor("ne-NP"))
+        assertEquals(AppLanguage.EN, AppLanguage.shownFor(""))
+    }
 }

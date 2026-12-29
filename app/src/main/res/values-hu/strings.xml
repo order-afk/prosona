@@ -673,4 +673,9 @@
     <string name="easy_empty_title">Még nincsenek könyveid</string>
     <string name="easy_slower">Lassabban</string>
     <string name="easy_faster">Gyorsabban</string>
+    <!-- v1.9.0 spec §7: the first launch. -->
+    <string name="start_title">Hogyan nézzen ki a képernyő?</string>
+    <string name="start_later">Később a Beállításokban módosíthatod.</string>
+    <string name="start_easy">Nagy gombok, kevés szöveg</string>
+    <string name="start_full">Minden eszköz a képernyőn</string>
 </resources>

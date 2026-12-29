@@ -5,6 +5,7 @@ Přines si vlastní soubory EPUB a textové PDF (Prosona neobsahuje žádné př
 Do verze 1.5.3 se Prosona jmenovala Dinle. Zálohy vytvořené v Dinle (.dinle.json, .dinle.zip) se v aplikaci Prosona obnoví tak, jak jsou.
 
 Hlavní funkce:
+- Snadné zobrazení: velmi velká tlačítka a málo textu, pro ty, kdo málo čtou, špatně vidí nebo mají malý telefon. Vybereš ho při prvním spuštění nebo v Nastavení.
 - Pohodlné čtení: přepínej mezi vodorovnými Stránkami a svislým Rolováním, vybírej ze 14 přibalených písem nebo importuj vlastní .ttf/.otf, upravuj jas přímo ve čtečce bez oprávnění k nastavení systému a zvol motiv Papír, Sépie, Noc nebo černý AMOLED.
 - Volitelná neuronová řeč offline: Supertonic 3 běží přímo v tvém zařízení přes sherpa-onnx: deset hlasů, které čtou 22 jazyků. Když se telefon zahřeje, může ho na chvíli vystřídat volitelný hlas Piper. Po importu hlasových modelů není potřeba internet.
 - Vícehlasé obsazení offline: když Prosona rozpozná, kdo mluví (hlavně v divadelních hrách), hlas každé postavy vybíráš ty. Automatické přidělování hlasů zatím není dostupné pro knihy v češtině.

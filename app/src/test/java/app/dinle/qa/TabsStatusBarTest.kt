@@ -14,6 +14,7 @@ import app.dinle.R
 import app.dinle.data.AccentPalette
 import app.dinle.data.AppTheme
 import app.dinle.data.ColorSource
+import app.dinle.data.ScreenLayout
 import app.dinle.data.Settings
 import kotlinx.coroutines.runBlocking
 import org.junit.After
@@ -42,7 +43,7 @@ class TabsStatusBarTest {
 
     /** Dark icons on: Now, Library, Journal. */
     private fun darkIcons(theme: AppTheme, accent: AccentPalette): List<Boolean> {
-        runBlocking { app.container.settingsRepository.update { Settings(appTheme = theme, colorSource = ColorSource.ACCENT, accentPalette = accent) } }
+        runBlocking { app.container.settingsRepository.update { Settings(screenLayout = ScreenLayout.FULL, appTheme = theme, colorSource = ColorSource.ACCENT, accentPalette = accent) } }
         val seen = ArrayList<Boolean>()
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
             for (tab in listOf(R.string.tab_now, R.string.tab_library, R.string.tab_journal)) {

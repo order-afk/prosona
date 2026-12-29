@@ -6,10 +6,15 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ActivityScenario
+import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import app.dinle.DinleApp
 import app.dinle.MainActivity
 import app.dinle.R
 import app.dinle.data.AppLanguage
+import app.dinle.data.ScreenLayout
+import app.dinle.data.Settings
+import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Before
@@ -23,11 +28,22 @@ class TabTitlesTest {
     @get:Rule
     val compose = createEmptyComposeRule()
 
+    /** Answered before the first launch: no question in the tabs' place. */
+    private fun choose(layout: ScreenLayout?) = runBlocking {
+        ApplicationProvider.getApplicationContext<DinleApp>().container.settingsRepository.update { Settings(screenLayout = layout) }
+    }
+
     @Before
-    fun setUp() = QaDevice.setUp()
+    fun setUp() {
+        QaDevice.setUp()
+        choose(ScreenLayout.FULL)
+    }
 
     @After
-    fun tearDown() = QaDevice.reset()
+    fun tearDown() {
+        choose(null)
+        QaDevice.reset()
+    }
 
     @Test
     fun everyTabsTitleStandsWhereNowsDoes() {

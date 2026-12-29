@@ -1,5 +1,6 @@
 package app.dinle.ui.settings
 
+import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -64,6 +65,23 @@ internal fun <T> LanguageSheet(
             }
         }
     }
+}
+
+/** The app's own language, from Settings and from the first launch. [onPick] answers whether the Activity has to be recreated here. */
+@Composable
+internal fun AppLanguageSheet(current: AppLanguage, onPick: (AppLanguage) -> Boolean, onDismiss: () -> Unit) {
+    val activity = LocalActivity.current
+    LanguageSheet(
+        title = stringResource(R.string.settings_language),
+        options = appLanguageOptions(stringResource(R.string.settings_language_system)),
+        current = current,
+        onPick = { language ->
+            onDismiss()
+            // API < 33 only; on 33+ the framework recreates the Activity itself. Playback is not touched.
+            if (onPick(language)) activity?.recreate()
+        },
+        onDismiss = onDismiss,
+    )
 }
 
 @Composable

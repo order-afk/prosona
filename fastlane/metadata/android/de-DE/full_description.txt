@@ -5,6 +5,7 @@ Bring deine eigenen EPUB- und textbasierten PDF-Dateien mit (Prosona enthält ke
 Bis Version 1.5.3 hieß Prosona Dinle. Sicherungen aus Dinle (.dinle.json, .dinle.zip) lassen sich unverändert in Prosona wiederherstellen.
 
 Die wichtigsten Funktionen:
+- Einfache Ansicht: Sehr große Tasten und wenig Text, für alle, die wenig lesen, schlecht sehen oder ein kleines Handy haben. Du wählst sie beim ersten Start oder in den Einstellungen.
 - Angenehmes Lesen: Wechsle zwischen Seiten zum Blättern und senkrechtem Scrollen, wähle aus 14 mitgelieferten Schriften oder importiere eigene (.ttf/.otf), regle die Helligkeit im Reader ohne Systemberechtigung und nimm das Design Papier, Sepia, Nacht oder AMOLED-Schwarz.
 - Optionale neuronale Sprachausgabe offline: Supertonic 3 läuft über sherpa-onnx direkt auf deinem Gerät: zehn Stimmen, die 22 Sprachen lesen. Eine optionale Piper-Stimme kann vorübergehend einspringen, wenn das Handy warm ist. Nach dem Import der Stimmmodelle ist kein Internet nötig.
 - Stimmenbesetzung offline: Prosona sucht in Theaterstücken und Dialogen, wer spricht, und du wählst die Stimme jeder Figur. Eine automatische Stimmenzuweisung gibt es für deutschsprachige Bücher noch nicht.

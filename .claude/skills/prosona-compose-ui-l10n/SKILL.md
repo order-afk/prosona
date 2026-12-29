@@ -165,7 +165,7 @@ bar goes through `progressSpan`. Tests: `LayoutDirectionsTest`, `RtlAuditTest`, 
 ## Rule 9: Easy view
 
 Easy view (v1.9.0 spec §6, `ui/easy`) is a second set of bodies over the same hosts and ViewModels. `Settings.easyView` says
-which one is shown; the app reads it from `AppContainer.easyView`, so the first frame is already right.
+which one is shown; the app reads it from `AppContainer.openingView`, so the first frame is already right.
 
 - **The coloured area is the one to press.** One `EasyTone.MAIN` action per screen, the largest thing on it (the Journal's two
   doors share it); everything else is `PALE` or `PLAIN`. Every picture has a word, except in a top bar and on a panel.
@@ -177,6 +177,9 @@ which one is shown; the app reads it from `AppContainer.easyView`, so the first 
 - Every Easy screen goes into `EasySurfaces.ALL` in its widest state: `LayoutMatrixTest` reads it in 22 languages,
   `EasyScreensTest` on six phone sizes. Behaviour is in `EasyViewTest`.
 - `null` in `Settings.screenLayout` means nobody has chosen; `write(...)` leaves the key out. Never store a default there.
+- With `null` and an empty library the app opens on the first launch's question (§7, `ui/start/FirstLaunch.kt`). A test that
+  starts `MainActivity` without books has to store a layout first, or it waits for tabs that never come.
+- After a visible change, make the README and store pictures again: `docs/screenshots/README.md`.
 
 ## Key file map
 

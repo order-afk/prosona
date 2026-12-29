@@ -5,6 +5,7 @@ Ta med dina egna EPUB-filer och textbaserade PDF-filer (Prosona innehåller inga
 Fram till version 1.5.3 hette Prosona Dinle. Säkerhetskopior gjorda med Dinle (.dinle.json, .dinle.zip) går att återställa i Prosona som de är.
 
 Viktigaste funktionerna:
+- Enkel vy: mycket stora knappar och lite text, för den som läser lite, ser dåligt eller har en liten telefon. Den väljs vid första starten eller i Inställningar.
 - Bekväm läsning: Växla mellan Sidor i sidled och lodrät Rulla, välj bland 14 medföljande typsnitt eller importera egna .ttf/.otf-typsnitt, justera ljusstyrkan i läsaren utan behörighet för systeminställningar och välj temat Papper, Sepia, Natt eller AMOLED-svart.
 - Valfri neural talsyntes offline: Supertonic 3 körs lokalt på enheten via sherpa-onnx: tio röster som läser 22 språk. En valfri Piper-röst kan ta över en stund när telefonen är varm. Inget internet behövs när röstmodellerna har importerats.
 - Flera röster offline: när Prosona hittar vem som talar (framför allt i pjäser) väljer du själv varje karaktärs röst. Automatisk rösttilldelning finns ännu inte för böcker på svenska.

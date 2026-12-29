@@ -667,4 +667,9 @@
     <string name="easy_empty_title">Kamu belum punya buku</string>
     <string name="easy_slower">Lebih lambat</string>
     <string name="easy_faster">Lebih cepat</string>
+    <!-- v1.9.0 spec §7: the first launch. -->
+    <string name="start_title">Seperti apa layar yang kamu mau?</string>
+    <string name="start_later">Kamu bisa menggantinya nanti di Setelan.</string>
+    <string name="start_easy">Tombol besar, sedikit tulisan</string>
+    <string name="start_full">Semua alat di layar</string>
 </resources>

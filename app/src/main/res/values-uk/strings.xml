@@ -722,4 +722,9 @@
     <string name="easy_empty_title">У тебе ще немає книжок</string>
     <string name="easy_slower">Повільніше</string>
     <string name="easy_faster">Швидше</string>
+    <!-- v1.9.0 spec §7: the first launch. -->
+    <string name="start_title">Яким має бути екран?</string>
+    <string name="start_later">Пізніше це можна змінити в Налаштуваннях.</string>
+    <string name="start_easy">Великі кнопки, мало тексту</string>
+    <string name="start_full">Усі інструменти на екрані</string>
 </resources>
