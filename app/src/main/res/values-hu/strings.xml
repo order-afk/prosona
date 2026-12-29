@@ -654,4 +654,23 @@
     <string name="import_none_found">Ebben a mappában nincs EPUB- vagy PDF-fájl.</string>
     <string name="import_folder_lost_title">A mappa nem érhető el</string>
     <string name="import_folder_lost_body">A Prosona már nem tudja megnyitni ezt a mappát. Lehet, hogy áthelyezték, átnevezték vagy törölték, vagy visszavonták a hozzáférést. A könyveid továbbra is a könyvtárban vannak. A szinkronizáláshoz csatold újra a mappát.</string>
+    <!-- v1.9.0 spec §6: Easy view. -->
+    <string name="layout_title">Képernyőelrendezés</string>
+    <string name="layout_full">Teljes</string>
+    <string name="layout_easy">Könnyű</string>
+    <string name="layout_full_help">Minden eszköz a képernyőn marad. Nagy gombokhoz és kevés szöveghez válaszd a Könnyűt.</string>
+    <string name="layout_easy_help">Nagy gombok, kevés szöveg. A könyveid és az, hogy hol tartasz, nem változik.</string>
+    <string name="easy_previous">Vissza</string>
+    <string name="easy_next">Előre</string>
+    <string name="easy_more">Több</string>
+    <string name="easy_sleep">Alvás</string>
+    <string name="easy_save_sentence">Mondat mentése</string>
+    <string name="easy_sentence_saved">Mondat mentve</string>
+    <string name="easy_change_voice">Hang cseréje</string>
+    <string name="easy_to_full">Váltás teljes nézetre</string>
+    <string name="easy_finished">Befejezett könyvek</string>
+    <string name="easy_goal">Cél: %1$s</string>
+    <string name="easy_empty_title">Még nincsenek könyveid</string>
+    <string name="easy_slower">Lassabban</string>
+    <string name="easy_faster">Gyorsabban</string>
 </resources>

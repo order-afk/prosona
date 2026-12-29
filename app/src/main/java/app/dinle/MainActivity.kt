@@ -69,6 +69,7 @@ class MainActivity : ComponentActivity() {
             // v1.5.2 §2.2. Null only on a cold start until DataStore's first read (a few ms): drawing nothing keeps the
             // window background up instead of flashing the System palette at someone who picked Night or AMOLED.
             val appTheme = container.appTheme.collectAsStateWithLifecycle().value ?: return@setContent
+            val easy = container.easyView.collectAsStateWithLifecycle().value ?: return@setContent
             val seed = container.screenSeed.collectAsStateWithLifecycle().value ?: return@setContent
             DinleTheme(appTheme, seed) {
                 SystemBarsAppearance(light = LocalAppPalette.current.isLight)
@@ -78,7 +79,7 @@ class MainActivity : ComponentActivity() {
                 val tabStates = rememberSaveableStateHolder()
                 NavHost(navigator) { route ->
                     when (route) {
-                        Route.Main -> MainShell(container, navigator, tab, onTab = { tab = it }, tabStates = tabStates)
+                        Route.Main -> MainShell(container, navigator, tab, onTab = { tab = it }, tabStates = tabStates, easy = easy)
                         Route.Settings -> SettingsScreen(
                             container,
                             onBack = navigator::pop,
@@ -95,6 +96,7 @@ class MainActivity : ComponentActivity() {
                                 onOpenModels = { navigator.push(Route.Models) },
                                 jump = route.jump,
                                 listen = route.listen,
+                                easy = easy,
                             )
                         }
                         Route.Models -> ModelsScreen(container, onBack = navigator::pop)

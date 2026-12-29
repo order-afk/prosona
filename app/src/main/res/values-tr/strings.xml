@@ -352,7 +352,7 @@
     <string name="settings_pronunciation_help">Seslendirmeye adların ve sözcüklerin nasıl okunacağını öğretin</string>
     <string name="quotes_filter_all">Tümü</string>
     <string name="quotes_filter_quotes">Alıntılar</string>
-    <string name="quotes_filter_bookmarks">Yer İmleri</string>
+    <string name="quotes_filter_bookmarks">Yer imleri</string>
     <string name="quotes_filter_all_books">Tüm kitaplar</string>
     <string name="quotes_search_hint">Alıntılarda, notlarda ve başlıklarda ara</string>
     <string name="quotes_search_clear">Aramayı temizle</string>
@@ -666,4 +666,23 @@
     <string name="import_none_found">Bu klasörde EPUB veya PDF dosyası yok.</string>
     <string name="import_folder_lost_title">Klasöre ulaşılamıyor</string>
     <string name="import_folder_lost_body">Prosona bu klasörü artık açamıyor. Taşınmış, yeniden adlandırılmış veya silinmiş olabilir ya da erişim izni kaldırılmıştır. Kitaplarınız hâlâ kitaplıkta. Eşitlemeye devam etmek için klasörü yeniden bağlayın.</string>
+    <!-- v1.9.0 spec §6: Easy view. -->
+    <string name="layout_title">Ekran düzeni</string>
+    <string name="layout_full">Tam</string>
+    <string name="layout_easy">Kolay</string>
+    <string name="layout_full_help">Bütün araçlar ekranda durur. Büyük düğmeler ve az yazı isterseniz Kolay’ı seçin.</string>
+    <string name="layout_easy_help">Büyük düğmeler, az yazı. Kitaplarınız ve kaldığınız yer aynı kalır.</string>
+    <string name="easy_previous">Geri</string>
+    <string name="easy_next">İleri</string>
+    <string name="easy_more">Daha</string>
+    <string name="easy_sleep">Uyku</string>
+    <string name="easy_save_sentence">Cümleyi kaydet</string>
+    <string name="easy_sentence_saved">Cümle kaydedildi</string>
+    <string name="easy_change_voice">Sesi değiştir</string>
+    <string name="easy_to_full">Tam görünüme geç</string>
+    <string name="easy_finished">Biten kitaplar</string>
+    <string name="easy_goal">Hedef: %1$s</string>
+    <string name="easy_empty_title">Henüz kitabınız yok</string>
+    <string name="easy_slower">Yavaşlat</string>
+    <string name="easy_faster">Hızlandır</string>
 </resources>

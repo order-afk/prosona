@@ -36,9 +36,13 @@ class RtlAuditTest {
         assertTrue("MediaDirection { ThinBar(" in body("ListenBar.kt", "ListenBar"))
         assertTrue("MediaDirection { ThinBar(" in body("ReaderListenStage.kt", "StageProgress"))
         assertTrue(body("ListenBar.kt", "Controls").substringBefore("SkipButton(").contains("MediaDirection {"))
-        // The dock and the Listen stage share that one transport; nobody else draws a skip button.
+        // The dock and the Listen stage share that one transport; nobody else in Full view draws a skip button.
         assertTrue("Controls(" in body("ReaderListenStage.kt", "StageControls"))
-        assertEquals(listOf("ListenBar.kt"), ui.filter { "ic_skip_" in it.readText() }.map { it.name })
+        // Easy view's large buttons are a second one: Sync's three, Listen's two and the chapter's bar over both.
+        assertEquals(setOf("ListenBar.kt", "EasyReader.kt"), ui.filter { "ic_skip_" in it.readText() }.map { it.name }.toSet())
+        assertTrue("MediaDirection { ThinBar(" in body("EasyReader.kt", "EasyProgress"))
+        assertTrue(body("EasyReader.kt", "TextControls").substringBefore("EasySkip(").substringAfter("BookDirection(").contains("MediaDirection {"))
+        assertTrue(body("EasyListen.kt", "EasyListen").substringBefore("EasySkip(").contains("MediaDirection {"))
     }
 
     /** Absolute sides are allowed only where they are the point; everything else says start and end. */

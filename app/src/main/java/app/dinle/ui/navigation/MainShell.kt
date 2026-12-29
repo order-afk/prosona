@@ -20,9 +20,11 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import app.dinle.AppContainer
+import app.dinle.R
 import app.dinle.ui.common.MiniPlayerBar
 import app.dinle.ui.common.NameBar
 import app.dinle.ui.common.NameBarColors
+import app.dinle.ui.easy.EasyBar
 import app.dinle.ui.journal.JournalScreen
 import app.dinle.ui.library.LibraryScreen
 import app.dinle.ui.nav.Navigator
@@ -44,6 +46,8 @@ fun MainShell(
     tab: MainTab,
     onTab: (MainTab) -> Unit,
     tabStates: SaveableStateHolder,
+    /** v1.9.0 spec §6: Easy view's screens and tab bar, without a mini-player: Now has the large Pause. */
+    easy: Boolean = false,
 ) {
     val miniPlayer: MiniPlayerViewModel = viewModel(
         factory = viewModelFactory {
@@ -68,23 +72,23 @@ fun MainShell(
         bottomBar = {
             Column {
                 val playing = item
-                if (playing != null && tab.showsMiniPlayer) {
+                if (playing != null && tab.showsMiniPlayer && !easy) {
                     MiniPlayerBar(
                         playing,
                         onOpen = { navigator.push(Route.Reader(playing.book.id)) },
                         onPlayPause = miniPlayer::playPause,
                     )
                 }
-                TabBar(tab, onTab)
+                if (easy) EasyTabBar(tab, onTab) else TabBar(tab, onTab)
             }
         },
     ) { padding ->
         Box(Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding)) {
             tabStates.SaveableStateProvider(tab.name) {
                 when (tab) {
-                    MainTab.NOW -> NowScreen(container, navigator)
-                    MainTab.LIBRARY -> LibraryScreen(container, navigator)
-                    MainTab.JOURNAL -> JournalScreen(container, navigator)
+                    MainTab.NOW -> NowScreen(container, navigator, easy)
+                    MainTab.LIBRARY -> LibraryScreen(container, navigator, easy)
+                    MainTab.JOURNAL -> JournalScreen(container, navigator, easy)
                 }
             }
         }
@@ -101,5 +105,19 @@ internal fun TabBar(selected: MainTab, onTab: (MainTab) -> Unit) {
         onSelect = { onTab(MainTab.entries[it]) },
         colors = NameBarColors(colors.surface, colors.onSurface, colors.onSurfaceVariant, colors.primary, colors.outlineVariant),
         insets = NavigationBarDefaults.windowInsets,
+    )
+}
+
+private val EASY_TAB_ICONS = mapOf(MainTab.NOW to R.drawable.ic_bookmark, MainTab.LIBRARY to R.drawable.ic_shelf, MainTab.JOURNAL to R.drawable.ic_calendar)
+
+/** The same three tabs in Easy view: each a picture with its name, the chosen one filled. */
+@Composable
+internal fun EasyTabBar(selected: MainTab, onTab: (MainTab) -> Unit) {
+    EasyBar(
+        names = MainTab.entries.map { stringResource(it.label) },
+        selected = selected.ordinal,
+        onSelect = { onTab(MainTab.entries[it]) },
+        insets = NavigationBarDefaults.windowInsets,
+        icons = MainTab.entries.map { EASY_TAB_ICONS.getValue(it) },
     )
 }

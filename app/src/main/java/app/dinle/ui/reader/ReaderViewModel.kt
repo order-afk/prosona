@@ -58,7 +58,6 @@ import app.dinle.ui.reader.paging.modeSwitchAnchor
 import app.dinle.ui.reader.paging.pageBlocks
 import app.dinle.ui.reader.paging.segmentAtBlockOffset
 import app.dinle.ui.reader.paging.segmentOnPage
-import java.io.File
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -81,6 +80,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
+import java.io.File
 
 data class ReaderUiState(
     val book: Book? = null,
@@ -774,7 +774,7 @@ class ReaderViewModel(
 
     fun restoreDone() = _state.update { it.copy(restore = null) }
 
-    fun setFontScale(delta: Float) = updateSettings { it.copy(fontScale = (it.fontScale + delta).coerceIn(0.7f, 2.0f)) }
+    fun stepTextSize(step: Int) = updateSettings { it.withTextStep(step) }
 
     fun setLineHeight(delta: Float) = updateSettings { it.copy(lineHeight = (it.lineHeight + delta).coerceIn(1.0f, 2.2f)) }
 

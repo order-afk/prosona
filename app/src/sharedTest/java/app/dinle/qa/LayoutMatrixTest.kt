@@ -198,7 +198,7 @@ class LayoutMatrixTest {
 
     private companion object {
         val BOOK = Book(BookId("0123456789abcdef"), "Test", null, BookLanguage.EN, emptyList(), null, 2)
-        val TRANSPORT = listOf(R.string.cd_previous_sentence, R.string.cd_play, R.string.cd_pause, R.string.cd_next_sentence, R.string.cd_sleep_off)
+        val TRANSPORT = listOf(R.string.easy_previous, R.string.easy_next, R.string.action_get_voices, R.string.cd_previous_sentence, R.string.cd_play, R.string.cd_pause, R.string.cd_next_sentence, R.string.cd_sleep_off)
 
         val IMPORTED = BatchSummary(
             added = 1888,
@@ -292,7 +292,7 @@ class LayoutMatrixTest {
             Surface("LibraryNoResults") { _ -> Box(Modifier.padding(horizontal = 24.dp)) { NoResults() } },
             journal("Journal", days = 128, longest = 365),
             journal("Journal-new", days = 0, longest = 0),
-        )
+        ) + EasySurfaces.ALL.map { easy -> Surface(easy.name, easy.fromStart, easy.fromLeft) { easy.content() } }
 
         fun card(status: ShelfStatus, percent: Int): LibraryItem =
             LibraryItem(BOOK, percent, started = percent > 0, status = status, shelfIds = emptySet(), estimatedChars = 0)

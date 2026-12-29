@@ -26,6 +26,8 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.dinle.R
 import app.dinle.core.model.BookLanguage
+import app.dinle.data.EASY_TEXT_SP
+import app.dinle.data.FONT_SCALES
 import app.dinle.data.PageFlipMode
 import app.dinle.data.Settings
 import app.dinle.fonts.CustomFontRepository
@@ -64,12 +66,13 @@ fun TextThemeSheet(
         ThemeSwatches(selected = settings.readerTheme, onSelect = vm::setReaderTheme)
         CurrentFontRow(current, onClick = { pickerOpen = true })
         TextSteppers(
-            fontScale = settings.fontScale,
+            textSize = readerTextSize(settings),
             lineHeight = settings.lineHeight,
-            onFontScale = vm::setFontScale,
+            onTextSize = vm::stepTextSize,
             onLineHeight = vm::setLineHeight,
         )
-        PageFlipChoice(settings.pageFlipMode) { mode -> vm.updateSettings { it.copy(pageFlipMode = mode) } }
+        // Easy view always turns pages.
+        if (!settings.easyView) PageFlipChoice(settings.pageFlipMode) { mode -> vm.updateSettings { it.copy(pageFlipMode = mode) } }
     }
 
     if (pickerOpen) {
@@ -126,18 +129,27 @@ private fun PageFlipMode.labelRes(): Int = when (this) {
     PageFlipMode.HORIZONTAL -> R.string.page_flip_horizontal
 }
 
-/** Text size and line spacing steppers; [onFontScale] and [onLineHeight] take a ±0.1 step. Shared with Settings. */
+/** The reader's text size in the layout in use: as a share of that layout's usual size, and which way it can still go. */
+data class ReaderTextSize(val percent: Int, val canShrink: Boolean, val canGrow: Boolean)
+
+fun readerTextSize(settings: Settings): ReaderTextSize = if (settings.easyView) {
+    ReaderTextSize((settings.easyTextSp * 100f / Settings.DEFAULT_EASY_TEXT_SP).roundToInt(), settings.easyTextSp > EASY_TEXT_SP.first, settings.easyTextSp < EASY_TEXT_SP.last)
+} else {
+    ReaderTextSize((settings.fontScale * 100).roundToInt(), settings.fontScale > FONT_SCALES.start + 0.001f, settings.fontScale < FONT_SCALES.endInclusive - 0.001f)
+}
+
+/** Text size and line spacing steppers; [onTextSize] takes a step of ±1, [onLineHeight] one of ±0.1. Shared with Settings. */
 @Composable
-fun TextSteppers(fontScale: Float, lineHeight: Float, onFontScale: (Float) -> Unit, onLineHeight: (Float) -> Unit) {
+fun TextSteppers(textSize: ReaderTextSize, lineHeight: Float, onTextSize: (step: Int) -> Unit, onLineHeight: (Float) -> Unit) {
     Stepper(
         label = stringResource(R.string.text_size),
-        value = stringResource(R.string.percent_value, (fontScale * 100).roundToInt()),
-        onMinus = { onFontScale(-0.1f) },
-        onPlus = { onFontScale(+0.1f) },
+        value = stringResource(R.string.percent_value, textSize.percent),
+        onMinus = { onTextSize(-1) },
+        onPlus = { onTextSize(+1) },
         minusDescription = stringResource(R.string.cd_text_smaller),
         plusDescription = stringResource(R.string.cd_text_larger),
-        minusEnabled = fontScale > 0.7f + 0.001f,
-        plusEnabled = fontScale < 2.0f - 0.001f,
+        minusEnabled = textSize.canShrink,
+        plusEnabled = textSize.canGrow,
     )
     Stepper(
         label = stringResource(R.string.line_spacing),

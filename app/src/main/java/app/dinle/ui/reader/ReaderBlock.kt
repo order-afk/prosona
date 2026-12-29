@@ -19,11 +19,13 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.LayoutCoordinates
@@ -37,6 +39,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.drawText
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import app.dinle.R
@@ -105,6 +108,8 @@ fun ReaderBlock(
     onTextPositioned: ((LayoutCoordinates) -> Unit)? = null,
     /** What a tap on the text does, and TalkBack's custom action for it; null in the pager, whose pages carry their own. */
     onToggleControls: (() -> Unit)? = null,
+    /** v1.9.0 Easy view's Sync: the sentence heard is drawn once more in this, over the quieter text of [bookStyle]. */
+    spotlight: Color? = null,
 ) {
     // Shared with the paginator's measurer (spec §3.2), so pages are measured with the style they are drawn with.
     val style = remember(kind, bookStyle) { readerBlockStyle(kind, bookStyle) }
@@ -180,6 +185,15 @@ fun ReaderBlock(
                 }
             }
         }
+    if (spotlight != null) {
+        textModifier = textModifier.drawWithContent {
+            drawContent()
+            val l = geometry?.result ?: return@drawWithContent
+            val heard = marks.playing?.clampTo(l)?.takeIf { !it.isEmpty() } ?: return@drawWithContent
+            // Drawn again, not styled: a colour of its own for part of the text would break its lines anew.
+            clipPath(l.getPathForRange(heard.first, heard.last + 1)) { drawText(l, spotlight) }
+        }
+    }
     if (kind == BlockKind.HEADING) textModifier = textModifier.semantics { heading() }
 
     val quoteBar = colors.quoteBar

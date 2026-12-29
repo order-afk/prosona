@@ -685,4 +685,23 @@
     <string name="import_none_found">U ovoj mapi nema EPUB ni PDF datoteka.</string>
     <string name="import_folder_lost_title">Mapa nije dostupna</string>
     <string name="import_folder_lost_body">Prosona više ne može otvoriti ovu mapu. Možda je premještena, preimenovana ili izbrisana ili joj je pristup ukinut. Tvoje su knjige i dalje ovdje. Ponovno poveži mapu za nastavak sinkronizacije.</string>
+    <!-- v1.9.0 spec §6: Easy view. -->
+    <string name="layout_title">Izgled zaslona</string>
+    <string name="layout_full">Potpun</string>
+    <string name="layout_easy">Lagan</string>
+    <string name="layout_full_help">Svi alati ostaju na zaslonu. Odaberi Lagan za velike tipke i malo teksta.</string>
+    <string name="layout_easy_help">Velike tipke, malo teksta. Tvoje knjige i mjesto na kojem si ostaju isti.</string>
+    <string name="easy_previous">Natrag</string>
+    <string name="easy_next">Naprijed</string>
+    <string name="easy_more">Više</string>
+    <string name="easy_sleep">San</string>
+    <string name="easy_save_sentence">Spremi rečenicu</string>
+    <string name="easy_sentence_saved">Rečenica spremljena</string>
+    <string name="easy_change_voice">Promijeni glas</string>
+    <string name="easy_to_full">Prijeđi na potpuni prikaz</string>
+    <string name="easy_finished">Pročitane knjige</string>
+    <string name="easy_goal">Cilj: %1$s</string>
+    <string name="easy_empty_title">Još nemaš knjiga</string>
+    <string name="easy_slower">Sporije</string>
+    <string name="easy_faster">Brže</string>
 </resources>

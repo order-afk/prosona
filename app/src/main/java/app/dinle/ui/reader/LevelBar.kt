@@ -19,6 +19,7 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.input.key.Key
@@ -70,8 +71,10 @@ internal fun LevelBar(
     onRelease: () -> Unit,
     modifier: Modifier = Modifier,
     steps: Int = 0,
+    /** The two colours; by default for a bar on the book's own. */
+    fill: Color = LocalBookColors.current.onFlood,
+    track: Color = LocalBookColors.current.floodTrack,
 ) {
-    val book = LocalBookColors.current
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     val now by rememberUpdatedState(level)
     val change by rememberUpdatedState(onChange)
@@ -131,7 +134,7 @@ internal fun LevelBar(
                 val bar = if (standing) Size(thick, size.height) else Size(size.width, thick)
                 val corner = Offset((size.width - bar.width) / 2, (size.height - bar.height) / 2)
                 val radius = CornerRadius(BAR_RADIUS.toPx())
-                drawRoundRect(book.floodTrack, corner, bar, radius)
+                drawRoundRect(track, corner, bar, radius)
                 val filled = if (standing) Size(bar.width, bar.height * now) else Size(bar.width * now, bar.height)
                 val from = when {
                     standing -> Offset(corner.x, corner.y + bar.height - filled.height)
@@ -140,7 +143,7 @@ internal fun LevelBar(
                 }
                 // Clipped to the bar's own shape: rounded at the ends, straight where the level is.
                 val shape = Path().apply { addRoundRect(RoundRect(corner.x, corner.y, corner.x + bar.width, corner.y + bar.height, radius)) }
-                clipPath(shape) { drawRect(book.onFlood, from, filled) }
+                clipPath(shape) { drawRect(fill, from, filled) }
             },
     )
 }

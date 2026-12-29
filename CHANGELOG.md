@@ -20,6 +20,10 @@ This file starts with v1.8.0. Earlier notes are in [`docs/releases`](docs/releas
   always agree. On small phones and at large text sizes the bars lie flat under the chapter's progress.
 - Listen shows who is speaking. In Persona the masks of comedy and tragedy trade places when the character changes; in Sona
   a book turns a page at every new paragraph. With animations turned off in Android they change without moving.
+- Easy view: large buttons and few words, for anyone who reads little, sees poorly or has a small phone. The colored area is
+  the one to press. It has screens of its own for Now, Library, Journal, Listen, Sync and Read, with a text size of its own.
+  Settings → Screen layout turns it on and off, and the book, the place and the voice carry on.
+- Backups keep the screen layout and Easy view's text size.
 
 ### Changed
 
@@ -38,6 +42,7 @@ This file starts with v1.8.0. Earlier notes are in [`docs/releases`](docs/releas
 
 ### Fixed
 
+- A bookmark added in Listen shows at once instead of at the next sentence.
 - The Now tab could open scrolled past the book in hand, most of all with large text.
 - The Library and the Journal no longer show an empty shelf or a zero for a moment when first opened.
 - On a phone held sideways, the buttons on Now no longer need scrolling.

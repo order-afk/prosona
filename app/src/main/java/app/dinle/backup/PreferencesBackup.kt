@@ -9,10 +9,12 @@ import app.dinle.core.tts.EngineKind
 import app.dinle.data.AccentPalette
 import app.dinle.data.AppTheme
 import app.dinle.data.ColorSource
+import app.dinle.data.EASY_TEXT_SP
 import app.dinle.data.GovernorMode
 import app.dinle.data.LibraryViewMode
 import app.dinle.data.PageFlipMode
 import app.dinle.data.ReaderTheme
+import app.dinle.data.ScreenLayout
 import app.dinle.data.Settings
 import app.dinle.domain.stats.StreakCalculator
 import app.dinle.fonts.CustomFont
@@ -60,6 +62,8 @@ object PreferencesBackup {
         colorSource = s.colorSource.name,
         prosodyPreset = s.prosodyPreset.name,
         defaultVoiceCastMode = s.defaultVoiceCastMode.name,
+        screenLayout = s.screenLayout?.name,
+        easyTextSp = s.easyTextSp,
     )
 
     fun applyPreferences(settings: Settings, p: BackupPreferences): Settings {
@@ -86,6 +90,8 @@ object PreferencesBackup {
         p.defaultVoiceCastMode
             ?.let { name -> VoiceCastMode.entries.firstOrNull { it.name == name && it != VoiceCastMode.INHERIT } }
             ?.let { s = s.copy(defaultVoiceCastMode = it) }
+        p.screenLayout?.let { name -> ScreenLayout.entries.firstOrNull { it.name == name } }?.let { s = s.copy(screenLayout = it) }
+        p.easyTextSp?.takeIf { it in EASY_TEXT_SP.first..EASY_TEXT_SP.last }?.let { s = s.copy(easyTextSp = it) }
         s = s.copy(
             qualityVoiceIds = s.qualityVoiceIds + voicesFor(p.voices[QUALITY]),
             ecoVoiceIds = s.ecoVoiceIds + voicesFor(p.voices[ECO]),

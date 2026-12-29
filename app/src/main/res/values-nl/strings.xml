@@ -659,4 +659,23 @@
     <string name="import_none_found">Er staan geen EPUB- of PDF-bestanden in deze map.</string>
     <string name="import_folder_lost_title">Map niet beschikbaar</string>
     <string name="import_folder_lost_body">Prosona kan deze map niet meer openen. Misschien is de map verplaatst, hernoemd of verwijderd, of is de toegang ingetrokken. Je boeken staan nog in de bibliotheek. Koppel de map opnieuw om te blijven synchroniseren.</string>
+    <!-- v1.9.0 spec §6: Easy view. -->
+    <string name="layout_title">Schermindeling</string>
+    <string name="layout_full">Volledig</string>
+    <string name="layout_easy">Eenvoudig</string>
+    <string name="layout_full_help">Alle hulpmiddelen blijven op het scherm. Kies Eenvoudig voor grote knoppen en weinig tekst.</string>
+    <string name="layout_easy_help">Grote knoppen, weinig tekst. Je boeken en waar je was blijven hetzelfde.</string>
+    <string name="easy_previous">Terug</string>
+    <string name="easy_next">Verder</string>
+    <string name="easy_more">Meer</string>
+    <string name="easy_sleep">Slaap</string>
+    <string name="easy_save_sentence">Zin bewaren</string>
+    <string name="easy_sentence_saved">Zin bewaard</string>
+    <string name="easy_change_voice">Andere stem</string>
+    <string name="easy_to_full">Naar volledige weergave</string>
+    <string name="easy_finished">Uitgelezen boeken</string>
+    <string name="easy_goal">Doel: %1$s</string>
+    <string name="easy_empty_title">Je hebt nog geen boeken</string>
+    <string name="easy_slower">Langzamer</string>
+    <string name="easy_faster">Sneller</string>
 </resources>

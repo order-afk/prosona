@@ -58,10 +58,13 @@ import app.dinle.BuildConfig
 import app.dinle.R
 import app.dinle.core.tts.EngineKind
 import app.dinle.data.ColorSource
+import app.dinle.data.ScreenLayout
 import app.dinle.ui.backup.BackupScreen
 import app.dinle.ui.cast.VoiceModeSegments
+import app.dinle.ui.common.AdaptiveSegments
 import app.dinle.ui.common.ColorStrip
 import app.dinle.ui.common.SectionTitle
+import app.dinle.ui.common.SegmentOption
 import app.dinle.ui.common.SettingsGroup
 import app.dinle.ui.common.ThemeSwatches
 import app.dinle.ui.common.VoicePackNames
@@ -76,6 +79,7 @@ import app.dinle.ui.reader.RhythmSegments
 import app.dinle.ui.reader.SPEED_INNER_STEPS
 import app.dinle.ui.reader.SPEED_RANGE
 import app.dinle.ui.reader.TextSteppers
+import app.dinle.ui.reader.readerTextSize
 import app.dinle.ui.reader.rhythmHelp
 import app.dinle.ui.reader.speedLabel
 import app.dinle.ui.theme.TABULAR_NUMS
@@ -159,6 +163,21 @@ fun SettingsScreen(
             SettingsGroup(
                 listOf(
                     {
+                        Column(Modifier.padding(16.dp)) {
+                            Text(stringResource(R.string.layout_title), style = MaterialTheme.typography.bodyLarge)
+                            SettingsSupporting(stringResource(if (s.easyView) R.string.layout_easy_help else R.string.layout_full_help))
+                            AdaptiveSegments(
+                                listOf(
+                                    SegmentOption(ScreenLayout.FULL, stringResource(R.string.layout_full)),
+                                    SegmentOption(ScreenLayout.EASY, stringResource(R.string.layout_easy)),
+                                ),
+                                selected = s.screenLayout ?: ScreenLayout.FULL,
+                                onSelect = vm::setScreenLayout,
+                                modifier = Modifier.padding(top = 12.dp),
+                            )
+                        }
+                    },
+                    {
                         val color = if (s.colorSource == ColorSource.COVER) R.string.color_from_cover else s.accentPalette.label
                         LinkRow(
                             stringResource(R.string.settings_color),
@@ -182,9 +201,9 @@ fun SettingsScreen(
                     {
                         Column(Modifier.padding(horizontal = 16.dp)) {
                             TextSteppers(
-                                fontScale = s.fontScale,
+                                textSize = readerTextSize(s),
                                 lineHeight = s.lineHeight,
-                                onFontScale = { vm.setFontScale(s.fontScale + it) },
+                                onTextSize = vm::stepTextSize,
                                 onLineHeight = { vm.setLineHeight(s.lineHeight + it) },
                             )
                         }

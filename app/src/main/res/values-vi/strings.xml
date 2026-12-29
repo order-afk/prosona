@@ -648,4 +648,23 @@
     <string name="import_none_found">Không có tệp EPUB hoặc PDF nào trong thư mục này.</string>
     <string name="import_folder_lost_title">Không mở được thư mục</string>
     <string name="import_folder_lost_body">Prosona không còn mở được thư mục này. Có thể thư mục đã bị di chuyển, đổi tên hoặc xóa, hoặc quyền truy cập đã bị thu hồi. Sách của bạn vẫn còn. Hãy liên kết lại thư mục để tiếp tục đồng bộ.</string>
+    <!-- v1.9.0 spec §6: Easy view. -->
+    <string name="layout_title">Bố cục màn hình</string>
+    <string name="layout_full">Đầy đủ</string>
+    <string name="layout_easy">Dễ dùng</string>
+    <string name="layout_full_help">Mọi công cụ đều ở trên màn hình. Chọn Dễ dùng nếu bạn muốn nút lớn và ít chữ.</string>
+    <string name="layout_easy_help">Nút lớn, ít chữ. Sách và chỗ bạn đang đọc vẫn giữ nguyên.</string>
+    <string name="easy_previous">Lùi</string>
+    <string name="easy_next">Tiến</string>
+    <string name="easy_more">Thêm</string>
+    <string name="easy_sleep">Ngủ</string>
+    <string name="easy_save_sentence">Lưu câu này</string>
+    <string name="easy_sentence_saved">Đã lưu câu</string>
+    <string name="easy_change_voice">Đổi giọng đọc</string>
+    <string name="easy_to_full">Chuyển sang chế độ đầy đủ</string>
+    <string name="easy_finished">Sách đã đọc xong</string>
+    <string name="easy_goal">Mục tiêu: %1$s</string>
+    <string name="easy_empty_title">Bạn chưa có sách nào</string>
+    <string name="easy_slower">Chậm hơn</string>
+    <string name="easy_faster">Nhanh hơn</string>
 </resources>

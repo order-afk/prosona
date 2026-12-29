@@ -674,4 +674,23 @@
     <string name="import_none_found">There are no EPUB or PDF files in this folder.</string>
     <string name="import_folder_lost_title">Folder not available</string>
     <string name="import_folder_lost_body">Prosona can no longer open this folder. It may have been moved, renamed or deleted, or access to it was withdrawn. Your books are still in the library. Link the folder again to keep syncing.</string>
+    <!-- v1.9.0 spec §6: Easy view. -->
+    <string name="layout_title">Screen layout</string>
+    <string name="layout_full">Full</string>
+    <string name="layout_easy">Easy</string>
+    <string name="layout_full_help">Every tool stays on the screen. Choose Easy for large buttons and few words.</string>
+    <string name="layout_easy_help">Large buttons, few words. Your books and your place stay the same.</string>
+    <string name="easy_previous">Back</string>
+    <string name="easy_next">Forward</string>
+    <string name="easy_more">More</string>
+    <string name="easy_sleep">Sleep</string>
+    <string name="easy_save_sentence">Save sentence</string>
+    <string name="easy_sentence_saved">Sentence saved</string>
+    <string name="easy_change_voice">Change voice</string>
+    <string name="easy_to_full">Switch to full view</string>
+    <string name="easy_finished">Finished books</string>
+    <string name="easy_goal">Goal: %1$s</string>
+    <string name="easy_empty_title">You have no books yet</string>
+    <string name="easy_slower">Slower</string>
+    <string name="easy_faster">Faster</string>
 </resources>

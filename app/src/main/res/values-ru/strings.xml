@@ -703,4 +703,23 @@
     <string name="import_none_found">В этой папке нет файлов EPUB или PDF.</string>
     <string name="import_folder_lost_title">Папка недоступна</string>
     <string name="import_folder_lost_body">Prosona больше не может открыть эту папку. Возможно, её переместили, переименовали или удалили либо доступ к ней отозван. Твои книги по-прежнему в библиотеке. Подключи папку снова, чтобы продолжить синхронизацию.</string>
+    <!-- v1.9.0 spec §6: Easy view. -->
+    <string name="layout_title">Вид экрана</string>
+    <string name="layout_full">Полный</string>
+    <string name="layout_easy">Простой</string>
+    <string name="layout_full_help">Все инструменты остаются на экране. Выбери «Простой», если нужны большие кнопки и мало текста.</string>
+    <string name="layout_easy_help">Большие кнопки, мало текста. Твои книги и место в них не меняются.</string>
+    <string name="easy_previous">Назад</string>
+    <string name="easy_next">Вперёд</string>
+    <string name="easy_more">Ещё</string>
+    <string name="easy_sleep">Сон</string>
+    <string name="easy_save_sentence">Сохранить фразу</string>
+    <string name="easy_sentence_saved">Фраза сохранена</string>
+    <string name="easy_change_voice">Сменить голос</string>
+    <string name="easy_to_full">Перейти к полному виду</string>
+    <string name="easy_finished">Прочитанные книги</string>
+    <string name="easy_goal">Цель: %1$s</string>
+    <string name="easy_empty_title">У тебя пока нет книг</string>
+    <string name="easy_slower">Медленнее</string>
+    <string name="easy_faster">Быстрее</string>
 </resources>

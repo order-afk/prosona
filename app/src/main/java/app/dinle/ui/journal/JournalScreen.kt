@@ -1,5 +1,6 @@
 package app.dinle.ui.journal
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -31,20 +32,28 @@ import app.dinle.core.model.BookId
 import app.dinle.ui.common.DailyGoalSheet
 import app.dinle.ui.common.TabTopBar
 import app.dinle.ui.common.screenMargin
+import app.dinle.ui.easy.EasyFinished
+import app.dinle.ui.easy.EasyIcon
+import app.dinle.ui.easy.EasyJournal
+import app.dinle.ui.easy.EasyTone
+import app.dinle.ui.easy.EasyTopBar
 import app.dinle.ui.library.PendingBookSheet
 import app.dinle.ui.nav.Navigator
 import app.dinle.ui.nav.Route
 import app.dinle.ui.theme.StatusBarOnFlood
+import app.dinle.ui.theme.bookSeeds
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 /**
  * The Journal tab: the streak in the book's colour, then totals, a month of activity, the saved sentences, this year's
  * finished books, where the time went, and the daily goal. Independent keyed items on the page itself, without cards.
+ * [easy]: v1.9.0 Easy view's, over the same state.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun JournalScreen(container: AppContainer, navigator: Navigator) {
+fun JournalScreen(container: AppContainer, navigator: Navigator, easy: Boolean = false) {
     val vm: JournalViewModel = viewModel(
         factory = viewModelFactory {
             initializer {
@@ -68,15 +77,36 @@ fun JournalScreen(container: AppContainer, navigator: Navigator) {
     val scope = rememberCoroutineScope()
     val resources = LocalResources.current
 
-    StatusBarOnFlood(true)
+    // Easy view: the finished books are a page of their own, over the Journal.
+    var showFinished by rememberSaveable { mutableStateOf(false) }
+    BackHandler(enabled = easy && showFinished) { showFinished = false }
+    val openFinished = { id: BookId -> if (id in state.pendingIds) pendingFor = id.value else navigator.push(Route.Reader(id)) }
+    val openSettings = { navigator.push(Route.Settings) }
+
+    StatusBarOnFlood(!easy)
     Scaffold(
         topBar = {
-            TabTopBar(stringResource(R.string.tab_journal), onSettings = { navigator.push(Route.Settings) }, flood = true)
+            when {
+                easy && showFinished -> EasyTopBar(stringResource(R.string.easy_finished), EasyTone.PLAIN, onBack = { showFinished = false })
+                easy -> EasyTopBar(stringResource(R.string.tab_journal), EasyTone.PALE) { EasyIcon(R.drawable.ic_tune, stringResource(R.string.cd_settings), openSettings) }
+                else -> TabTopBar(stringResource(R.string.tab_journal), openSettings, flood = true)
+            }
         },
         snackbarHost = { SnackbarHost(snackbar) },
     ) { padding ->
         // Before that it would be a lost streak, for a moment.
         if (!state.loaded) return@Scaffold
+        if (easy) {
+            val place = Modifier.padding(padding)
+            if (showFinished) {
+                val seeds by remember(state.finished) { bookSeeds(container.settingsRepository.settings, flowOf(state.finished.map { it.book }), container::seedOf) }
+                    .collectAsStateWithLifecycle(emptyMap())
+                EasyFinished(state.finished, seeds, { openFinished(it.book.id) }, place)
+            } else {
+                EasyJournal(state, onGoal = { editingGoal = true }, onBookmarks = { navigator.push(Route.Quotes) }, onFinished = { showFinished = true }, place)
+            }
+            return@Scaffold
+        }
         val inset = Modifier.padding(horizontal = screenMargin())
         val quotes = if (savedCount > 0) {
             pluralStringResource(R.plurals.journal_quotes_count, savedCount, savedCount)
@@ -106,12 +136,7 @@ fun JournalScreen(container: AppContainer, navigator: Navigator) {
                 )
             }
             item(key = "finished") {
-                FinishedShelf(
-                    state.finishedThisYear,
-                    onOpen = { book ->
-                        if (book.id in state.pendingIds) pendingFor = book.id.value else navigator.push(Route.Reader(book.id))
-                    },
-                )
+                FinishedShelf(state.finishedThisYear, onOpen = { openFinished(it.id) })
             }
             item(key = "breakdown") { BreakdownBars(state.monthBreakdown, state.month, inset) }
             item(key = "goal") {

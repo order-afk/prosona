@@ -672,4 +672,23 @@
     <string name="import_none_found">Não há arquivos EPUB ou PDF nesta pasta.</string>
     <string name="import_folder_lost_title">Pasta indisponível</string>
     <string name="import_folder_lost_body">O Prosona não consegue mais abrir esta pasta. Ela pode ter sido movida, renomeada ou excluída, ou o acesso foi retirado. Seus livros continuam na biblioteca. Vincule a pasta de novo para continuar sincronizando.</string>
+    <!-- v1.9.0 spec §6: Easy view. -->
+    <string name="layout_title">Layout da tela</string>
+    <string name="layout_full">Completo</string>
+    <string name="layout_easy">Fácil</string>
+    <string name="layout_full_help">Todas as ferramentas ficam na tela. Escolha Fácil para botões grandes e pouco texto.</string>
+    <string name="layout_easy_help">Botões grandes, pouco texto. Seus livros e o ponto onde você parou continuam iguais.</string>
+    <string name="easy_previous">Voltar</string>
+    <string name="easy_next">Avançar</string>
+    <string name="easy_more">Mais</string>
+    <string name="easy_sleep">Dormir</string>
+    <string name="easy_save_sentence">Salvar frase</string>
+    <string name="easy_sentence_saved">Frase salva</string>
+    <string name="easy_change_voice">Mudar a voz</string>
+    <string name="easy_to_full">Mudar para a tela completa</string>
+    <string name="easy_finished">Livros concluídos</string>
+    <string name="easy_goal">Meta: %1$s</string>
+    <string name="easy_empty_title">Você ainda não tem livros</string>
+    <string name="easy_slower">Mais devagar</string>
+    <string name="easy_faster">Mais rápido</string>
 </resources>

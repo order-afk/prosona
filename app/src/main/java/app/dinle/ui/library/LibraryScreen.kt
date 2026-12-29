@@ -48,6 +48,11 @@ import app.dinle.ui.common.NoVoicesStrip
 import app.dinle.ui.common.bleed
 import app.dinle.ui.common.messageRes
 import app.dinle.ui.common.screenMargin
+import app.dinle.ui.easy.EasyEmpty
+import app.dinle.ui.easy.EasyIcon
+import app.dinle.ui.easy.EasyTiles
+import app.dinle.ui.easy.EasyTone
+import app.dinle.ui.easy.EasyTopBar
 import app.dinle.ui.nav.Navigator
 import app.dinle.ui.nav.Route
 import app.dinle.ui.theme.StatusBarOnFlood
@@ -60,7 +65,12 @@ internal const val TWO_COLUMN_FONT_SCALE = 1.5f
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun LibraryScreen(container: AppContainer, navigator: Navigator) {
+fun LibraryScreen(
+    container: AppContainer,
+    navigator: Navigator,
+    /** v1.9.0 spec §6: Easy view's tiles; search, adding and a book's options are the same. */
+    easy: Boolean = false,
+) {
     val vm: LibraryViewModel = viewModel(
         factory = viewModelFactory {
             initializer {
@@ -93,6 +103,9 @@ fun LibraryScreen(container: AppContainer, navigator: Navigator) {
     var pendingFor by rememberSaveable { mutableStateOf<String?>(null) }
     var shelfManager by rememberSaveable { mutableStateOf(false) }
     var focusCreate by rememberSaveable { mutableStateOf(false) }
+
+    // Easy view has no filters: one left on in Full view would hide books with nothing on the screen to say so.
+    LaunchedEffect(easy) { if (easy) vm.showAll() }
 
     val closeSearch = {
         vm.setSearchText("")
@@ -127,21 +140,29 @@ fun LibraryScreen(container: AppContainer, navigator: Navigator) {
     StatusBarOnFlood(false)
     Scaffold(
         topBar = {
-            LibraryTopBar(
-                searching = searching,
-                searchText = state.query.text,
-                viewMode = state.viewMode,
-                importing = state.importing,
-                hasBooks = state.totalBooks > 0,
-                onOpenSearch = { searching = true },
-                onSearchText = vm::setSearchText,
-                onCloseSearch = closeSearch,
-                onToggleView = {
-                    vm.setViewMode(if (state.viewMode == LibraryViewMode.SPINES) LibraryViewMode.COVERS else LibraryViewMode.SPINES)
-                },
-                onAdd = addBook,
-                onSettings = { navigator.push(Route.Settings) },
-            )
+            if (easy && !searching) {
+                EasyTopBar(stringResource(R.string.library_title), EasyTone.PLAIN) {
+                    if (state.totalBooks > 0) EasyIcon(R.drawable.ic_search, stringResource(R.string.library_search), { searching = true })
+                    EasyIcon(R.drawable.ic_add, stringResource(R.string.library_add_book), addBook, enabled = !state.importing)
+                    EasyIcon(R.drawable.ic_tune, stringResource(R.string.cd_settings), { navigator.push(Route.Settings) })
+                }
+            } else {
+                LibraryTopBar(
+                    searching = searching,
+                    searchText = state.query.text,
+                    viewMode = state.viewMode,
+                    importing = state.importing,
+                    hasBooks = state.totalBooks > 0,
+                    onOpenSearch = { searching = true },
+                    onSearchText = vm::setSearchText,
+                    onCloseSearch = closeSearch,
+                    onToggleView = {
+                        vm.setViewMode(if (state.viewMode == LibraryViewMode.SPINES) LibraryViewMode.COVERS else LibraryViewMode.SPINES)
+                    },
+                    onAdd = addBook,
+                    onSettings = { navigator.push(Route.Settings) },
+                )
+            }
         },
         snackbarHost = { SnackbarHost(snackbar) },
     ) { padding ->
@@ -153,7 +174,7 @@ fun LibraryScreen(container: AppContainer, navigator: Navigator) {
             { NoVoicesStrip(onGetVoices = { navigator.push(Route.Models) }) }
         }
         Column(Modifier.fillMaxSize().padding(padding)) {
-            if (state.totalBooks > 0) {
+            if (state.totalBooks > 0 && !easy) {
                 FilterTabs(
                     query = state.query,
                     shelves = state.shelves,
@@ -167,6 +188,8 @@ fun LibraryScreen(container: AppContainer, navigator: Navigator) {
             state.batch?.let { ImportProgressBar(it, onStop = vm::stopBatch) }
             Box(Modifier.weight(1f)) {
                 when {
+                    easy && state.totalBooks == 0 -> EasyEmpty(state.importing, addBook)
+                    easy && state.items.isNotEmpty() -> EasyTiles(state.items, state.seeds, openBook, onOptions = { optionsFor = it.book.id.value })
                     state.totalBooks == 0 || state.items.isEmpty() -> MessageColumn(banner) {
                         if (state.totalBooks == 0) EmptyShelf(state.importing, addBook) else NoResults()
                     }

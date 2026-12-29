@@ -672,4 +672,23 @@
     <string name="import_none_found">În acest dosar nu sunt fișiere EPUB sau PDF.</string>
     <string name="import_folder_lost_title">Dosar indisponibil</string>
     <string name="import_folder_lost_body">Prosona nu mai poate deschide acest dosar. Poate a fost mutat, redenumit sau șters ori accesul a fost retras. Cărțile tale sunt în continuare în bibliotecă. Asociază din nou dosarul ca să continui sincronizarea.</string>
+    <!-- v1.9.0 spec §6: Easy view. -->
+    <string name="layout_title">Aspectul ecranului</string>
+    <string name="layout_full">Complet</string>
+    <string name="layout_easy">Simplu</string>
+    <string name="layout_full_help">Toate uneltele rămân pe ecran. Alege Simplu pentru butoane mari și puține cuvinte.</string>
+    <string name="layout_easy_help">Butoane mari, puține cuvinte. Cărțile și locul unde ai rămas nu se schimbă.</string>
+    <string name="easy_previous">Înapoi</string>
+    <string name="easy_next">Înainte</string>
+    <string name="easy_more">Altele</string>
+    <string name="easy_sleep">Somn</string>
+    <string name="easy_save_sentence">Salvează propoziția</string>
+    <string name="easy_sentence_saved">Propoziție salvată</string>
+    <string name="easy_change_voice">Schimbă vocea</string>
+    <string name="easy_to_full">Treci la ecranul complet</string>
+    <string name="easy_finished">Cărți terminate</string>
+    <string name="easy_goal">Obiectiv: %1$s</string>
+    <string name="easy_empty_title">Nu ai încă nicio carte</string>
+    <string name="easy_slower">Mai încet</string>
+    <string name="easy_faster">Mai repede</string>
 </resources>

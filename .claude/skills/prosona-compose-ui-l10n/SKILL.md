@@ -60,7 +60,7 @@ StateFlow, Turkish-I and `Locale.ROOT` rules; this skill covers the screen-level
   states) → **Rhythm** (`Calm` · `Natural` · `Brisk`) → **Speed** → Voice → Sleep → Pronunciation. Persona
   availability comes only from `personaAvailability(...)`: Persona is disabled with `narration_no_cast` in
   `NO_DISTINCT_CAST`, never because of a character count.
-- **Settings** is exactly four groups: **Appearance & Reading** (colour, app theme, reader theme, text, follow voice) ·
+- **Settings** is exactly four groups: **Appearance & Reading** (screen layout, colour, app theme, reader theme, text, follow voice) ·
   **Listening & Voices** (default narration, skip cues, Rhythm, Default speed, pause scale, background playback help;
   then the voices card: the safety-net note, one row per engine × language that has a book or its
   own voice pack (`voiceLanguages`), Manage voice packs, Pronunciation) ·
@@ -154,13 +154,29 @@ new input to the turn estimate becomes a key too.
 - **The book's** (`LanguageProfile.isRtl`, via `BookDirection`): pages, swipe, `tapZone`, `ReaderBlock` bars, the page
   scrubber, the Read-mode progress bar and the generated cover. Never derive it from the UI.
 - **Time's** (`MediaDirection`, always left to right, Material's rule for media): the transport (speed and sleep
-  included) and the audio progress in `ListenBar` and the Listen stage. Their icons are never `autoMirrored`.
+  included) and the audio progress in `ListenBar`, the Listen stage and Easy view. Their icons are never `autoMirrored`.
 
 TalkBack reads a window left to right unless a traversal group says otherwise (Material's `Surface` is not one):
 `DinleTheme` sets it for the app; every `AlertDialog` / `Dialog` needs `Modifier.readInLayoutDirection()`.
 
 A book's title in the chrome takes `forBookText()`, a figure such as `1.2×` takes `forFigures()`, a hand-drawn progress
 bar goes through `progressSpan`. Tests: `LayoutDirectionsTest`, `RtlAuditTest`, `HighlightGeometryTest`.
+
+## Rule 9: Easy view
+
+Easy view (v1.9.0 spec §6, `ui/easy`) is a second set of bodies over the same hosts and ViewModels. `Settings.easyView` says
+which one is shown; the app reads it from `AppContainer.easyView`, so the first frame is already right.
+
+- **The coloured area is the one to press.** One `EasyTone.MAIN` action per screen, the largest thing on it (the Journal's two
+  doors share it); everything else is `PALE` or `PLAIN`. Every picture has a word, except in a top bar and on a panel.
+- Build with `EasyArea` (picture and word share a bounded area), `EasyFill` (the main area takes what the rest leaves, and the
+  screen scrolls before anything is cut), `EasyRow` and `EasyChoice`. Touch targets are at least 56 dp.
+- Sizes follow the window: `easyTall()` (640 dp), `easyRoomy()` (720 dp), `easyWide()` (on its side).
+- In the reader the bars never hide, Listen, Sync and Read share one page box, and pages always turn.
+- A new Full view feature needs no Easy twin: "Switch to full view" is the way to it. A new **setting** must make sense in both.
+- Every Easy screen goes into `EasySurfaces.ALL` in its widest state: `LayoutMatrixTest` reads it in 22 languages,
+  `EasyScreensTest` on six phone sizes. Behaviour is in `EasyViewTest`.
+- `null` in `Settings.screenLayout` means nobody has chosen; `write(...)` leaves the key out. Never store a default there.
 
 ## Key file map
 
@@ -184,6 +200,7 @@ bar goes through `progressSpan`. Tests: `LayoutDirectionsTest`, `RtlAuditTest`, 
 | Settings state, `setSpeed` | `app/src/main/java/app/dinle/ui/settings/SettingsViewModel.kt` |
 | Friendly voice-pack labels | `app/src/main/java/app/dinle/ui/common/VoicePackNames.kt` |
 | Manage voice packs (the only raw ids) | `app/src/main/java/app/dinle/ui/models/ModelsScreen.kt` |
+| Easy view: areas and bars; tabs; reader; More, sleep, voices | `app/src/main/java/app/dinle/ui/easy/EasyArea.kt`; `EasyNow.kt`, `EasyLibrary.kt`, `EasyJournal.kt`; `EasyReader.kt`, `EasyListen.kt`; `EasyMore.kt` |
 | Tabs: top bar, tab bar, coloured areas | `app/src/main/java/app/dinle/ui/common/TabTopBar.kt`, `Flood.kt`, `ThinBar.kt`, `app/src/main/java/app/dinle/ui/navigation/MainShell.kt` |
 | Status-bar icons over the book's colour | `StatusBarOnFlood` in `app/src/main/java/app/dinle/ui/theme/SystemBars.kt` |
 | Place, percent and time left of a book | `app/src/main/java/app/dinle/domain/library/BookPlace.kt` |

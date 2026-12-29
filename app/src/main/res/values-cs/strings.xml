@@ -690,4 +690,23 @@
     <string name="import_none_found">V této složce nejsou žádné soubory EPUB ani PDF.</string>
     <string name="import_folder_lost_title">Složka není dostupná</string>
     <string name="import_folder_lost_body">Prosona už tuto složku nemůže otevřít. Možná byla přesunuta, přejmenována nebo smazána, nebo byl odebrán přístup. Tvoje knihy jsou stále v knihovně. Chceš-li dál synchronizovat, propoj složku znovu.</string>
+    <!-- v1.9.0 spec §6: Easy view. -->
+    <string name="layout_title">Rozložení obrazovky</string>
+    <string name="layout_full">Plné</string>
+    <string name="layout_easy">Snadné</string>
+    <string name="layout_full_help">Všechny nástroje zůstávají na obrazovce. Pro velká tlačítka a málo textu zvol Snadné.</string>
+    <string name="layout_easy_help">Velká tlačítka, málo textu. Tvé knihy i místo, kde jsi skončil, zůstávají stejné.</string>
+    <string name="easy_previous">Zpět</string>
+    <string name="easy_next">Vpřed</string>
+    <string name="easy_more">Další</string>
+    <string name="easy_sleep">Spánek</string>
+    <string name="easy_save_sentence">Uložit větu</string>
+    <string name="easy_sentence_saved">Věta uložena</string>
+    <string name="easy_change_voice">Změnit hlas</string>
+    <string name="easy_to_full">Přepnout na plné zobrazení</string>
+    <string name="easy_finished">Dočtené knihy</string>
+    <string name="easy_goal">Cíl: %1$s</string>
+    <string name="easy_empty_title">Zatím nemáš žádné knihy</string>
+    <string name="easy_slower">Pomaleji</string>
+    <string name="easy_faster">Rychleji</string>
 </resources>

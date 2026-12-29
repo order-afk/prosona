@@ -334,14 +334,14 @@ private fun PlayButton(listen: ListenState, look: TransportLook, onClick: () -> 
 
 /** The words under the moon for a set sleep timer; null (the moon alone) while it is off. */
 @Composable
-private fun sleepLabel(listen: ListenState): String? = when {
+internal fun sleepLabel(listen: ListenState): String? = when {
     listen.sleepAtMillis != null -> clockTime(listen.sleepAtMillis)
     listen.sleepTimer == SleepTimer.EndOfChapter -> stringResource(R.string.dock_sleep_chapter_end)
     else -> null
 }
 
 @Composable
-private fun sleepDescription(listen: ListenState): String = when {
+internal fun sleepDescription(listen: ListenState): String = when {
     listen.sleepAtMillis != null -> stringResource(R.string.cd_sleep_on, clockTime(listen.sleepAtMillis))
     listen.sleepTimer == SleepTimer.EndOfChapter -> stringResource(R.string.cd_sleep_on, stringResource(R.string.sleep_end_of_chapter))
     else -> stringResource(R.string.cd_sleep_off)

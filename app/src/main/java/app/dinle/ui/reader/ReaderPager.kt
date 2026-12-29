@@ -134,21 +134,27 @@ internal fun ReaderPager(
     probe: ViewportProbe,
     onBack: () -> Unit,
     savedStarts: Set<Int>,
-    onToggleChrome: () -> Unit,
+    /** What a tap in the middle of the page does; null (Easy view, whose bars never hide): nothing. */
+    onToggleChrome: (() -> Unit)?,
     /** §14.3: the compact page row (scrubber, `‹ X`, tappable counter) exists only while the chrome shows. */
     chromeVisible: Boolean,
     /** v1.4.0 polish: the confirmed cover page's spine index, if the book has one. */
     cover: Int?,
     /** While the chrome shows: where the page row and the chip float above it; null keeps them on their band. */
     overlay: PageOverlay? = null,
+    /** v1.9.0 Easy view: no page row and so no band for it, and nothing on the page in small letters. */
+    easy: Boolean = false,
+    /** v1.9.0 Easy view's Sync: the sentence heard in the text's own colour, the rest of the page quieter. */
+    spotlight: Boolean = false,
 ) {
+    val band = if (easy) 0.dp else BAND_HEIGHT
     // Saveable here, above the pagination: rotation re-paginates (ChapterPages leaves composition meanwhile), and an
     // open "Go to page" dialog should survive it. ReaderScreen keys this per chapter, so a chapter change closes it.
     val goToOpen = rememberSaveable { mutableStateOf(false) }
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val density = LocalDensity.current
-        val pagerHeightPx = constraints.maxHeight - with(density) { BAND_HEIGHT.roundToPx() }
-        val slices = rememberReaderPages(chapter, bookStyle, maxWidth, constraints.maxHeight)
+        val pagerHeightPx = constraints.maxHeight - with(density) { band.roundToPx() }
+        val slices = rememberReaderPages(chapter, bookStyle, maxWidth, constraints.maxHeight, band)
         if (slices == null) {
             // Never a stale page: until this chapter is paginated for this box and style, only a spinner.
             CircularProgressIndicator(Modifier.align(Alignment.Center).size(32.dp), strokeWidth = 3.dp)
@@ -166,6 +172,9 @@ internal fun ReaderPager(
                 goToOpen = goToOpen,
                 cover = cover,
                 overlay = overlay,
+                band = band,
+                easy = easy,
+                spotlight = spotlight,
             )
         }
     }
@@ -177,10 +186,10 @@ internal fun ReaderPager(
  * modes count the same pages and a switch at one place keeps `x / y`. Null while computing.
  */
 @Composable
-internal fun rememberReaderPages(chapter: ChapterText, bookStyle: TextStyle, areaWidth: Dp, areaHeightPx: Int): List<PageSlice>? {
+internal fun rememberReaderPages(chapter: ChapterText, bookStyle: TextStyle, areaWidth: Dp, areaHeightPx: Int, band: Dp = BAND_HEIGHT): List<PageSlice>? {
     val density = LocalDensity.current
     val pageWidthPx = with(density) { minOf(areaWidth, PAGE_MAX_WIDTH).roundToPx() }
-    val pagerHeightPx = areaHeightPx - with(density) { BAND_HEIGHT.roundToPx() }
+    val pagerHeightPx = areaHeightPx - with(density) { band.roundToPx() }
     val textHeightPx = pagerHeightPx - with(density) { PAGE_TOP_PADDING.roundToPx() }
     val reservePx = with(density) { HEADER_RESERVE.roundToPx() }
     return rememberPagination(chapter, bookStyle, pageWidthPx, textHeightPx, reservePx)
@@ -260,13 +269,16 @@ private fun ChapterPages(
     probe: ViewportProbe,
     onBack: () -> Unit,
     savedStarts: Set<Int>,
-    onToggleChrome: () -> Unit,
+    onToggleChrome: (() -> Unit)?,
     slices: List<PageSlice>,
     pagerHeight: Dp,
     chromeVisible: Boolean,
     goToOpen: MutableState<Boolean>,
     cover: Int?,
     overlay: PageOverlay?,
+    band: Dp,
+    easy: Boolean,
+    spotlight: Boolean,
 ) {
     val chapterIndex = state.chapterIndex
     // Textless spine items are stepped over; before the first real chapter only the cover page, if there is one.
@@ -402,6 +414,11 @@ private fun ChapterPages(
         vm.onUserDrag()
         scope.launch { pagerState.animateScrollToPage(target) }
     }
+    val currentTurn by rememberUpdatedState(::turn)
+    DisposableEffect(pagerState, probe) {
+        probe.pageTurner = { currentTurn(it) }
+        onDispose { probe.pageTurner = null }
+    }
 
     // A scrubber, dialog or way-back jump is the user's: like a swipe it breaks follow while listening and is saved
     // after 800 ms idle (the settled-page collector). It goes straight to the page: animating through 80 pages helps
@@ -430,15 +447,18 @@ private fun ChapterPages(
     val currentSlice = pages.sliceIndexOf(pagerState.currentPage)
 
     Box(Modifier.fillMaxSize()) {
-        PagerColumn(pagerState, pagerHeight) { page ->
+        PagerColumn(pagerState, pagerHeight, band) { page ->
             PageGestures(onTurn = ::turn, onToggleChrome = onToggleChrome) { hitTester ->
                 val slice = pages.sliceIndexOf(page)
                 when {
                     slice != null && isCover -> CoverPageContent(vm)
                     slice != null -> PageText(
                         book, chapter, chapterIndex, slices[slice], isFirst = slice == 0,
-                        marks = { f -> fragmentMarks(chapter, f, spoken, listen.active, selected, savedStarts) },
-                        bookStyle = bookStyle,
+                        // In the spotlight a paused sentence stays lit: it is where the voice goes on.
+                        marks = { f -> fragmentMarks(chapter, f, spoken, listen.active || spotlight, selected, savedStarts) },
+                        bookStyle = if (spotlight && spoken != null) bookStyle.copy(color = MaterialTheme.colorScheme.onSurfaceVariant) else bookStyle,
+                        spotlight = bookStyle.color.takeIf { spotlight },
+                        easy = easy,
                         vm = vm,
                         hitTester = hitTester,
                     )
@@ -493,13 +513,13 @@ private fun ChapterPages(
  * chrome.
  */
 @Composable
-private fun PagerColumn(pagerState: PagerState, pagerHeight: Dp, page: @Composable (Int) -> Unit) {
+private fun PagerColumn(pagerState: PagerState, pagerHeight: Dp, band: Dp, page: @Composable (Int) -> Unit) {
     Column(Modifier.fillMaxSize()) {
         HorizontalPager(
             state = pagerState,
             modifier = Modifier.fillMaxWidth().height(pagerHeight),
         ) { page(it) }
-        Spacer(Modifier.fillMaxWidth().height(BAND_HEIGHT))
+        Spacer(Modifier.fillMaxWidth().height(band))
     }
 }
 
@@ -584,7 +604,7 @@ private class FragmentHitTester {
 @Composable
 private fun PageGestures(
     onTurn: (Int) -> Unit,
-    onToggleChrome: () -> Unit,
+    onToggleChrome: (() -> Unit)?,
     content: @Composable (FragmentHitTester) -> Unit,
 ) {
     val hitTester = remember { FragmentHitTester() }
@@ -605,7 +625,7 @@ private fun PageGestures(
                         when (tapZone(pos.x, size.width.toFloat(), rtl)) {
                             TapZone.PREVIOUS_PAGE -> turn(-1)
                             TapZone.NEXT_PAGE -> turn(1)
-                            TapZone.TOGGLE_CHROME -> toggle()
+                            TapZone.TOGGLE_CHROME -> toggle?.invoke()
                         }
                     },
                     onLongPress = { pos ->
@@ -617,10 +637,10 @@ private fun PageGestures(
                 )
             }
             .semantics {
-                customActions = listOf(
+                customActions = listOfNotNull(
                     CustomAccessibilityAction(previousLabel) { turn(-1); true },
                     CustomAccessibilityAction(nextLabel) { turn(1); true },
-                    CustomAccessibilityAction(toggleLabel) { toggle(); true },
+                    toggle?.let { CustomAccessibilityAction(toggleLabel) { it(); true } },
                 )
             },
         contentAlignment = Alignment.TopCenter,
@@ -639,6 +659,8 @@ private fun PageText(
     isFirst: Boolean,
     marks: (PageFragment) -> BlockMarks,
     bookStyle: TextStyle,
+    spotlight: Color?,
+    easy: Boolean,
     vm: ReaderViewModel,
     hitTester: FragmentHitTester,
 ) {
@@ -653,7 +675,7 @@ private fun PageText(
             .fillMaxSize()
             .padding(start = PAGE_SIDE_PADDING, end = PAGE_SIDE_PADDING, top = PAGE_TOP_PADDING),
     ) {
-        if (isFirst) CompactChapterHeader(book, chapter, chapterIndex, shaping)
+        if (isFirst) CompactChapterHeader(book, chapter, chapterIndex, shaping, if (easy) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.labelMedium)
         if (chapter.blocks.isEmpty()) {
             Text(
                 stringResource(R.string.reader_empty_chapter),
@@ -677,6 +699,7 @@ private fun PageText(
                     gesturesEnabled = false,
                     showBullet = f.isBlockStart,
                     onTextPositioned = { hitTester.position(i, it) },
+                    spotlight = spotlight,
                 )
             }
         }
@@ -685,7 +708,7 @@ private fun PageText(
 
 /** Page 1's header in [HEADER_RESERVE]: VERTICAL's ChapterHeader, compacted (its links are the sentinel pages). */
 @Composable
-private fun CompactChapterHeader(book: Book, chapter: ChapterText, index: Int, shaping: ReaderTextShaping) {
+private fun CompactChapterHeader(book: Book, chapter: ChapterText, index: Int, shaping: ReaderTextShaping, count: TextStyle) {
     val colors = MaterialTheme.colorScheme
     Column(Modifier.fillMaxWidth().height(HEADER_RESERVE).clipToBounds()) {
         Spacer(Modifier.height(8.dp))
@@ -696,7 +719,7 @@ private fun CompactChapterHeader(book: Book, chapter: ChapterText, index: Int, s
                 ReadableChapters.displayNumber(book.chapters, index),
                 ReadableChapters.displayTotal(book.chapters),
             ),
-            style = MaterialTheme.typography.labelMedium.copy(fontFeatureSettings = TABULAR_NUMS).forUiTextOnPage(),
+            style = count.copy(fontFeatureSettings = TABULAR_NUMS).forUiTextOnPage(),
             color = colors.onSurfaceVariant,
         )
         val title = book.chapters.getOrNull(index)?.title.orEmpty()

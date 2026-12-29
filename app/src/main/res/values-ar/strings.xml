@@ -741,4 +741,23 @@
     <string name="import_none_found">لا توجد ملفات EPUB أو PDF في هذا المجلد.</string>
     <string name="import_folder_lost_title">المجلد غير متاح</string>
     <string name="import_folder_lost_body">لم يعد بإمكان Prosona فتح هذا المجلد. ربما نُقل أو أُعيدت تسميته أو حُذف، أو أُلغي الوصول إليه. ما زالت كتبك في المكتبة. اربط المجلد من جديد لمتابعة المزامنة.</string>
+    <!-- v1.9.0 spec §6: Easy view. -->
+    <string name="layout_title">تخطيط الشاشة</string>
+    <string name="layout_full">كامل</string>
+    <string name="layout_easy">سهل</string>
+    <string name="layout_full_help">تبقى كل الأدوات على الشاشة. اختر «سهل» للحصول على أزرار كبيرة وكلمات قليلة.</string>
+    <string name="layout_easy_help">أزرار كبيرة وكلمات قليلة. تبقى كتبك وموضعك فيها كما هي.</string>
+    <string name="easy_previous">السابق</string>
+    <string name="easy_next">التالي</string>
+    <string name="easy_more">المزيد</string>
+    <string name="easy_sleep">النوم</string>
+    <string name="easy_save_sentence">احفظ الجملة</string>
+    <string name="easy_sentence_saved">حُفظت الجملة</string>
+    <string name="easy_change_voice">غيّر الصوت</string>
+    <string name="easy_to_full">انتقل إلى العرض الكامل</string>
+    <string name="easy_finished">الكتب المكتملة</string>
+    <string name="easy_goal">الهدف: %1$s</string>
+    <string name="easy_empty_title">ليس لديك كتب بعد</string>
+    <string name="easy_slower">أبطأ</string>
+    <string name="easy_faster">أسرع</string>
 </resources>

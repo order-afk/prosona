@@ -80,6 +80,9 @@ private const val NO_LIGATURES: String = "'liga' 0"
 /** Numbers that change in place (percent, speed, sleep time, chapter n of m) keep their width. */
 const val TABULAR_NUMS: String = "'tnum', $NO_LIGATURES"
 
+/** The book text's usual size, at a font scale of 1. */
+const val BOOK_TEXT_SP: Float = 18f
+
 /**
  * Spec §5.3: the book text. [shaping] gives the locale (hyphenation, Turkish `locl`) and, for Turkish, turns the
  * `fi` ligature off (N8, which supersedes D9). No lineHeightStyle is set: the probe was tuned on the defaults.
@@ -95,8 +98,8 @@ fun bookTextStyle(
     shaping.applyTo(
         TextStyle(
             fontFamily = fontFamily,
-            fontSize = 18.sp * fontScale,
-            lineHeight = 18.sp * fontScale * lineHeight,
+            fontSize = BOOK_TEXT_SP.sp * fontScale,
+            lineHeight = BOOK_TEXT_SP.sp * fontScale * lineHeight,
             color = color,
             textAlign = TextAlign.Start,
             lineBreak = LineBreak.Paragraph,

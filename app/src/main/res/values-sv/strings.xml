@@ -667,4 +667,23 @@
     <string name="import_none_found">Det finns inga EPUB- eller PDF-filer i den här mappen.</string>
     <string name="import_folder_lost_title">Mappen är inte tillgänglig</string>
     <string name="import_folder_lost_body">Prosona kan inte längre öppna mappen. Den kan ha flyttats, bytt namn eller tagits bort, eller så har åtkomsten dragits in. Dina böcker finns kvar i biblioteket. Länka mappen igen för att fortsätta synka.</string>
+    <!-- v1.9.0 spec §6: Easy view. -->
+    <string name="layout_title">Skärmlayout</string>
+    <string name="layout_full">Full</string>
+    <string name="layout_easy">Enkel</string>
+    <string name="layout_full_help">Alla verktyg finns kvar på skärmen. Välj Enkel för stora knappar och lite text.</string>
+    <string name="layout_easy_help">Stora knappar, lite text. Dina böcker och var du var ändras inte.</string>
+    <string name="easy_previous">Bakåt</string>
+    <string name="easy_next">Framåt</string>
+    <string name="easy_more">Mer</string>
+    <string name="easy_sleep">Sömn</string>
+    <string name="easy_save_sentence">Spara mening</string>
+    <string name="easy_sentence_saved">Mening sparad</string>
+    <string name="easy_change_voice">Byt röst</string>
+    <string name="easy_to_full">Byt till full vy</string>
+    <string name="easy_finished">Utlästa böcker</string>
+    <string name="easy_goal">Mål: %1$s</string>
+    <string name="easy_empty_title">Du har inga böcker än</string>
+    <string name="easy_slower">Långsammare</string>
+    <string name="easy_faster">Snabbare</string>
 </resources>

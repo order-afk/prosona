@@ -659,4 +659,23 @@
     <string name="import_none_found">In diesem Ordner sind keine EPUB- oder PDF-Dateien.</string>
     <string name="import_folder_lost_title">Ordner nicht verfügbar</string>
     <string name="import_folder_lost_body">Prosona kann diesen Ordner nicht mehr öffnen. Vielleicht wurde er verschoben, umbenannt oder gelöscht, oder der Zugriff wurde entzogen. Deine Bücher sind weiterhin in der Bibliothek. Verknüpfe den Ordner neu, um weiter abzugleichen.</string>
+    <!-- v1.9.0 spec §6: Easy view. -->
+    <string name="layout_title">Bildschirmansicht</string>
+    <string name="layout_full">Voll</string>
+    <string name="layout_easy">Einfach</string>
+    <string name="layout_full_help">Alle Werkzeuge bleiben auf dem Bildschirm. Wähle „Einfach“ für große Tasten und wenig Text.</string>
+    <string name="layout_easy_help">Große Tasten, wenig Text. Deine Bücher und deine Lesestelle bleiben gleich.</string>
+    <string name="easy_previous">Zurück</string>
+    <string name="easy_next">Weiter</string>
+    <string name="easy_more">Mehr</string>
+    <string name="easy_sleep">Schlaf</string>
+    <string name="easy_save_sentence">Satz speichern</string>
+    <string name="easy_sentence_saved">Satz gespeichert</string>
+    <string name="easy_change_voice">Stimme wechseln</string>
+    <string name="easy_to_full">Zur vollen Ansicht</string>
+    <string name="easy_finished">Beendete Bücher</string>
+    <string name="easy_goal">Ziel: %1$s</string>
+    <string name="easy_empty_title">Du hast noch keine Bücher</string>
+    <string name="easy_slower">Langsamer</string>
+    <string name="easy_faster">Schneller</string>
 </resources>
