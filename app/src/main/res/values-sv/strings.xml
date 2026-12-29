@@ -686,4 +686,9 @@
     <string name="easy_empty_title">Du har inga böcker än</string>
     <string name="easy_slower">Långsammare</string>
     <string name="easy_faster">Snabbare</string>
+    <!-- v1.9.0 spec §7: the first launch. -->
+    <string name="start_title">Hur ska skärmen se ut?</string>
+    <string name="start_later">Du kan ändra det senare i Inställningar.</string>
+    <string name="start_easy">Stora knappar, lite text</string>
+    <string name="start_full">Alla verktyg på skärmen</string>
 </resources>

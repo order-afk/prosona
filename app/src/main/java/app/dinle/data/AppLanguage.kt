@@ -45,5 +45,11 @@ enum class AppLanguage(val tag: String?, val endonym: String?) {
             val current = if (first == "in") "id" else first
             return entries.firstOrNull { it.tag != null && it.tag == current } ?: SYSTEM
         }
+
+        /**
+         * The language the app's own words are in on a phone set to the languages in [tags] (`LocaleList.toLanguageTags()`):
+         * the first one it has a translation for, as Android picks it, or English.
+         */
+        fun shownFor(tags: String): AppLanguage = tags.split(',').map(::fromLanguageTags).firstOrNull { it != SYSTEM } ?: EN
     }
 }

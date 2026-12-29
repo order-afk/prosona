@@ -5,6 +5,7 @@ Adaugă propriile fișiere EPUB și PDF cu text (Prosona nu include cărți pre�
 Prosona s-a numit Dinle până la versiunea 1.5.3. Backupurile făcute cu Dinle (.dinle.json, .dinle.zip) se restaurează în Prosona așa cum sunt.
 
 Funcții principale:
+- Ecranul Simplu: butoane foarte mari și puține cuvinte, pentru cine citește puțin, vede slab sau are un telefon mic. Se alege la prima pornire sau din Setări.
 - Lectură confortabilă: alege între pagini orizontale și derulare verticală, între 14 fonturi incluse sau importă propriile fonturi .ttf/.otf, reglează luminozitatea din cititor fără permisiuni de sistem și alege tema Hârtie, Sepia, Noapte sau Negru AMOLED.
 - Voce neurală offline, opțională: rulează Supertonic 3 local, pe dispozitivul tău, prin sherpa-onnx: zece voci care citesc în 22 de limbi. O voce Piper opțională poate prelua pentru un timp când telefonul se încălzește. Nu ai nevoie de internet după ce imporți modelele de voce.
 - Distribuție pe mai multe voci, offline: când Prosona găsește cine vorbește (mai ales în piesele de teatru), tu alegi vocea fiecărui personaj. Atribuirea automată a vocilor nu este încă disponibilă pentru cărțile în română.

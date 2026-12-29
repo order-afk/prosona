@@ -17,6 +17,7 @@ import app.dinle.data.ChapterTextCache
 import app.dinle.data.ContentHashBackfill
 import app.dinle.data.CoverSeedStore
 import app.dinle.data.ModelRepository
+import app.dinle.data.OpeningView
 import app.dinle.data.PositionRepository
 import app.dinle.data.SettingsRepository
 import app.dinle.data.cast.CastAnalysisBackfill
@@ -26,6 +27,7 @@ import app.dinle.data.db.MIGRATION_1_2
 import app.dinle.data.db.MIGRATION_2_3
 import app.dinle.data.db.MIGRATION_3_4
 import app.dinle.data.db.MIGRATION_4_5
+import app.dinle.data.openingView
 import app.dinle.data.repository.BookmarkRepository
 import app.dinle.data.repository.PronunciationRepository
 import app.dinle.data.repository.ReadingStatsRepository
@@ -99,9 +101,10 @@ class AppContainer(context: Context) {
         settingsRepository.settings.map { it.appTheme }.distinctUntilChanged().stateIn(appScope, SharingStarted.Eagerly, null)
     }
 
-    /** v1.9.0 spec §6: whether Easy view is on, null until DataStore's first read. Hot for the same reason as [appTheme]. */
-    val easyView: StateFlow<Boolean?> by lazy {
-        settingsRepository.settings.map { it.easyView }.distinctUntilChanged().stateIn(appScope, SharingStarted.Eagerly, null)
+    /** v1.9.0 spec §6 and §7: Easy view, Full view or the question, null until it is known. Hot for the same reason as [appTheme]. */
+    val openingView: StateFlow<OpeningView?> by lazy {
+        openingView(settingsRepository.settings) { bookRepository.observeBooks().first().isNotEmpty() }
+            .stateIn(appScope, SharingStarted.Eagerly, null)
     }
 
     /**

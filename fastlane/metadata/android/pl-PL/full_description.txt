@@ -5,6 +5,7 @@ Dodaj własne pliki EPUB i tekstowe PDF (Prosona nie zawiera wbudowanych książ
 Do wersji 1.5.3 Prosona nosiła nazwę Dinle. Kopie zapasowe utworzone w Dinle (.dinle.json, .dinle.zip) przywrócisz w Prosona bez żadnych zmian.
 
 Najważniejsze funkcje:
+- Widok Łatwy: bardzo duże przyciski i mało tekstu, dla osób, które mało czytają, słabo widzą lub mają mały telefon. Wybierasz go przy pierwszym uruchomieniu lub w Ustawieniach.
 - Wygodne czytanie: przełączaj między poziomymi stronami a pionowym przewijaniem, wybieraj spośród 14 wbudowanych czcionek lub importuj własne .ttf/.otf, ustawiaj jasność w czytniku bez uprawnień do ustawień systemu i wybieraj motyw: Papier, Sepia, Noc lub czerń AMOLED.
 - Opcjonalny neuronowy TTS offline: uruchamiaj Supertonic 3 lokalnie na urządzeniu przez sherpa-onnx: dziesięć głosów, które czytają w 22 językach. Opcjonalny głos Piper może na chwilę przejąć czytanie, gdy telefon się nagrzeje. Po zaimportowaniu modeli głosu internet nie jest potrzebny.
 - Obsada wielu głosów offline: gdy Prosona rozpozna, kto mówi (zwłaszcza w dramatach), wybierasz głos każdej postaci. Automatyczne przydzielanie głosów nie jest jeszcze dostępne dla książek po polsku.

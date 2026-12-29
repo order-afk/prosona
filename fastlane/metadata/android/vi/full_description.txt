@@ -5,6 +5,7 @@ Bạn tự mang theo tệp EPUB và PDF có chữ của mình (Prosona không k�
 Đến phiên bản 1.5.3, Prosona có tên là Dinle. Bản sao lưu tạo bằng Dinle (.dinle.json, .dinle.zip) khôi phục được nguyên vẹn trong Prosona.
 
 Tính năng chính:
+- Chế độ Dễ dùng: nút rất lớn và ít chữ, dành cho người ít đọc, mắt kém hoặc dùng điện thoại nhỏ. Chọn khi mở lần đầu hoặc trong Cài đặt.
 - Đọc thoải mái: chọn lật trang ngang hoặc cuộn dọc, chọn trong 14 phông chữ kèm sẵn hoặc nhập phông .ttf/.otf của bạn, chỉnh độ sáng ngay trong trình đọc mà không cần quyền cài đặt hệ thống, và chọn giao diện Giấy, Nâu cổ, Đêm hoặc Đen AMOLED.
 - Giọng đọc AI ngoại tuyến tùy chọn: Supertonic 3 chạy ngay trên máy qua sherpa-onnx: mười giọng đọc được 22 ngôn ngữ. Một giọng Piper tùy chọn có thể tạm đọc thay khi điện thoại nóng lên. Không cần internet sau khi đã nhập mô hình giọng đọc.
 - Phân vai nhiều giọng, ngoại tuyến: khi Prosona nhận ra ai đang nói (chủ yếu trong kịch bản), bạn chọn giọng cho từng nhân vật. Tự động gán giọng chưa hỗ trợ sách tiếng Việt.

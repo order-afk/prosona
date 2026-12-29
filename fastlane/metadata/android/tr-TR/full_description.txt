@@ -5,6 +5,7 @@ Kendi EPUB ve metin tabanlı PDF kitaplarınızı ekleyin (Prosona içinde hazı
 Prosona, 1.5.3 sürümüne kadar Dinle adını taşıyordu. Dinle ile alınan yedekler (.dinle.json, .dinle.zip) Prosona'ya olduğu gibi geri yüklenir.
 
 Öne Çıkan Özellikler:
+- Kolay Görünüm: Az okuyan, az gören ya da küçük telefon kullananlar için kocaman düğmeler ve az yazı. İlk açılışta ya da Ayarlar’dan seçilir.
 - Rahat Okuma Deneyimi: Yatay Sayfalar ve dikey Kaydırma modları, 14 yazı tipi + özel .ttf/.otf font desteği, sistem izni gerektirmeyen parlaklık çubuğu ve Kâğıt, Sepya, Gece, AMOLED Siyah temaları.
 - İsteğe Bağlı Çevrimdışı Nöral TTS: Supertonic 3'ü sherpa-onnx üzerinden doğrudan cihazınızda çalıştırın: on ses, 22 dil. İsterseniz ekleyeceğiniz bir Piper sesi, telefon ısındığında bir süre devreye girer.
 - Çevrimdışı Çoklu Ses Kadrosu (Türkçe ve İngilizce kitaplar): Tiyatro ve roman kitaplarındaki karakterleri çevrimdışı analiz edip anlatıcı ve karakterlere ayrı sesler atar.

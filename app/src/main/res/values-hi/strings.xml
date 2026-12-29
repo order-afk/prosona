@@ -686,4 +686,9 @@
     <string name="easy_empty_title">आपके पास अभी कोई किताब नहीं है</string>
     <string name="easy_slower">धीमा</string>
     <string name="easy_faster">तेज़</string>
+    <!-- v1.9.0 spec §7: the first launch. -->
+    <string name="start_title">स्क्रीन कैसी हो?</string>
+    <string name="start_later">आप इसे बाद में सेटिंग में बदल सकते हैं।</string>
+    <string name="start_easy">बड़े बटन, कम शब्द</string>
+    <string name="start_full">सारे टूल स्क्रीन पर</string>
 </resources>

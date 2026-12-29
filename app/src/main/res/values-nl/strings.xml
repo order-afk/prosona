@@ -678,4 +678,9 @@
     <string name="easy_empty_title">Je hebt nog geen boeken</string>
     <string name="easy_slower">Langzamer</string>
     <string name="easy_faster">Sneller</string>
+    <!-- v1.9.0 spec §7: the first launch. -->
+    <string name="start_title">Hoe moet het scherm eruitzien?</string>
+    <string name="start_later">Je kunt dit later wijzigen in Instellingen.</string>
+    <string name="start_easy">Grote knoppen, weinig tekst</string>
+    <string name="start_full">Alle hulpmiddelen op het scherm</string>
 </resources>

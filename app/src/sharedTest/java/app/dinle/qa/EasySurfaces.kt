@@ -20,6 +20,7 @@ import app.dinle.core.tts.EngineKind
 import app.dinle.core.tts.PlaybackError
 import app.dinle.core.tts.PlaybackStatus
 import app.dinle.core.tts.SleepTimer
+import app.dinle.data.AppLanguage
 import app.dinle.data.Settings
 import app.dinle.domain.library.ShelfStatus
 import app.dinle.domain.stats.RemainingTime
@@ -48,6 +49,7 @@ import app.dinle.ui.reader.ReaderMode
 import app.dinle.ui.reader.StageActions
 import app.dinle.ui.reader.StageState
 import app.dinle.ui.reader.VoiceChoice
+import app.dinle.ui.start.FirstLaunch
 import java.time.LocalDate
 
 /** Easy view's screens (v1.9.0 spec §6) with their bars, each in the state with the most words in it. */
@@ -104,6 +106,8 @@ internal object EasySurfaces {
     }
 
     val ALL: List<Easy> = listOf(
+        // The longest of the languages' names.
+        Easy("First-launch") { FirstLaunch(AppLanguage.ID.endonym!!, onPick = {}, onLanguage = {}) },
         // The titles above are the same words, so the order of the tabs is looked at alone.
         Easy("Easy-Tabs", fromStart = TABS) { Column { EasyTabBar(MainTab.LIBRARY, onTab = {}) } },
         now("Easy-Now", null),

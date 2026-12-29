@@ -22,6 +22,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.media3.session.MediaController
 import androidx.media3.session.SessionToken
 import app.dinle.core.tts.PlaybackStatus
+import app.dinle.data.OpeningView
 import app.dinle.locale.AppLocaleController
 import app.dinle.playback.PlaybackService
 import app.dinle.ui.models.ModelsScreen
@@ -36,6 +37,7 @@ import app.dinle.ui.quotes.QuotesScreen
 import app.dinle.ui.reader.ReaderScreen
 import app.dinle.ui.settings.LicensesScreen
 import app.dinle.ui.settings.SettingsScreen
+import app.dinle.ui.start.FirstLaunchScreen
 import app.dinle.ui.theme.DinleTheme
 import app.dinle.ui.theme.LocalAppPalette
 import app.dinle.ui.theme.SystemBarsAppearance
@@ -69,10 +71,15 @@ class MainActivity : ComponentActivity() {
             // v1.5.2 §2.2. Null only on a cold start until DataStore's first read (a few ms): drawing nothing keeps the
             // window background up instead of flashing the System palette at someone who picked Night or AMOLED.
             val appTheme = container.appTheme.collectAsStateWithLifecycle().value ?: return@setContent
-            val easy = container.easyView.collectAsStateWithLifecycle().value ?: return@setContent
+            val view = container.openingView.collectAsStateWithLifecycle().value ?: return@setContent
             val seed = container.screenSeed.collectAsStateWithLifecycle().value ?: return@setContent
             DinleTheme(appTheme, seed) {
                 SystemBarsAppearance(light = LocalAppPalette.current.isLight)
+                if (view == OpeningView.QUESTION) {
+                    FirstLaunchScreen(container)
+                    return@DinleTheme
+                }
+                val easy = view == OpeningView.EASY
                 val navigator = rememberNavigator()
                 // Above the NavHost, so a trip to the reader (or Settings) and back keeps the tab and its scroll.
                 var tab by rememberSaveable { mutableStateOf(MainTab.NOW) }

@@ -23,8 +23,8 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/dist/readme/showcase-dark.png">
-    <img src="docs/screenshots/dist/readme/showcase-light.png" width="680" alt="İki Prosona ekranı: altı kitap kapağıyla Kitaplık ve okuyucuda Hamlet'ten bir sayfa (İngilizce arayüz)">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/dist/readme/tr/top-dark.webp">
+    <img src="docs/screenshots/dist/readme/tr/top-light.webp" width="620" alt="İki Prosona ekranı. Şimdi: mor zeminde Ömer Seyfettin’in Seçme Hikâyeler’i, Dinle ve Oku düğmeleri. Dinle: kiremit zeminde Frankenstein ve oynatma düğmeleri">
   </picture>
 </p>
 
@@ -33,6 +33,8 @@
 Adı *prose* (düzyazı) ile *persona* sözcüklerinden gelir: kitabın metni, sakin bir insan sesiyle.
 
 - **Önce sayfa gelir.** Prosona'yı hiç ses eklemeden, sade ve sessiz bir e-kitap okuyucu olarak kullanabilirsiniz.
+- **Rengi kitabınız verir.** Uygulama rengini kapaktan alır; kitap değişince ekran da değişir.
+- **Kolay görünümü vardır.** Az okuyan, az gören ya da küçük telefon kullananlar için kocaman düğmeler ve az yazı.
 - **Ses telefonunuzda kalır.** Konuşma cihazda üretilir. Prosona `INTERNET` iznini istemediği için Android, uygulamaya
   internete ulaşabileceği bir yol vermez.
 - **Ücretsizdir ve öyle kalır.** GPL-3.0 lisanslıdır; reklam, analitik, hesap ya da satın alınacak bir şey yoktur.
@@ -46,20 +48,20 @@ Prosona'nın içinde kitap bulunmaz. DRM'siz EPUB dosyalarınızı ve metin içe
 <table>
   <tr>
     <th width="25%">Kitaplık</th>
-    <th width="25%">Okuyucu</th>
-    <th width="25%">Çevrimdışı ses</th>
+    <th width="25%">Sesi izlemek</th>
+    <th width="25%">Kolay görünüm</th>
     <th width="25%">Yazı ve temalar</th>
   </tr>
   <tr>
-    <td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/dist/readme/01-library-dark.png"><img src="docs/screenshots/dist/readme/01-library-light.png" width="210" alt="Kitaplık sekmesi: kapaklar, durum süzgeçleri ve Kitap ekle düğmesi"></picture></td>
-    <td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/dist/readme/02-reader-dark.png"><img src="docs/screenshots/dist/readme/02-reader-light.png" width="210" alt="Okuyucu: sayfa çubuğu ve Dinle, Takip, Oku modlarıyla bir bölüm sayfası"></picture></td>
-    <td align="center"><img src="docs/screenshots/dist/readme/03-tts-player.png" width="210" alt="Dinle modu: kapak, seçili ses, hız, uyku zamanlayıcısı ve oynatma düğmeleri"></td>
-    <td align="center"><img src="docs/screenshots/dist/readme/04-themes-fonts.png" width="210" alt="Metin ve tema sayfası: okuma temaları, yazı tipi, metin boyutu, satır aralığı ve sayfa çevirme"></td>
+    <td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/dist/readme/tr/04-library-dark.webp"><img src="docs/screenshots/dist/readme/tr/04-library-light.webp" width="210" alt="Kitaplık sekmesi: her birinin altında kendi renginde ince bir çubukla kitap kapakları"></picture></td>
+    <td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/dist/readme/tr/03-sync-dark.webp"><img src="docs/screenshots/dist/readme/tr/03-sync-light.webp" width="210" alt="Takip: Kaşağı hikâyesinden bir sayfa; okunan cümle işaretli, altta tek sıra oynatma düğmesi"></picture></td>
+    <td align="center"><img src="docs/screenshots/dist/readme/tr/05-easy-now.webp" width="210" alt="Kolay görünüm: üstte kitap, ortada kocaman Dinle düğmesi, altında Oku"></td>
+    <td align="center"><img src="docs/screenshots/dist/readme/tr/07-themes.webp" width="210" alt="Yazı ve tema sayfası: okuma temaları, font, yazı boyutu, satır aralığı ve sayfa çevirme"></td>
   </tr>
   <tr>
     <td valign="top">Kapak ya da sırt görünümü, özel raflar, arama ve okuma durumu</td>
-    <td valign="top">Kaydırın ya da sayfa çevirin; kitapta arayın, cümleleri imleyin ve alıntılayın</td>
-    <td valign="top">Kapaktan dinleyin ya da okunan cümleyi metinde izleyin</td>
+    <td valign="top">Okunan cümle işaretlenir, sayfa kendiliğinden döner</td>
+    <td valign="top">Aynı kitaplar, büyük düğmeler; istediğiniz an geri dönersiniz</td>
     <td valign="top">On dört yazı tipi, kendi font dosyalarınız, beş okuma teması</td>
   </tr>
 </table>
@@ -73,9 +75,11 @@ Aşağıdakilerin hepsi v1.9.0'da var. Son sütun, özelliğin nerede bittiğini
 | **22 dil** | Arayüz ve kitaplar: Türkçe, İngilizce, İspanyolca, Almanca, Fransızca, İtalyanca, Portekizce, Rumence, Felemenkçe, İsveççe, Danca, Fince, Lehçe, Çekçe, Macarca, Hırvatça, Ukraynaca, Rusça, Endonezce, Vietnamca, Hintçe ve Arapça | |
 | **Sağdan sola** | Arapça kitaplar, menüler, sayfa çevirme ve PDF'ler sağdan sola akar | |
 | **TalkBack** | Denetimler etiketlidir ve iki yönde de doğru sırayla okunur; etiketler %200 yazı boyutunda bölünmez | Prosona bir kitap okuyucudur, ekran okuyucu değildir |
+| **Kolay görünüm** | Şimdi, Kitaplık, Günlük ve okuyucu için ayrı ekranlar. İlk açılışta sorulur; Ayarlar → Ekran düzeni ile değişir, kitap, kaldığınız yer ve ses sürer | Arama, raflar ve karakterlerin ses seçimi Tam görünümdedir |
 | **Yazı tipleri** | 40 gömülü font dosyası ve telefonun Roboto'suyla 14 yazı tipi; aralarında Atkinson Hyperlegible ve OpenDyslexic var. Kendi `.ttf` ya da `.otf` dosyanızı da ekleyebilirsiniz | Dosya başına 15 MB. Hintçe ve Arapçada telefonun fontu kullanılır |
-| **Temalar** | Uygulama: Sistem, Kâğıt, Gece, AMOLED ve sekiz vurgu rengi. Okuyucu: Otomatik, Kâğıt, Sepya, Gece, Siyah | |
-| **Dinle, Takip, Oku** | Dinlemek için kapak görünümü, sesi izleyen metin ya da ses denetimi olmayan sayfa | |
+| **Renk** | Açık kitabın kapağından gelir ya da sekiz sabit renkten birini seçersiniz. Kapaksız kitaplar canlı bir kapak alır | |
+| **Temalar** | Uygulama: Sistem, Kâğıt, Gece, AMOLED. Okuyucu: Otomatik, Kâğıt, Sepya, Gece, Siyah | |
+| **Dinle, Takip, Oku** | Parlaklık ve sesi elinizin altında tutan, kimin konuştuğunu gösteren kapak görünümü; sesi izleyen metin; ya da ses denetimi olmayan sayfa | |
 | **Tam ekran** | Takip ve Oku'da metin ekranı kaplar; bir dokunuş denetimleri metni kaydırmadan açıp kapatır | |
 | **Arka planda oynatma** | Ekran kapalıyken sürer; bildirimden, kilit ekranından ve Bluetooth'tan yönetilir | |
 | **Anında susma** | Atlama, Durdur ve uyku zamanlayıcısı sesi anında keser. Zamanlayıcı 5–60 dakikaya ya da bölüm sonuna kurulur | |
@@ -125,7 +129,7 @@ Android 8.0 veya üstü, 64 bit ARM işlemcili (`arm64-v8a`) bir telefon gerekir
    ```
 
 3. APK'yı telefonda açın. Android, bu kaynağın uygulama yüklemesine izin verip vermediğinizi bir kez sorar.
-4. Prosona'da **Kitap ekle**'ye dokunun ve bir dosya seçin.
+4. **Kolay** ya da **Tam**'ı seçin, **Kitap ekle**'ye dokunun ve bir dosya seçin.
 
 **İzinleri kendiniz denetleyin.** `aapt2`, Android SDK derleme araçlarıyla gelir:
 

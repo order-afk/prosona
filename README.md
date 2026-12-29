@@ -23,8 +23,8 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/dist/readme/showcase-dark.png">
-    <img src="docs/screenshots/dist/readme/showcase-light.png" width="680" alt="Two Prosona screens: the Library with six book covers, and a page of Hamlet in the reader">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/dist/readme/en/top-dark.webp">
+    <img src="docs/screenshots/dist/readme/en/top-light.webp" width="620" alt="Two Prosona screens. Now: Treasure Island on the blue of its cover, with Listen and Read. Listen: Alice’s Adventures in Wonderland on red, with the playback buttons">
   </picture>
 </p>
 
@@ -33,6 +33,8 @@
 The name is *prose* plus *persona*: a book's text, given a calm human voice.
 
 - **The page comes first.** You can use Prosona as a plain, quiet e-reader and never add a voice.
+- **Your book sets the colour.** The app takes it from the cover, so the screen changes with the book.
+- **It has an Easy view.** Very large buttons and few words, for anyone who reads little, sees poorly or has a small phone.
 - **The voice stays on your phone.** Speech is made on the device. Android gives the app no way to reach the internet,
   because Prosona does not ask for the `INTERNET` permission.
 - **It is free and stays free.** GPL-3.0, with no ads, no analytics, no account and nothing to buy.
@@ -46,20 +48,20 @@ Prosona comes without books. It opens your own DRM-free EPUB files and PDFs that
 <table>
   <tr>
     <th width="25%">Library</th>
-    <th width="25%">Reader</th>
-    <th width="25%">Offline TTS</th>
-    <th width="25%">Typography & themes</th>
+    <th width="25%">Following the voice</th>
+    <th width="25%">Easy view</th>
+    <th width="25%">Fonts & themes</th>
   </tr>
   <tr>
-    <td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/dist/readme/01-library-dark.png"><img src="docs/screenshots/dist/readme/01-library-light.png" width="210" alt="Library tab: book covers, status filters and the Add book button"></picture></td>
-    <td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/dist/readme/02-reader-dark.png"><img src="docs/screenshots/dist/readme/02-reader-light.png" width="210" alt="Reader: a chapter page with the page slider and the Listen, Sync and Read modes"></picture></td>
-    <td align="center"><img src="docs/screenshots/dist/readme/03-tts-player.png" width="210" alt="Listen mode: cover, chosen voice, speed, sleep timer and playback buttons"></td>
-    <td align="center"><img src="docs/screenshots/dist/readme/04-themes-fonts.png" width="210" alt="Text and theme sheet: reader themes, font, text size, line spacing and page turning"></td>
+    <td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/dist/readme/en/04-library-dark.webp"><img src="docs/screenshots/dist/readme/en/04-library-light.webp" width="210" alt="Library tab: book covers, each with a thin bar in its own colour"></picture></td>
+    <td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/dist/readme/en/03-sync-dark.webp"><img src="docs/screenshots/dist/readme/en/03-sync-light.webp" width="210" alt="Sync: a page of Treasure Island with the spoken sentence marked, and one row of playback buttons"></picture></td>
+    <td align="center"><img src="docs/screenshots/dist/readme/en/05-easy-now.webp" width="210" alt="Easy view: the book at the top, a very large Listen button and Read below it"></td>
+    <td align="center"><img src="docs/screenshots/dist/readme/en/07-themes.webp" width="210" alt="Text and theme sheet: reader themes, font, text size, line spacing and page turning"></td>
   </tr>
   <tr>
     <td valign="top">Covers or spines, custom shelves, search and reading status</td>
-    <td valign="top">Scroll or turn pages, search inside the book, bookmark and quote sentences</td>
-    <td valign="top">Listen from the cover, or follow the text as each sentence is spoken</td>
+    <td valign="top">The spoken sentence is marked and the page turns itself</td>
+    <td valign="top">The same books with large buttons; switch back and forth at any time</td>
     <td valign="top">Fourteen fonts, your own font files, five reader themes</td>
   </tr>
 </table>
@@ -73,9 +75,11 @@ Everything below is in v1.9.0. The last column says where a feature ends.
 | **22 languages** | The interface and the books: English, Turkish, Spanish, German, French, Italian, Portuguese, Romanian, Dutch, Swedish, Danish, Finnish, Polish, Czech, Hungarian, Croatian, Ukrainian, Russian, Indonesian, Vietnamese, Hindi and Arabic | |
 | **Right to left** | Arabic books, menus, page turns and PDFs run from right to left | |
 | **TalkBack** | Labelled controls, read in the right order in both directions; labels stay whole at 200% text size | Prosona is a reader, not a screen reader |
+| **Easy view** | Its own screens for Now, Library, Journal and the reader. The first launch asks; Settings → Screen layout changes it, and the book, the place and the voice carry on | Search, shelves and the choice of character voices are in Full view |
 | **Fonts** | 14 fonts from 40 embedded font files plus the phone's Roboto, among them Atkinson Hyperlegible and OpenDyslexic; import your own `.ttf` or `.otf` | 15 MB per file. Hindi and Arabic use the phone's font |
-| **Themes** | App: System, Paper, Night, AMOLED, with eight accent colours. Reader: Auto, Paper, Sepia, Night, Black | |
-| **Listen, Sync, Read** | A cover view for listening, text that follows the voice, or a page with no audio controls | |
+| **Colour** | From the cover of the open book, or one of eight fixed colours. Books without a cover get a bright one | |
+| **Themes** | App: System, Paper, Night, AMOLED. Reader: Auto, Paper, Sepia, Night, Black | |
+| **Listen, Sync, Read** | A cover view with brightness and volume at hand that shows who is speaking, text that follows the voice, or a page with no audio controls | |
 | **Full screen** | In Sync and Read the text fills the display; a tap shows or hides the controls without moving it | |
 | **Background playback** | Goes on with the screen off, with controls in the notification, on the lock screen and over Bluetooth | |
 | **Instant stop** | Skip, Stop and the sleep timer silence the voice at once. The timer runs 5 to 60 minutes or to the end of the chapter | |
@@ -124,7 +128,7 @@ You need Android 8.0 or later on a 64-bit ARM phone (`arm64-v8a`).
    ```
 
 3. Open the APK on the phone. Android asks once whether this source may install apps.
-4. In Prosona, tap **Add book** and pick a file.
+4. Choose **Easy** or **Full**, tap **Add book** and pick a file.
 
 **Check the permissions yourself.** `aapt2` comes with the Android SDK build tools:
 

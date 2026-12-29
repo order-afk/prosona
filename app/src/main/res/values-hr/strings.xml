@@ -704,4 +704,9 @@
     <string name="easy_empty_title">Još nemaš knjiga</string>
     <string name="easy_slower">Sporije</string>
     <string name="easy_faster">Brže</string>
+    <!-- v1.9.0 spec §7: the first launch. -->
+    <string name="start_title">Kako želiš da zaslon izgleda?</string>
+    <string name="start_later">Kasnije to možeš promijeniti u Postavkama.</string>
+    <string name="start_easy">Velike tipke, malo teksta</string>
+    <string name="start_full">Svi alati na zaslonu</string>
 </resources>

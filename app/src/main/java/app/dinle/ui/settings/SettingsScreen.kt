@@ -1,6 +1,5 @@
 package app.dinle.ui.settings
 
-import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -111,21 +110,7 @@ fun SettingsScreen(
         return
     }
 
-    val vm: SettingsViewModel = viewModel(
-        factory = viewModelFactory {
-            initializer {
-                SettingsViewModel(
-                    container.settingsRepository,
-                    container.modelRepository,
-                    container.bookRepository.observeBooks(),
-                    container.playbackEngine::voiceChanged,
-                    container.appLocaleController,
-                    container.playbackEngine::castChanged,
-                    container.playbackEngine::setSpeed,
-                )
-            }
-        },
-    )
+    val vm = settingsViewModel(container)
     val state by vm.state.collectAsStateWithLifecycle()
     val s = state.settings
     // Slots are keyed by engine and language, so a rotation keeps the open dialog.
@@ -135,7 +120,6 @@ fun SettingsScreen(
     var pickingLanguage by rememberSaveable { mutableStateOf(false) }
     var pickingAppTheme by rememberSaveable { mutableStateOf(false) }
     var pickingColor by rememberSaveable { mutableStateOf(false) }
-    val activity = LocalActivity.current
     fun slot(key: Pair<EngineKind, Int>?) = key?.let { (k, l) -> state.slots.firstOrNull { it.kind == k && it.language.ordinal == l } }
 
     Scaffold(
@@ -382,19 +366,26 @@ fun SettingsScreen(
     }
 
     if (pickingLanguage) {
-        LanguageSheet(
-            title = stringResource(R.string.settings_language),
-            options = appLanguageOptions(stringResource(R.string.settings_language_system)),
-            current = state.appLanguage,
-            onPick = { language ->
-                pickingLanguage = false
-                // API < 33 only; on 33+ the framework recreates the Activity itself. Playback is not touched.
-                if (vm.setAppLanguage(language)) activity?.recreate()
-            },
-            onDismiss = { pickingLanguage = false },
-        )
+        AppLanguageSheet(state.appLanguage, vm::setAppLanguage, onDismiss = { pickingLanguage = false })
     }
 }
+
+@Composable
+internal fun settingsViewModel(container: AppContainer): SettingsViewModel = viewModel(
+    factory = viewModelFactory {
+        initializer {
+            SettingsViewModel(
+                container.settingsRepository,
+                container.modelRepository,
+                container.bookRepository.observeBooks(),
+                container.playbackEngine::voiceChanged,
+                container.appLocaleController,
+                container.playbackEngine::castChanged,
+                container.playbackEngine::setSpeed,
+            )
+        }
+    },
+)
 
 @Composable
 private fun engineName(kind: EngineKind): String =

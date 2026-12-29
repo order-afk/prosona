@@ -5,6 +5,7 @@ Hozd a saját EPUB- és szöveges PDF-fájljaidat (a Prosona nem tartalmaz előr
 A Prosonát az 1.5.3-as verzióig Dinle néven ismerhetted. A Dinle biztonsági mentései (.dinle.json, .dinle.zip) változtatás nélkül visszaállíthatók a Prosonában.
 
 Fő funkciók:
+- Könnyű nézet: nagyon nagy gombok és kevés szöveg azoknak, akik keveset olvasnak, rosszul látnak vagy kis telefonjuk van. Az első indításkor vagy a Beállításokban választható.
 - Kényelmes olvasás: válts a vízszintes lapozás és a függőleges görgetés között, válassz 14 beépített betűtípus közül, vagy importáld a saját .ttf/.otf betűtípusaidat, állítsd a fényerőt az olvasóban rendszerbeállítási engedély nélkül, és válassz a Papír, Szépia, Éjjel és AMOLED fekete témák közül.
 - Választható offline neurális felolvasás: a Supertonic 3 helyben, az eszközödön fut a sherpa-onnx segítségével: tíz hang, amely 22 nyelven olvas. Ha a telefon felmelegszik, egy választható Piper-hang átveheti egy időre. A hangmodellek importálása után nincs szükség internetre.
 - Többhangú szereposztás offline: ha a Prosona felismeri, ki beszél (főleg színdarabokban), te választod ki minden szereplő hangját. Az automatikus hangkiosztás magyar nyelvű könyveknél még nem érhető el.

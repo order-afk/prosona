@@ -1,114 +1,73 @@
 # Screenshots
 
-`scripts/frame-screenshots.py` puts real captures of the app into a plain phone frame. It never draws a screen: a capture
-that is missing is reported and left out.
+The pictures in both READMEs and in the store listings are made in two steps, in English and in Turkish:
 
-- `raw/` holds your captures. Git ignores it.
-- `dist/readme/` holds the framed screens and the light and dark pairs that both READMEs show.
-- `dist/play/` holds the same screens at 1080 × 1920 with a short caption, for the Play listing.
+1. `StoreScreenshotsTest` opens the real app on the JVM (Robolectric) and saves twelve captures per language.
+2. `scripts/frame-screenshots.py` puts them into a plain phone frame. It never draws a screen: a capture that is missing is
+   reported and left out.
 
-## Where the current images come from
-
-They are captures of v1.8.0 from a phone, taken in December 2026 and framed with the script. The books are public-domain
-titles. To replace them, add your six files as described below and run the script; nothing else has to change.
-
-## 1. Capture
-
-Turn on USB debugging and connect the phone. Set the app language to English, use a book you may show (a public-domain
-one), and check that the six screens hold nothing private. Then run each command with its screen open, from the
-repository root.
-
-Library tab, as covers, **App theme: Paper**:
-
-```bash
-adb exec-out screencap -p > docs/screenshots/raw/01-library-light.png
-```
-
-The same tab, **App theme: Night**:
-
-```bash
-adb exec-out screencap -p > docs/screenshots/raw/01-library-dark.png
-```
-
-A page of the book, **reader theme: Paper**. Sync mode while it plays is the best choice, because it shows the
-highlighted sentence:
-
-```bash
-adb exec-out screencap -p > docs/screenshots/raw/02-reader-light.png
-```
-
-The same page, **reader theme: Night**:
-
-```bash
-adb exec-out screencap -p > docs/screenshots/raw/02-reader-dark.png
-```
-
-The reader in **Listen** mode, while it plays:
-
-```bash
-adb exec-out screencap -p > docs/screenshots/raw/03-tts-player.png
-```
-
-The **Text & theme** sheet, open over a page:
-
-```bash
-adb exec-out screencap -p > docs/screenshots/raw/04-themes-fonts.png
-```
-
-See which files are there:
-
-```bash
-python3 scripts/frame-screenshots.py --list
-```
-
-## 2. Frame
-
-The script needs Python 3 and Pillow:
-
-```bash
-python3 -m pip install Pillow
-```
-
-Write both sets:
-
-```bash
-python3 scripts/frame-screenshots.py --crop-top 130 --crop-bottom 140
-```
-
-The two crops take off the status bar and the navigation bar, in capture pixels. 130 and 140 fit a 1220 × 2712 phone with
-three-button navigation. For another phone, open one capture and measure both bars.
-
-| Option | Effect |
+| Folder | Holds |
 |---|---|
-| `--set readme` or `--set play` | writes only one of the sets |
-| `--raw DIR`, `--out DIR` | other folders |
+| `raw/books/en/`, `raw/books/tr/` | the EPUB files on the shelf. Git ignores `raw/` |
+| `raw/en/`, `raw/tr/` | the captures |
+| `dist/readme/en/`, `dist/readme/tr/` | the framed screens the READMEs show |
+| `fastlane/metadata/android/<locale>/images/phoneScreenshots/` | the store pictures, `1.jpg` to `8.jpg` |
 
-The captions are in `SCREENS` at the top of the script. The test keeps them at four to six words and inside the margin:
+## Where the current pictures come from
+
+They are v1.9.0, made on a computer in December 2026, not photographed from a phone. The app draws its own screens there,
+without the status and navigation bars. No voice runs on the JVM, so the test tells the player which sentence it is
+speaking; everything on the screen follows from that as it does on a phone.
+
+The books are in the public domain, the Turkish ones in Türkiye. The painted covers and the English texts are from
+[Standard Ebooks](https://standardebooks.org) (CC0), the covers with one large letter are the app's own. The Turkish page
+is the opening of Ömer Seyfettin's *Kaşağı* (1919).
+
+## Make them again
+
+1. Put six or more EPUB files in `raw/books/en/` and in `raw/books/tr/`, named so that they sort in the order you want:
+   the first is on Now, in Sync and in Easy view, the second in Listen, the sixth is shown as finished. Use books you may
+   show, with covers of different colors, and a real text in the first one.
+2. Capture. `ANDROID_HOME` has to be set:
+
+   ```bash
+   ./gradlew :app:testDebugUnitTest -PreleaseQa -PreleaseQa.shots="$PWD/docs/screenshots/raw" --tests '*StoreScreenshotsTest'
+   ```
+
+3. Frame. The script needs Python 3 and Pillow (`python3 -m pip install Pillow`):
+
+   ```bash
+   python3 scripts/frame-screenshots.py
+   ```
+
+4. Look at every picture, then run the script's tests:
+
+   ```bash
+   python3 scripts/test_frame_screenshots.py
+   ```
+
+`--list` shows which captures are there, `--set readme` or `--set play` writes one set, `--language tr` one language. The
+captions and their order are in `PICTURES` at the top of the script; the test keeps them at four to six words and inside
+the margin. A store picture takes its color from the captures.
+
+## With a real phone instead
+
+Any capture can be replaced by one from a phone. Turn on USB debugging, open the screen and save it under the same name:
 
 ```bash
-python3 scripts/test_frame_screenshots.py
+adb exec-out screencap -p > docs/screenshots/raw/en/02-listen-light.png
 ```
 
-## 3. Upload to Google Play
-
-Upload the files in `dist/play/` under **Store presence → Main store listing → Phone screenshots**. Play takes two to
-eight. A good order is `02-reader-light`, `03-tts-player`, `01-library-light`, `04-themes-fonts`, `02-reader-dark`,
-`01-library-dark`.
-
-### Without frames
-
-Play also takes the captures as they are, so you can skip step 2. Its
-[rules](https://support.google.com/googleplay/android-developer/answer/9866151) ask for a JPEG or a 24-bit PNG without
-alpha, sides between 320 and 3840 px, and a long side at most 2.3 times the short one. A 1080 × 2340 or 1220 × 2712
-capture fits. `screencap` writes an alpha channel, so remove it first:
+Then cut off the phone's own bars, in capture pixels. 130 and 140 fit a 1220 × 2712 phone with three-button navigation:
 
 ```bash
-python3 -c "from pathlib import Path; from PIL import Image; [Image.open(p).convert('RGB').save(p) for p in Path('docs/screenshots/raw').glob('*.png')]"
+python3 scripts/frame-screenshots.py --language en --crop-top 130 --crop-bottom 140
 ```
 
-Then upload the files from `raw/`. This keeps the status bar, so clear your notifications before you capture.
+The crop applies to every capture of that run, so take all of a language's captures the same way.
 
-### Other stores
+## Stores
 
-F-Droid and IzzyOnDroid read `fastlane/metadata/android/en-US/images/phoneScreenshots/`, numbered from `1.png`. To change
-what they show, copy the new files there.
+F-Droid and IzzyOnDroid read the pictures from `fastlane/`. For Google Play, upload the same files under
+**Store presence → Main store listing → Phone screenshots**, once for English and once for the Turkish translation. Play
+takes two to eight.

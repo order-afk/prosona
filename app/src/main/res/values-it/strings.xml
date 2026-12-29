@@ -705,4 +705,9 @@
     <string name="easy_empty_title">Non hai ancora libri</string>
     <string name="easy_slower">Più lento</string>
     <string name="easy_faster">Più veloce</string>
+    <!-- v1.9.0 spec §7: the first launch. -->
+    <string name="start_title">Come vuoi lo schermo?</string>
+    <string name="start_later">Puoi cambiarlo dopo nelle Impostazioni.</string>
+    <string name="start_easy">Pulsanti grandi, poche parole</string>
+    <string name="start_full">Tutti gli strumenti sullo schermo</string>
 </resources>
