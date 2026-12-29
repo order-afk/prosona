@@ -8,6 +8,7 @@
 
 <p align="center">
   <a href="https://github.com/order-afk/Prosona/releases/latest"><img src="docs/assets/readme/button-en.svg" height="64" alt="Download the APK. Free, for Android 8.0 or later"></a>
+  <a href="#google-play-closed-beta"><img src="docs/assets/readme/beta-en.svg" height="64" alt="Join the closed beta. Free, on Google Play"></a>
 </p>
 
 <p align="center">
@@ -162,6 +163,19 @@ quotes.
 
 You can change your mind: each file installs over the other, and your books stay.
 
+### Google Play closed beta
+
+Prosona is in closed testing on Google Play, and new testers are welcome. The voices come with the app.
+
+1. Join the [Prosona Testers group](https://groups.google.com/g/prosona-testers) with the Google account you use on Google Play.
+2. Open the pinned post in the group, opt in and install Prosona from Google Play.
+3. Keep it installed for 14 days. Google asks for that before an app can open to everyone.
+
+Google Play does not offer it in the United Kingdom and Singapore for now. The APKs from GitHub work anywhere.
+
+If you already have the APK from GitHub and Google Play cannot install over it, save a backup under **Settings → Backup and
+restore**, uninstall the app and install it again.
+
 ### Adding a voice
 
 You can skip this if you took the file with voices inside.
@@ -203,7 +217,7 @@ Prosona comes without books. [Standard Ebooks](https://standardebooks.org), [Pro
 and [Wikisource](https://wikisource.org) have free, legal ones, and some shops sell EPUB files without copy protection.
 
 **Is it on Google Play?**<br>
-Not for everyone yet; it is in closed testing there. Until it opens, GitHub is the place to get it.
+Not for everyone yet, but you can [join the closed beta](#google-play-closed-beta). The APK on GitHub is open to all.
 
 **Does it run on an iPhone?**<br>
 No, only on Android.

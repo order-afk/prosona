@@ -4,6 +4,7 @@
     docs/assets/readme/hero-<en|tr>.webp      glasses left on a book, and the phone reading the marked sentence on
     docs/assets/readme/steps-<en|tr>.webp     the three steps from a file to a voice, cut from real screens
     docs/assets/readme/button-<en|tr>.svg     the download button
+    docs/assets/readme/beta-<en|tr>.svg       the button to the closed beta on Google Play
     docs/assets/social-preview.png            for GitHub: Settings, Social preview
     fastlane/metadata/android/<locale>/images/featureGraphic.png    the wide picture of the Play listing
 
@@ -58,6 +59,21 @@ BUTTON_TEXT = {
     "en": ("Download the APK", "Free, for Android 8.0 or later"),
     "tr": ("APK’yı indirin", "Ücretsiz, Android 8.0 ve üstü"),
 }
+BETA = "#292521"
+BETA_EDGE = "#8a7868"
+BETA_TEXT = {
+    "en": ("Join the closed beta", "Free, on Google Play"),
+    "tr": ("Kapalı betaya katılın", "Ücretsiz, Google Play’de"),
+}
+# In a 64 high button, around x = 38: an arrow into a tray, and a test flask. The
+# flask is ours: Google's badge may only stand for a link to the store page, and may not be changed.
+ARROW = '<path d="M38 17v20m-9-9 9 9 9-9M27 46h22" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>'
+FLASK = (
+    f'<path d="M28.6 37.5h18.8l3.6 6.6q1.8 4.4-2.8 4.4H27.8q-4.6 0-2.8-4.4Z" fill="{WAVE}"/>'
+    '<path d="M31 15.5h14M33.5 15.5v12.5L25 44.1q-1.8 4.4 2.8 4.4h20.4q4.6 0 2.8-4.4L42.5 28V15.5" '
+    'fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>'
+    f'<circle cx="36" cy="43" r="1.9" fill="{BETA}"/><circle cx="41.5" cy="40.5" r="1.4" fill="{BETA}"/>'
+)
 SOCIAL_TEXT = ("Who reads to you", "when your eyes", "are tired?")
 FEATURE_TEXT = {
     "en": SOCIAL_TEXT,
@@ -291,15 +307,15 @@ def outline(text: str, size: float, weight: int, centred: bool = False) -> tuple
     return f'<path d="{pen.getCommands()}"/>', width
 
 
-def button(language: str) -> str:
-    big, small = BUTTON_TEXT[language]
+def button(text: tuple[str, str], drawing: str, fill: str, edge: str) -> str:
+    big, small = text
     (top, top_width), (below, below_width) = outline(big, 22, 700), outline(small, 13.5, 500)
     width = round(72 + max(top_width, below_width) + 26)
     label = f"{big}. {small}"
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="64" viewBox="0 0 {width} 64" role="img" aria-label="{label}">
   <title>{label}</title>
-  <rect x="1" y="1" width="{width - 2}" height="62" rx="14" fill="{BUTTON}" stroke="{BUTTON_EDGE}" stroke-width="2"/>
-  <path d="M38 17v20m-9-9 9 9 9-9M27 46h22" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="1" y="1" width="{width - 2}" height="62" rx="14" fill="{fill}" stroke="{edge}" stroke-width="2"/>
+  {drawing}
   <g fill="#fff"><g transform="translate(68 31)">{top}</g><g transform="translate(68 49)">{below}</g></g>
 </svg>
 """
@@ -345,7 +361,8 @@ def main() -> int:
         save(render(steps(language), 840, 320, 2), OUT / f"steps-{language}.webp", **webp)
         wide = ROOT / "fastlane/metadata/android" / LOCALES[language] / "images/featureGraphic.png"
         save(render(feature(language), 1024, 500, 1).convert("RGB"), wide, optimize=True)
-        (OUT / f"button-{language}.svg").write_text(button(language), encoding="utf-8")
+        (OUT / f"button-{language}.svg").write_text(button(BUTTON_TEXT[language], ARROW, BUTTON, BUTTON_EDGE), encoding="utf-8")
+        (OUT / f"beta-{language}.svg").write_text(button(BETA_TEXT[language], FLASK, BETA, BETA_EDGE), encoding="utf-8")
     save(render(social(), 1280, 640, 1).convert("RGB"), SOCIAL, optimize=True)
     return 0
 
