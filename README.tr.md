@@ -8,6 +8,7 @@
 
 <p align="center">
   <a href="https://github.com/order-afk/Prosona/releases/latest"><img src="docs/assets/readme/button-tr.svg" height="64" alt="APK'yı indirin. Ücretsiz, Android 8.0 ve üstü"></a>
+  <a href="#google-play-kapalı-beta"><img src="docs/assets/readme/beta-tr.svg" height="64" alt="Kapalı betaya katılın. Ücretsiz, Google Play'de"></a>
 </p>
 
 <p align="center">
@@ -164,6 +165,19 @@ alıntılarınızı saklar.
 
 Kararınızı değiştirebilirsiniz: biri ötekinin üzerine kurulur, kitaplarınız kalır.
 
+### Google Play kapalı beta
+
+Prosona, Google Play'de kapalı testte ve yeni test kullanıcılarına açık. Sesler uygulamayla birlikte gelir.
+
+1. Google Play'de kullandığınız Google hesabıyla [Prosona Testers grubuna](https://groups.google.com/g/prosona-testers) katılın.
+2. Gruptaki sabitlenmiş gönderiyi açın, teste katılın ve Prosona'yı Google Play'den yükleyin.
+3. Uygulamayı 14 gün boyunca kaldırmayın. Google, bir uygulama herkese açılmadan önce bunu istiyor.
+
+Google Play sürümü şimdilik Birleşik Krallık ve Singapur'da sunulmuyor. GitHub'daki APK'lar her yerde çalışır.
+
+Telefonunuzda GitHub'dan kurduğunuz APK varsa ve Google Play onun üzerine yükleyemezse **Ayarlar → Yedekleme ve geri
+yükleme** ile yedek alın, uygulamayı kaldırıp yeniden yükleyin.
+
 ### Ses ekleme
 
 Sesli dosyayı indirdiyseniz bu bölümü atlayabilirsiniz.
@@ -206,7 +220,7 @@ Prosona'nın içinde kitap yoktur. [Vikikaynak](https://tr.wikisource.org), [Pro
 açabilirsiniz.
 
 **Google Play'de var mı?**<br>
-Henüz herkese açık değil, orada kapalı testte. Açılana kadar GitHub'dan indirebilirsiniz.
+Henüz herkese açık değil, ama [kapalı betaya katılabilirsiniz](#google-play-kapalı-beta). GitHub'daki APK herkese açıktır.
 
 **iPhone'da çalışır mı?**<br>
 Hayır, yalnızca Android'de.
