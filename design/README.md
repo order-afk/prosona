@@ -3,22 +3,22 @@
 Open [`brand-preview.html`](brand-preview.html) in a browser. It needs no server and no network. It shows the
 earlier icon, three concepts for a new one and two layouts for the Google Play feature graphic.
 
-**Locked: concept B and layout 2 (halftone).** The app icon and `docs/assets/logo.svg` use concept B; new
-store images use both. Concepts A and C and layout 1 stay only as a record.
+**Locked: concept D and layout 2 (halftone).** The app icon and `docs/assets/logo.svg` use concept D; store images use both. Concepts A, B and C and layout 1 stay only as a record.
 
 | Concept | Idea |
 |---|---|
 | `concept-a` | An open spread on ink. The gutter and one curve leave a P between the pages. |
 | `concept-b` | A bound cover in charcoal. Its terracotta ribbon is the tallest bar of a waveform. |
 | `concept-c` | The earlier open book as a linoprint. Its lines bend into arcs around a copper centre. |
+| `concept-d` | An open book on warm charcoal: parchment prose with one lit terracotta line facing a terracotta voice page, over a light lower page stack. |
 
 ## Export
 
-This writes `play-icon-512.png` and `feature-graphic-1024x500.png`, with their SVGs, to `design/export/concept-b/`, which
+This writes `play-icon-512.png` and `feature-graphic-1024x500.png`, with their SVGs, to `design/export/concept-d/`, which
 Git ignores:
 
 ```bash
-scripts/export-brand-assets.sh concept-b
+scripts/export-brand-assets.sh concept-d
 ```
 
 The feature graphic is layout 2 unless `--feature 1` asks for the title page; `--feature 2-tr` is layout 2 in Turkish. The script uses `rsvg-convert`, `resvg`,
@@ -28,19 +28,18 @@ The artwork is in `brand-preview.html` itself: the shapes in the SVG with the id
 the id `tokens`. Change it there, and the page and the exports follow. The lettering is outlined, so changing the words
 means outlining them again.
 
-## Concept B in the app
+## Concept D in the app
 
-The launcher icon is concept B, drawn on the 108 dp canvas with everything inside the 66 dp circle that no mask cuts:
+The launcher icon is concept D, drawn on the 108 dp canvas with everything inside the 66 dp circle that no mask cuts (farthest point: 30.5 of 33 dp):
 
 - `ic_launcher_background.xml` and `ic_launcher_foreground.xml` in `app/src/main/res/drawable/` carry the page's paths
-  and colours. `ic_launcher_monochrome.xml`, for themed icons, is the cover with the bookmark and the waveform cut out.
+  and colours. `ic_launcher_monochrome.xml`, for themed icons, uses the single-layer open spread without the lower page stack, with the prose lines and voice bars cut out.
 - `ic_launcher.png` and `ic_launcher_round.png` in `mipmap-mdpi` to `mipmap-xxxhdpi` are the same art, for tools that
   want a bitmap. Android 8 and later, all the app supports, uses the adaptive icon in `mipmap-anydpi`.
 
-These are copies: a change to concept B on the page has to be made in them too.
+These are copies: a change to concept D on the page has to be made in them too.
 
-The notification icon, `ic_stat_dinle.xml`, is a simpler cut of the monochrome one: four thinner bars and the bookmark,
-spaced so that they stay apart at 24 dp.
+The notification icon, `ic_stat_dinle.xml`, is a 24 dp cut of the single-layer open spread: three prose lines on the left page and three voice bars on the right, thickened so every bar and gap stays distinct at 24 dp.
 
 The colours are in the app's Paper and Night palettes (`Color.kt`):
 
@@ -59,9 +58,9 @@ the artwork. Sepia and AMOLED keep their own colours.
 the same icon in both, and layout 2 in each language. After a change on the page, export both and copy them there:
 
 ```bash
-scripts/export-brand-assets.sh concept-b --out design/export/en
+scripts/export-brand-assets.sh concept-d --out design/export/en
 ```
 
 ```bash
-scripts/export-brand-assets.sh concept-b --feature 2-tr --out design/export/tr
+scripts/export-brand-assets.sh concept-d --feature 2-tr --out design/export/tr
 ```

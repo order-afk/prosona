@@ -1,6 +1,6 @@
 <p align="right">Türkçe | <a href="README.md">English</a></p>
 
-<p align="center"><img src="docs/assets/logo.svg" width="88" height="88" alt="Prosona logosu: ayracı bir ses dalgasının parçası olan ciltli kitap"></p>
+<p align="center"><img src="docs/assets/logo.svg" width="88" height="88" alt="Prosona logosu: sol sayfasında metin satırları, sağ sayfasında ses dalgası olan açık kitap"></p>
 
 <h1 align="center">Prosona</h1>
 
