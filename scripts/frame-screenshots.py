@@ -3,8 +3,8 @@
 
 Reads docs/screenshots/raw/<en|tr>/ and writes, for each language:
 
-    docs/screenshots/dist/readme/<en|tr>/                  screens in a plain phone frame on a clear background, and the
-                                                           two at the top of the README, light and dark
+    docs/screenshots/dist/readme/<en|tr>/                  two screens side by side, each in a plain phone frame on a
+                                                           clear background, in the light and in the dark theme
     fastlane/metadata/android/<locale>/images/phoneScreenshots/   1.jpg to 8.jpg, 1080x1920, each with a short caption
 
 A capture that is missing is reported, never drawn. Run from the repository root (Python 3 and Pillow):
@@ -45,8 +45,7 @@ BODY: Colour = (20, 23, 31)
 RIM: Colour = (104, 109, 122)
 
 MIN_WIDTH = 720
-README_SCREEN_WIDTH = 480
-TOP_SCREEN_WIDTH = 560
+README_SCREEN_WIDTH = 520
 PLAY_SIZE = (1080, 1920)
 PLAY_MARGIN = 60
 PLAY_SCREEN_BOX = (690, 1500)
@@ -65,14 +64,27 @@ CAPTURES: dict[str, str] = {
     "04-library-light": "the Library tab, as covers",
     "04-library-dark": "the same, dark theme",
     "05-easy-now": "Easy view: the Now tab",
+    "05-easy-now-dark": "the same, dark theme",
     "06-easy-sync": "Easy view: Sync, playing",
+    "06-easy-sync-dark": "the same, dark theme",
     "07-themes": "the Text & theme sheet over a page",
+    "07-themes-dark": "the same, dark theme",
     "08-first-launch": "the question of the first launch",
+    "09-journal-light": "the Journal tab with an example month",
+    "09-journal-dark": "the same, dark theme",
+    "10-read-light": "Read: the page without audio controls",
+    "10-read-dark": "the same, dark theme",
 }
-README_SCREENS = ("03-sync-light", "03-sync-dark", "04-library-light", "04-library-dark", "05-easy-now", "07-themes")
-README_TOPS: dict[str, tuple[str, ...]] = {
-    "top-light": ("01-now-light", "02-listen-light"),
-    "top-dark": ("01-now-dark", "02-listen-dark"),
+# What the READMEs show, one pair for each kind of reader. Hero and steps come from readme-artwork.py.
+README_PAIRS: dict[str, tuple[str, str]] = {
+    "listen-light": ("02-listen-light", "03-sync-light"),
+    "listen-dark": ("02-listen-dark", "03-sync-dark"),
+    "easy-light": ("05-easy-now", "06-easy-sync"),
+    "easy-dark": ("05-easy-now-dark", "06-easy-sync-dark"),
+    "read-light": ("10-read-light", "07-themes"),
+    "read-dark": ("10-read-dark", "07-themes-dark"),
+    "library-light": ("04-library-light", "09-journal-light"),
+    "library-dark": ("04-library-dark", "09-journal-dark"),
 }
 
 
@@ -191,13 +203,10 @@ def save(image: Image.Image, path: Path, **options: object) -> None:
 def frame(language: str, captures: dict[str, Image.Image], sets: str, readme: Path, store: Path) -> None:
     webp = {"quality": 88, "method": 6}
     if sets in ("readme", "all"):
-        for name in README_SCREENS:
-            if name in captures:
-                save(phone(captures[name], README_SCREEN_WIDTH), readme / language / f"{name}.webp", **webp)
-        for name, parts in README_TOPS.items():
-            if all(part in captures for part in parts):
-                devices = [phone(captures[part], TOP_SCREEN_WIDTH) for part in parts]
-                save(side_by_side(devices, round(TOP_SCREEN_WIDTH * 0.12)), readme / language / f"{name}.webp", **webp)
+        for name, pair in README_PAIRS.items():
+            if all(part in captures for part in pair):
+                devices = [phone(captures[part], README_SCREEN_WIDTH) for part in pair]
+                save(side_by_side(devices, round(README_SCREEN_WIDTH * 0.12)), readme / language / f"{name}.webp", **webp)
     if sets in ("play", "all"):
         for number, picture in enumerate(PICTURES, start=1):
             if picture.capture in captures and (picture.ground is None or picture.ground in captures):

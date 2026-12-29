@@ -75,13 +75,13 @@ class StoreScreenshotsTest {
     }
 
     @Test
-    fun english() = everyScreen("en", "en-rUS", spoken = 3)
+    fun english() = everyScreen("en", "en-rUS", easySentence = 3)
 
     @Test
-    fun turkish() = everyScreen("tr", "tr", spoken = 2)
+    fun turkish() = everyScreen("tr", "tr", easySentence = 2)
 
-    /** [spoken]: the sentence the voice is at, one that is whole on Easy view's page. */
-    private fun everyScreen(language: String, qualifier: String, spoken: Int) {
+    /** [easySentence]: the one the voice is at in Easy view, where it has to be whole on a page of large text. */
+    private fun everyScreen(language: String, qualifier: String, easySentence: Int) {
         phone(qualifier, night = false)
         ActivityScenario.launch(MainActivity::class.java).use {
             settings(Settings())
@@ -90,6 +90,7 @@ class StoreScreenshotsTest {
         }
         val books = shelve(File(folder, "books/$language"))
         for ((night, look) in listOf(false to "light", true to "dark")) {
+            val dark = if (night) "-dark" else ""
             phone(qualifier, night)
             settings(Settings(screenLayout = ScreenLayout.FULL))
             inHand(books[0])
@@ -97,33 +98,41 @@ class StoreScreenshotsTest {
                 shot(language, "01-now-$look")
                 press(tab(R.string.tab_library))
                 shot(language, "04-library-$look")
+                press(tab(R.string.tab_journal))
+                shot(language, "09-journal-$look")
                 press(tab(R.string.tab_now))
                 read()
-                hear(books[0], spoken)
+                hear(books[0], SENTENCE)
                 press(tab(R.string.reader_mode_sync))
                 shot(language, "03-sync-$look")
-                if (!night) {
-                    press(says(R.string.reader_text_and_theme))
-                    shot(language, "07-themes")
-                }
+                press(says(R.string.reader_text_and_theme))
+                shot(language, "07-themes$dark")
+            }
+            app {
+                read()
+                press(tab(R.string.reader_mode_read))
+                shot(language, "10-read-$look")
             }
             inHand(books[1])
             app {
                 read()
-                hear(books[1], spoken)
+                hear(books[1], SENTENCE)
                 press(tab(R.string.reader_mode_listen))
                 shot(language, "02-listen-$look")
             }
         }
-        phone(qualifier, night = false)
-        settings(Settings(screenLayout = ScreenLayout.EASY))
-        inHand(books[0])
-        app {
-            shot(language, "05-easy-now")
-            read()
-            hear(books[0], spoken)
-            press(tab(R.string.reader_mode_sync))
-            shot(language, "06-easy-sync")
+        for (night in listOf(false, true)) {
+            val dark = if (night) "-dark" else ""
+            phone(qualifier, night)
+            settings(Settings(screenLayout = ScreenLayout.EASY))
+            inHand(books[0])
+            app {
+                shot(language, "05-easy-now$dark")
+                read()
+                hear(books[0], easySentence)
+                press(tab(R.string.reader_mode_sync))
+                shot(language, "06-easy-sync$dark")
+            }
         }
     }
 
@@ -142,9 +151,7 @@ class StoreScreenshotsTest {
         // The last one added stands first in the Library.
         val ids = files.reversed().map { file -> (app.container.epubImporter.importFrom(file.name) { file.inputStream() } as ImportResult.Imported).id }.reversed()
         val books = ids.map { app.container.bookRepository.book(it)!! }
-        app.container.database.readingSessionDao().insertAll(
-            listOf(ReadingSessionEntity(bookId = null, localDate = LocalDate.now().toString(), startedAtEpochMs = 0, durationSec = 13 * 60, mode = "LISTEN", bookLanguage = folder.name)),
-        )
+        app.container.database.readingSessionDao().insertAll(MINUTES.mapIndexed { daysAgo, minutes -> session(LocalDate.now().minusDays(daysAgo.toLong()), minutes, folder.name) })
         app.getSystemService(AudioManager::class.java).setStreamVolume(AudioManager.STREAM_MUSIC, 9, 0)
         books.forEachIndexed { i, book ->
             if (i < 5) place(book, updatedAt = (files.size - i).toLong())
@@ -152,6 +159,10 @@ class StoreScreenshotsTest {
         }
         books
     }
+
+    private fun session(day: LocalDate, minutes: Int, language: String) = ReadingSessionEntity(
+        bookId = null, localDate = day.toString(), startedAtEpochMs = 0, durationSec = minutes * 60, mode = if (minutes % 2 == 0) "READ" else "LISTEN", bookLanguage = language,
+    )
 
     /** Further into some books than into others. */
     private val Book.chapterInHand: Int get() = chapters.size * (2 + title.length % 5) / 9
@@ -220,5 +231,13 @@ class StoreScreenshotsTest {
         for (sheet in windows.fetchSemanticsNodes().drop(1)) (sheet.root as ViewRootForTest).view.rootView.draw(Canvas(page))
         File(folder, language).mkdirs()
         File(folder, "$language/$name.png").outputStream().use { page.compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
+
+    private companion object {
+        /** A long one in the middle of the first page of both languages. */
+        const val SENTENCE = 3
+
+        /** An example reader's days for the Journal, today first; 0 is a day without the book. */
+        val MINUTES = listOf(13, 24, 31, 18, 27, 0, 22, 35, 12, 21, 0, 0, 29, 16, 41, 20, 8, 0, 25, 33, 14, 23)
     }
 }
