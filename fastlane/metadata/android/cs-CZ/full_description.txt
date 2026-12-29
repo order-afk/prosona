@@ -12,5 +12,5 @@ Hlavní funkce:
 - Knihovna a Deník: třiď knihy do vlastních poliček, sleduj čas čtení a poslechu, ukládej záložky u vět a citáty s poznámkami a exportuj citáty do .txt nebo .md.
 - Slovník výslovnosti: uprav, jak se vyslovují jména, zkratky a cizí výrazy, pro všechny knihy nebo pro jednu.
 - Místní zálohování a obnovení: exportuj a obnov celou knihovnu, citáty, statistiky, obsazení hlasů a volitelně i soubory EPUB a PDF jako .prosona.json nebo .prosona.zip.
-- 22 jazyků a přístupnost: aplikace i knihy ve 22 jazycích, arabština zprava doleva a ovládací prvky popsané pro TalkBack.
+- 26 jazyků a přístupnost: aplikace ve 26 jazycích, předčítání knih ve 22, arabština a urdština zprava doleva a ovládací prvky popsané pro TalkBack.
 - Soukromí už v návrhu: žádné oprávnění INTERNET, žádná široká oprávnění k úložišti a otevřená licence GNU GPL v3.0.

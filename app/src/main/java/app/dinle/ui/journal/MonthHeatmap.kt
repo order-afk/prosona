@@ -39,9 +39,6 @@ import app.dinle.ui.common.durationText
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.YearMonth
-import java.time.format.DateTimeFormatter
-import java.time.format.FormatStyle
-import java.time.format.TextStyle
 import java.time.temporal.WeekFields
 import java.util.Locale
 
@@ -66,9 +63,7 @@ private fun tierOf(seconds: Long, goalMinutes: Int): Tier {
 @Composable
 internal fun monthTitle(month: YearMonth): String {
     val locale: Locale = LocalResources.current.configuration.locales[0]
-    return remember(month, locale) {
-        DateTimeFormatter.ofPattern("LLLL yyyy", locale).format(month).replaceFirstChar { it.titlecase(locale) }
-    }
+    return remember(month, locale) { monthText(month, locale) }
 }
 
 /** One calendar month as a grid of squares; no numbers in the cells so 200% font cannot break it. */
@@ -126,9 +121,9 @@ fun MonthHeatmap(
 @Composable
 private fun WeekdayHeader(firstDay: DayOfWeek, locale: Locale, modifier: Modifier = Modifier) {
     Row(modifier.fillMaxWidth().clearAndSetSemantics {}, horizontalArrangement = Arrangement.spacedBy(CELL_GAP)) {
-        repeat(7) { i ->
+        remember(firstDay, locale) { weekdayNames(firstDay, locale) }.forEach { name ->
             Text(
-                firstDay.plus(i.toLong()).getDisplayName(TextStyle.NARROW, locale),
+                name,
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
@@ -149,7 +144,7 @@ private fun MonthGrid(
     locale: Locale,
     summary: String,
 ) {
-    val dateFormat = remember(locale) { DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG).withLocale(locale) }
+    val dateFormat = remember(locale) { dayFormat(locale) }
     val weeks: List<List<LocalDate?>> = remember(month, firstDay) {
         val leading = Math.floorMod(month.atDay(1).dayOfWeek.value - firstDay.value, 7)
         val days: List<LocalDate?> = List(leading) { null } + (1..month.lengthOfMonth()).map { month.atDay(it) }

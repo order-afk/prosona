@@ -50,4 +50,29 @@ class PositionRepositoryTest {
         repo.flush()
         assertEquals(40, dao.rows.getValue("0123456789abcdef").charOffset)
     }
+
+    /** One book is heard while another is leafed through: neither place may push the other out before it is written. */
+    @Test
+    fun `places of two books that wait together are both written`() = runTest {
+        val heard = "0123456789abcdef"
+        val read = "fedcba9876543210"
+        val dao = FakePositionDao(books = setOf(heard, read))
+        val repo = PositionRepository(dao, backgroundScope)
+        repo.save(place(heard))
+        repo.saveNow(place(read))
+        repo.save(place(heard).copy(charOffset = 80))
+        repo.flush()
+        assertEquals(mapOf(heard to 80, read to 40), dao.rows.mapValues { it.value.charOffset })
+    }
+
+    @Test
+    fun `a deleted book's place does not take another one with it`() = runTest {
+        val kept = "fedcba9876543210"
+        val dao = FakePositionDao(books = setOf(kept))
+        val repo = PositionRepository(dao, backgroundScope)
+        repo.save(place("0123456789abcdef"))
+        repo.save(place(kept))
+        repo.flush()
+        assertEquals(setOf(kept), dao.rows.keys)
+    }
 }

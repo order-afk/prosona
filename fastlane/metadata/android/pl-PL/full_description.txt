@@ -12,5 +12,5 @@ Najważniejsze funkcje:
 - Biblioteka i Dziennik: porządkuj książki na własnych półkach, śledź czas czytania i słuchania, zapisuj zakładki i cytaty z notatkami oraz eksportuj cytaty do .txt lub .md.
 - Słownik wymowy: popraw sposób czytania imion, skrótów i obcych słów dla wszystkich książek lub jednej.
 - Lokalna kopia zapasowa: eksportuj i przywracaj całą bibliotekę, cytaty, statystyki, obsady głosów oraz opcjonalnie pliki EPUB i PDF jako .prosona.json lub .prosona.zip.
-- 22 języki i dostępność: aplikacja i książki w 22 językach, arabski od prawej do lewej i elementy sterujące opisane dla TalkBack.
+- 26 języków i dostępność: aplikacja w 26 językach, czytanie książek na głos w 22, arabski i urdu od prawej do lewej i elementy sterujące opisane dla TalkBack.
 - Prywatność z założenia: żadnego uprawnienia INTERNET, żadnych szerokich uprawnień do pamięci i otwarta licencja GNU GPL v3.0.

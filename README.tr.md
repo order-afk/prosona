@@ -17,7 +17,7 @@
   <a href="LICENSE"><img alt="Lisans: GPL-3.0" src="https://img.shields.io/badge/lisans-GPL--3.0-6B5B4B?style=flat&labelColor=292521"></a>
   <img alt="Android 8.0 veya üstü" src="https://img.shields.io/badge/Android-8.0%2B-6B5B4B?style=flat&labelColor=292521">
   <img alt="%100 çevrimdışı" src="https://img.shields.io/badge/%25100-%C3%A7evrimd%C4%B1%C5%9F%C4%B1-4A6636?style=flat&labelColor=292521">
-  <img alt="22 dil" src="https://img.shields.io/badge/dil-22-6B5B4B?style=flat&labelColor=292521">
+  <img alt="26 arayüz dili" src="https://img.shields.io/badge/aray%C3%BCz-26_dil-6B5B4B?style=flat&labelColor=292521">
   <img alt="INTERNET izni: yok" src="https://img.shields.io/badge/INTERNET%20izni-yok-4A6636?style=flat&labelColor=292521">
 </p>
 
@@ -72,11 +72,11 @@ Aşağıdakilerin hepsi v1.9.0'da var. Son sütun, özelliğin nerede bittiğini
 |---|---|---|
 | **Kitaplar** | EPUB ve PDF dosyalarını içindekiler tablosuyla açar | DRM'li dosyalar ve taranmış PDF'ler açılmaz |
 | **Kitap ekleme** | Birden çok dosyayı birlikte ekler; bağladığınız klasördeki yeni kitapları da Şimdi eşitle ile alır | Tek klasör; eşitleme yalnızca ekler. Android, İndirilenler'in kendisine izin vermez ama içindeki bir klasör olur |
-| **22 dil** | Arayüz ve kitaplar: Türkçe, İngilizce, İspanyolca, Almanca, Fransızca, İtalyanca, Portekizce, Rumence, Felemenkçe, İsveççe, Danca, Fince, Lehçe, Çekçe, Macarca, Hırvatça, Ukraynaca, Rusça, Endonezce, Vietnamca, Hintçe ve Arapça | |
-| **Sağdan sola** | Arapça kitaplar, menüler, sayfa çevirme ve PDF'ler sağdan sola akar | |
+| **Diller** | Arayüz 26 dilde. Sesler bunların 22'sinde kitap okur: Türkçe, İngilizce, İspanyolca, Almanca, Fransızca, İtalyanca, Portekizce, Rumence, Felemenkçe, İsveççe, Danca, Fince, Lehçe, Çekçe, Macarca, Hırvatça, Ukraynaca, Rusça, Endonezce, Vietnamca, Hintçe ve Arapça. Arayüzde ayrıca Urduca, Bengalce, Nepalce ve Svahili var | Bu dört dildeki kitaplar açılır ve okunur, ama henüz sesli okunmaz |
+| **Sağdan sola** | Arapça kitaplar, menüler, sayfa çevirme ve PDF'ler sağdan sola akar; Urducada da menüler öyledir | Urduca bir kitabın sayfalarını sağdan sola çevirmek için kitabın dilini Arapça yapın |
 | **TalkBack** | Denetimler etiketlidir ve iki yönde de doğru sırayla okunur; etiketler %200 yazı boyutunda bölünmez | Prosona bir kitap okuyucudur, ekran okuyucu değildir |
 | **Kolay görünüm** | Şimdi, Kitaplık, Günlük ve okuyucu için ayrı ekranlar. İlk açılışta sorulur; Ayarlar → Ekran düzeni ile değişir, kitap, kaldığınız yer ve ses sürer | Arama, raflar ve karakterlerin ses seçimi Tam görünümdedir |
-| **Yazı tipleri** | 40 gömülü font dosyası ve telefonun Roboto'suyla 14 yazı tipi; aralarında Atkinson Hyperlegible ve OpenDyslexic var. Kendi `.ttf` ya da `.otf` dosyanızı da ekleyebilirsiniz | Dosya başına 15 MB. Hintçe ve Arapçada telefonun fontu kullanılır |
+| **Yazı tipleri** | 40 gömülü font dosyası ve telefonun Roboto'suyla 14 yazı tipi; aralarında Atkinson Hyperlegible ve OpenDyslexic var. Kendi `.ttf` ya da `.otf` dosyanızı da ekleyebilirsiniz | Dosya başına 15 MB. Hintçe, Nepalce, Bengalce, Arapça ve Urducada telefonun fontu kullanılır |
 | **Renk** | Açık kitabın kapağından gelir ya da sekiz sabit renkten birini seçersiniz. Kapaksız kitaplar canlı bir kapak alır | |
 | **Temalar** | Uygulama: Sistem, Kâğıt, Gece, AMOLED. Okuyucu: Otomatik, Kâğıt, Sepya, Gece, Siyah | |
 | **Dinle, Takip, Oku** | Parlaklık ve sesi elinizin altında tutan, kimin konuştuğunu gösteren kapak görünümü; sesi izleyen metin; ya da ses denetimi olmayan sayfa | |

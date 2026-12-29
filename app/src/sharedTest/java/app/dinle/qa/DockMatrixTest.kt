@@ -115,7 +115,7 @@ class DockMatrixTest {
                 val texts = unmerged.flatten().flatMap { it.config.getOrNull(SemanticsProperties.Text).orEmpty() }.map { it.text }
                 val sleep = state.listen.sleepTimer == SleepTimer.EndOfChapter && words(R.string.dock_sleep_chapter_end) !in texts
                 val findings = ScreenAudit.layout(unmerged, density) +
-                    ScreenAudit.accessibility(merged, density, language == AppLanguage.AR, alwaysLtr = (transport + sides).toSet()) +
+                    ScreenAudit.accessibility(merged, density, language.isRtl, alwaysLtr = (transport + sides).toSet()) +
                     ScreenAudit.order(merged, transport) +
                     listOfNotNull(
                         "the dock is ${merged.size.height} px high, not $height".takeIf { state.listen.error == null && merged.size.height != height },

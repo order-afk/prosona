@@ -12,5 +12,5 @@ Belangrijkste functies:
 - Bibliotheek en Logboek: orden boeken in eigen planken, houd je lees- en luistertijd bij, bewaar bladwijzers bij zinnen en citaten met notities, en exporteer citaten als .txt of .md.
 - Uitspraakwoordenboek: bepaal hoe namen, afkortingen en vreemde woorden klinken, voor alle boeken of per boek.
 - Lokale back-up: exporteer en herstel je hele bibliotheek, citaten, statistieken, stemverdelingen en desgewenst de EPUB- en PDF-bestanden als .prosona.json of .prosona.zip.
-- 22 talen en toegankelijkheid: app en boeken in 22 talen, Arabisch van rechts naar links en knoppen met labels voor TalkBack.
+- 26 talen en toegankelijkheid: de app in 26 talen, voorlezen in 22, Arabisch en Urdu van rechts naar links en knoppen met labels voor TalkBack.
 - Privacy vanaf het ontwerp: geen INTERNET-recht, geen brede opslagrechten en opensource onder de GNU GPL v3.0.

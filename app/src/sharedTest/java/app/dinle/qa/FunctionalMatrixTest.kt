@@ -178,6 +178,7 @@ class FunctionalMatrixTest {
         val report = QaReport("bidi")
         for ((ui, language, title) in listOf(
             Triple(AppLanguage.AR, BookLanguage.EN, "Sea Notes (Part 2)."),
+            Triple(AppLanguage.UR, BookLanguage.EN, "Sea Notes (Part 2)."),
             Triple(AppLanguage.EN, BookLanguage.AR, "رحلة البحر (الجزء 2)."),
         )) {
             val pair = "${ui.tag} UI, ${language.tag} book"
@@ -232,11 +233,16 @@ class FunctionalMatrixTest {
         report.record(ui.tag!!, "1.0", "Go to page, $pair", findings)
     }
 
-    /** Every Arabic string of the app: file names, percentages and figures must read left to right inside it. */
+    /** Every Arabic and Urdu string of the app: file names, percentages and figures must read left to right inside it. */
     @Test
-    fun arabicStringsKeepTheirLatinPiecesWhole() {
+    fun rightToLeftStringsKeepTheirLatinPiecesWhole() {
         val report = QaReport("bidi-strings")
-        val context = app.localized(AppLanguage.AR)
+        for (language in AppLanguage.entries.filter { it.isRtl }) latinPieces(language, report)
+        report.finish()
+    }
+
+    private fun latinPieces(language: AppLanguage, report: QaReport) {
+        val context = app.localized(language)
         val measurer = TextMeasurer(createFontFamilyResolver(context), Density(2f), LayoutDirection.Rtl)
         var checked = 0
         for (field in R.string::class.java.fields) {
@@ -249,10 +255,9 @@ class FunctionalMatrixTest {
             val text = if (holders.isEmpty()) raw else context.getString(field.getInt(null), *args)
             if (!LTR_PIECE.containsMatchIn(text) || text.none { Character.getDirectionality(it) == Character.DIRECTIONALITY_RIGHT_TO_LEFT_ARABIC } && text.length > 40) continue
             checked++
-            report.record("ar", "1.0", "string ${field.name}", figures(listOf(measurer.measure(text)), LTR_PIECE))
+            report.record(language.tag!!, "1.0", "string ${field.name}", figures(listOf(measurer.measure(text)), LTR_PIECE))
         }
-        report.record("ar", "1.0", "strings with Latin pieces", if (checked < 5) listOf("only $checked strings were checked") else emptyList())
-        report.finish()
+        report.record(language.tag!!, "1.0", "strings with Latin pieces", if (checked < 5) listOf("only $checked strings were checked") else emptyList())
     }
 
     // --- PDF ---

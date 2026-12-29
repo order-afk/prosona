@@ -12,5 +12,5 @@ Fitur utama:
 - Buku dan Jurnal: tata buku di rak buatanmu, pantau waktu membaca dan mendengarkan, simpan penanda serta kutipan bercatatan, dan ekspor kutipan ke .txt atau .md.
 - Kamus pelafalan: perbaiki cara nama, singkatan, dan kata asing diucapkan, untuk semua buku atau satu buku saja.
 - Cadangan lokal: ekspor dan pulihkan seluruh daftar buku, kutipan, statistik, pemeran suara, dan bila mau file EPUB serta PDF sebagai .prosona.json atau .prosona.zip.
-- 22 bahasa dan aksesibilitas: aplikasi dan buku dalam 22 bahasa, bahasa Arab dari kanan ke kiri, dan tombol berlabel untuk TalkBack.
+- 26 bahasa dan aksesibilitas: aplikasi dalam 26 bahasa, buku dibacakan dalam 22 bahasa, bahasa Arab dan Urdu dari kanan ke kiri, dan tombol berlabel untuk TalkBack.
 - Privasi sejak rancangan: tanpa izin INTERNET, tanpa izin penyimpanan luas, dan berlisensi sumber terbuka GNU GPL v3.0.

@@ -1,0 +1,18 @@
+Prosona ni kisomaji tulivu cha EPUB na PDF cha Android ambacho kusoma ndiko kunakotangulia. Kusikiliza kukiwa rahisi zaidi, sauti za neva zinazofanya kazi ndani ya simu yako hukusomea kitabu: kupumzisha macho, ukiwa na uoni hafifu au disleksia, au ukiwa njiani na mikono ina kazi. Hufanya kazi 100% bila mtandao: hakuna ruhusa ya mtandao, hakuna ufuatiliaji, hakuna huduma za wingu.
+
+Ongeza faili zako za EPUB na PDF zenye maandishi (Prosona haiji na vitabu) na usome kwa kasi yako. Ukiongeza kifurushi cha sauti, Prosona inaweza kukusomea kwa sauti huku ikionyesha kwa rangi sentensi inayosomwa.
+
+Kiswahili: skrini zote za programu ziko kwa Kiswahili. Vitabu vya Kiswahili hufunguka na unaweza kuvisoma. Lakini sauti bado hazisomi vitabu vya Kiswahili; kusikiliza ni kwa vitabu vya lugha 22, zikiwemo Kiingereza, Kifaransa na Kiarabu.
+
+Hadi toleo la 1.5.3 Prosona iliitwa Dinle. Nakala zilizohifadhiwa na Dinle (.dinle.json, .dinle.zip) hurejeshwa kwenye Prosona kama zilivyo.
+
+Vipengele vikuu:
+- Mwonekano rahisi: vitufe vikubwa sana na maneno machache, kwa anayesoma kidogo, asiyeona vizuri au mwenye simu ndogo. Uchague unapofungua mara ya kwanza au kwenye Mipangilio.
+- Kusoma kwa raha: geuza kurasa au sogeza maandishi, chagua kati ya fonti 14 au ongeza fonti zako za .ttf/.otf, badilisha mwangaza ndani ya programu bila kugusa mipangilio ya simu, na uchague mandhari ya Karatasi, Sepia, Usiku au Nyeusi kwa AMOLED.
+- Sauti za neva bila mtandao, ukipenda: Supertonic 3 hufanya kazi moja kwa moja kwenye simu yako kupitia sherpa-onnx: sauti kumi zinazosoma lugha 22. Simu ikipata joto, sauti ya Piper, kama umeiongeza, inaweza kusoma kwa muda. Ukishaongeza sauti huhitaji intaneti.
+- Sauti nyingi, bila mtandao (vitabu vya Kiingereza na Kituruki): hutambua anayezungumza kwenye tamthilia na riwaya, na kumpa msimulizi na kila mhusika sauti yake.
+- Maktaba na Shajara: panga vitabu kwenye rafu zako, fuatilia muda wa kusoma na kusikiliza, hifadhi alamisho na nukuu zenye maelezo, na utoe nukuu kama .txt au .md.
+- Kamusi ya matamshi: sahihisha jinsi majina, vifupisho na maneno ya kigeni yanavyotamkwa, kwa vitabu vyote au kimoja.
+- Nakala ndani ya simu: hifadhi maktaba yako, nukuu, takwimu, sauti za wahusika na, ukipenda, faili za EPUB na PDF kama .prosona.json au .prosona.zip, kisha uzirejeshe.
+- Lugha 26 na ufikivu: programu kwa lugha 26, vitabu vinavyosomwa kwa sauti kwa lugha 22, Kiarabu na Kiurdu kutoka kulia kwenda kushoto, na vitufe vyenye majina kwa TalkBack.
+- Faragha tangu mwanzo: hakuna ruhusa ya INTERNET, hakuna ruhusa ya hifadhi yote, na leseni huria ya GNU GPL v3.0.

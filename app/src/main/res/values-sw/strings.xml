@@ -1,0 +1,707 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Swahili UI: plain imperative. Short labels in fixed slots are pinned by the fit-budget tests. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- A.1 Common -->
+    <string name="action_back">Rudi nyuma</string>
+    <string name="action_close">Funga</string>
+    <string name="action_cancel">Ghairi</string>
+    <string name="action_ok">Sawa</string>
+    <string name="action_remove">Ondoa</string>
+    <string name="action_try_again">Jaribu tena</string>
+    <string name="action_get_voices">Ongeza sauti</string>
+    <string name="action_back_to_library">Rudi kwenye maktaba</string>
+    <string name="cd_settings">Mipangilio</string>
+    <string name="percent_value">%1$d%%</string>
+    <string name="chapter_of">Sura ya %1$d kati ya %2$d</string>
+    <string name="chapter_number">Sura ya %1$d</string>
+    <string name="dialog_remove_title">Ungependa kuondoa “%1$s”?</string>
+    <string name="engine_quality">Sauti kuu</string>
+    <string name="engine_eco">Sauti nyepesi</string>
+    <string name="engine_quality_lowered">Sauti kuu ↓</string>
+    <string name="engine_eco_auto">Sauti nyepesi · otomatiki</string>
+    <string name="voice_number">Sauti ya %1$d</string>
+
+    <!-- A.2 Library -->
+    <string name="library_title">Maktaba</string>
+    <string name="library_add_book">Ongeza kitabu</string>
+    <string name="library_adding">Kinaongezwa…</string>
+    <string name="library_paused">Kimesitishwa</string>
+    <string name="library_new">Kipya</string>
+    <string name="library_read_percent">%1$d%% kimesomwa</string>
+    <string name="cd_book">%1$s. %2$s</string>
+    <string name="cd_book_with_author">%1$s, mwandishi %2$s. %3$s</string>
+    <string name="cd_book_options">Chaguo za %1$s</string>
+    <string name="library_book_language">Lugha ya kitabu</string>
+    <string name="library_remove_book">Ondoa kwenye maktaba</string>
+    <string name="library_remove_body">Kitabu na mahali ulipofika vitaondolewa kwenye simu hii. Sauti zako zitabaki.</string>
+    <string name="library_empty_title">Rafu yako haina kitu</string>
+    <string name="library_empty_body">Ongeza EPUB au PDF kutoka kwenye simu yako ili uanze kusoma na kusikiliza.</string>
+    <string name="library_no_voices_title">Bado hakuna sauti</string>
+    <string name="library_no_voices_body">Unaweza kusoma sasa. Ili kusikiliza, ongeza kifurushi cha sauti.</string>
+    <string name="library_duplicate">Kitabu hiki tayari kipo kwenye maktaba yako.</string>
+    <string name="library_import_failed">Kitabu hiki hakikuongezwa (%1$s).</string>
+
+    <!-- v1.6: PDFs that cannot be read aloud. -->
+    <string name="library_pdf_encrypted">PDF hii imelindwa kwa nenosiri au hairuhusu maandishi yake kusomwa. Ondoa ulinzi kisha ujaribu tena.</string>
+    <string name="library_pdf_corrupted">PDF hii imeharibika au si faili sahihi ya PDF.</string>
+    <string name="library_pdf_scanned">PDF hii haina maandishi ya kusoma: inaonekana imechanganuliwa au ina picha tu.</string>
+
+    <!-- A.3 Reader and contents -->
+    <string name="reader_opening">Kinafunguliwa…</string>
+    <string name="reader_contents">Yaliyomo</string>
+    <string name="reader_text_and_theme">Maandishi na mandhari</string>
+    <string name="reader_previous_chapter">Sura iliyotangulia</string>
+    <string name="reader_next_chapter">Sura inayofuata</string>
+    <string name="reader_the_end">Mwisho</string>
+    <string name="reader_empty_chapter">Sura hii haina maandishi.</string>
+    <string name="reader_cover">Jalada</string>
+    <string name="reader_error_book_missing">Kitabu hiki hakipo tena kwenye simu hii.</string>
+    <string name="reader_error_chapter">Sura hii haikufunguka.</string>
+    <string name="reader_return_to_audio">Rudi mahali sauti ilipo</string>
+    <string name="contents_current">Sura ya sasa</string>
+    <string name="contents_playing">Inasomwa kwa sauti</string>
+
+    <!-- A.4 Dock and playback -->
+    <string name="cd_previous_sentence">Sentensi iliyotangulia</string>
+    <string name="cd_next_sentence">Sentensi inayofuata</string>
+    <string name="cd_play">Cheza</string>
+    <string name="cd_pause">Sitisha</string>
+    <string name="cd_resume">Endelea</string>
+    <string name="state_preparing_audio">Sauti inaandaliwa</string>
+    <string name="cd_engine_lowered">Sauti: sauti kuu, imepunguzwa kwa sasa ili isikatike</string>
+    <string name="cd_engine_auto">Sauti: sauti nyepesi kwa sasa. Sauti yako kuu itarudi yenyewe.</string>
+    <string name="cd_speed">Kasi %1$s</string>
+    <string name="dock_sleep_chapter_end">Sura</string>
+    <string name="cd_sleep_off">Kipima muda cha kulala kimezimwa</string>
+    <string name="cd_sleep_on">Kipima muda cha kulala: %1$s</string>
+    <string name="error_no_model">Hakuna sauti iliyosakinishwa kwa lugha ya kitabu hiki.</string>
+    <string name="error_model_load">Sauti haikupakiwa.</string>
+    <string name="error_low_memory">Kumbukumbu haitoshi kwa sauti hii. Funga programu nyingine kisha ujaribu tena.</string>
+    <string name="error_synthesis">Sauti imekwama kwenye sentensi hii. Bonyeza Cheza ili ujaribu tena.</string>
+    <string name="error_audio_output">Sauti haikutoka. Angalia vipokea sauti au spika yako.</string>
+    <string name="error_unknown">Usomaji umesimama.</string>
+    <string name="engine_switch_failed">Sauti haikubadilishwa. %1$s</string>
+    <string name="autoeco_runway">Sauti nyepesi inatumika ili usomaji usikatike.</string>
+    <string name="autoeco_hot">Simu ina joto — sauti nyepesi inatumika kwa muda.</string>
+
+    <!-- A.5 Listening sheet -->
+    <string name="listening_title">Kusikiliza</string>
+    <string name="listening_lowered_help">Sauti kuu imepunguzwa kwa sasa ili usomaji usikatike.</string>
+    <string name="listening_notice_lowered_hot">Simu ina joto — sauti kuu imepunguzwa kwa sasa.</string>
+    <string name="listening_notice_auto_hot">Simu ina joto — sauti nyepesi inatumika kwa muda. Sauti yako kuu itarudi yenyewe simu ikipoa.</string>
+    <string name="listening_notice_auto_runway">Sauti nyepesi inatumika ili usomaji usikatike. Sauti yako kuu itajaribiwa tena utakapocheza wakati mwingine.</string>
+    <string name="listening_notice_other">Sauti nyepesi inasoma kwa sasa. Ongeza sauti kuu ya lugha hii kwenye Dhibiti vifurushi vya sauti.</string>
+    <string name="listening_rhythm">Mwendo</string>
+    <string name="prosody_calm">Tulivu</string>
+    <string name="prosody_natural">Kawaida</string>
+    <string name="prosody_brisk">Haraka</string>
+    <string name="prosody_calm_help">Bila pupa, na nafasi ya kupumua kati ya sentensi.</string>
+    <string name="prosody_natural_help">Kasi ya kawaida ya kusoma.</string>
+    <string name="prosody_brisk_help">Haraka kidogo, na vituo vifupi.</string>
+    <string name="listening_voice">Sauti</string>
+    <string name="cd_previous_voice">Sauti iliyotangulia</string>
+    <string name="cd_next_voice">Sauti inayofuata</string>
+    <string name="listening_speed">Kasi</string>
+    <string name="listening_sleep">Kipima muda cha kulala</string>
+    <string name="sleep_off">Imezimwa</string>
+    <string name="sleep_end_of_chapter">Mwisho wa sura</string>
+    <string name="sleep_stops_at">Itasimama %1$s</string>
+
+    <!-- A.6 Text & theme -->
+    <string name="theme_title">Mandhari</string>
+    <string name="theme_auto">Otomatiki</string>
+    <string name="theme_paper">Karatasi</string>
+    <string name="theme_sepia">Sepia</string>
+    <string name="theme_night">Usiku</string>
+    <string name="theme_black">Nyeusi</string>
+    <string name="theme_auto_help">Otomatiki hufuata mandhari ya programu.</string>
+    <string name="text_size">Ukubwa wa maandishi</string>
+    <string name="line_spacing">Nafasi ya mistari</string>
+    <string name="cd_text_smaller">Punguza maandishi</string>
+    <string name="cd_text_larger">Ongeza maandishi</string>
+    <string name="cd_spacing_less">Punguza nafasi ya mistari</string>
+    <string name="cd_spacing_more">Ongeza nafasi ya mistari</string>
+
+    <!-- A.7 Settings -->
+    <string name="settings_title">Mipangilio</string>
+    <string name="settings_listening">Kusikiliza na Sauti</string>
+    <string name="settings_voices">Sauti</string>
+    <string name="settings_voices_help">Simu ikiwa na joto au kazi nyingi, sauti nyepesi husoma kwa muda. Sauti yako kuu hurudi yenyewe.</string>
+    <string name="settings_about">Kuhusu</string>
+    <string name="settings_general">Data na Lugha</string>
+    <string name="settings_language">Lugha</string>
+    <string name="settings_language_system">Lugha ya simu</string>
+    <string name="settings_language_search">Tafuta lugha</string>
+    <string name="settings_language_none">Hakuna lugha inayolingana</string>
+    <string name="settings_reader_theme">Mandhari ya ukurasa</string>
+    <string name="settings_section_appearance">Mwonekano na Kusoma</string>
+    <string name="settings_app_theme">Mandhari ya programu</string>
+    <string name="app_theme_system">Kama simu</string>
+    <string name="app_theme_paper">Karatasi</string>
+    <string name="app_theme_night">Usiku</string>
+    <string name="app_theme_amoled">AMOLED</string>
+
+    <!-- v1.6.1: the accent palette, picked under App theme. -->
+    <string name="settings_color">Rangi</string>
+    <string name="color_from_cover">Kutoka kwenye jalada la kitabu</string>
+    <string name="color_from_cover_help">Skrini huchukua rangi ya kitabu kilichofunguliwa.</string>
+    <string name="color_fixed">Rangi moja kila wakati</string>
+    <string name="accent_terracotta">Udongo</string>
+    <string name="accent_slate_blue">Nili</string>
+    <string name="accent_forest_green">Msonobari</string>
+    <string name="accent_claret_red">Damu ya mzee</string>
+    <string name="accent_ochre_amber">Kaharabu</string>
+    <string name="accent_muted_teal">Feruzi</string>
+    <string name="accent_dusty_plum">Zambarau</string>
+    <string name="accent_graphite_ink">Grafiti</string>
+    <string name="settings_follow">Fuata sauti</string>
+    <string name="settings_follow_help">Ukurasa husogea pamoja na sauti kitabu kinapofunguliwa.</string>
+    <string name="settings_pause">Kituo kati ya sentensi</string>
+    <string name="settings_rhythm">Mwendo wa kuanzia</string>
+    <string name="settings_speed">Kasi ya kuanzia</string>
+    <string name="settings_no_voice">Hakuna sauti iliyosakinishwa kwa lugha hii</string>
+    <string name="settings_no_lighter_voice">Hakuna sauti nyepesi ya lugha hii; sauti kuu huisoma</string>
+    <string name="voice_pack_default">Kifurushi cha sauti kilichosakinishwa</string>
+    <string name="settings_play_once">%1$s · cheza mara moja ili uone sauti zake</string>
+    <string name="settings_pick_model">%1$s ya %2$s</string>
+    <string name="settings_pick_speaker">Msomaji · %1$s, %2$s</string>
+    <string name="settings_manage_voices">Dhibiti vifurushi vya sauti</string>
+    <string name="settings_manage_voices_help">Ongeza, kagua au ondoa sauti</string>
+    <string name="settings_battery_help">Usomaji husimama skrini ikizimwa</string>
+    <string name="settings_battery_help_sub">Mipangilio ya betri kwenye baadhi ya simu</string>
+    <string name="settings_battery_dialog_title">Endelea kusikiliza skrini ikiwa imezimwa</string>
+    <string name="settings_battery_intro">Prosona hucheza kama huduma ya maudhui, ambayo Android huiacha iendelee skrini ikizimwa. Hata hivyo, baadhi ya simu huisimamisha ili kuokoa betri. Usomaji ukisimama wenyewe:</string>
+    <string name="settings_battery_xiaomi">Xiaomi / Poco / Redmi (HyperOS, MIUI): Mipangilio › Programu › Prosona › Kiokoa betri › Hakuna vizuizi, kisha washa Autostart.</string>
+    <string name="settings_battery_samsung">Samsung (One UI): Mipangilio › Programu › Prosona › Betri › Bila vizuizi; ondoa Prosona kwenye Programu zinazolala.</string>
+    <string name="settings_battery_huawei">Huawei / Honor: Mipangilio › Betri › Kuzindua programu › Prosona › Dhibiti mwenyewe, washa swichi zote.</string>
+    <string name="settings_battery_oneplus">OnePlus / Oppo / Realme: Mipangilio › Betri › Prosona › Ruhusu kufanya kazi chinichini.</string>
+    <string name="settings_battery_other">Simu nyingine: Mipangilio › Programu › Prosona › Betri › Bila vizuizi (au “Usiboreshe”).</string>
+    <string name="settings_battery_more">dontkillmyapp.com ina orodha ya kampuni zaidi.</string>
+    <string name="settings_licenses">Leseni</string>
+    <string name="settings_licenses_help">Prosona ni programu huria (GPL-3.0-or-later)</string>
+    <string name="settings_version">Toleo la %1$s</string>
+    <string name="settings_offline">Hufanya kazi bila intaneti: haifikii mtandao, haikusanyi takwimu, haihitaji akaunti.</string>
+
+    <!-- A.8 Voices -->
+    <string name="voices_title">Sauti</string>
+    <string name="voices_empty">Bado hakuna sauti zilizosakinishwa</string>
+    <string name="voices_intro_title">Jinsi ya kuongeza sauti</string>
+    <string name="voices_step_1">Pakua kifurushi cha sauti cha Supertonic 3 au Piper kwenye kivinjari chako.</string>
+    <string name="voices_step_2">Gusa “Ongeza sauti” kisha uchague faili ya .tar.bz2 au folda yake iliyofunguliwa.</string>
+    <string name="voices_step_3">Soma leseni yake, kisha uchague sauti ya kila lugha kwenye Mipangilio.</string>
+    <string name="voices_open_download">Fungua ukurasa wa kupakua</string>
+    <string name="voices_no_browser">Hakuna kivinjari cha kufungua ukurasa wa kupakua.</string>
+    <string name="voices_add">Ongeza sauti</string>
+    <string name="voices_adding">Sauti inaongezwa…</string>
+    <string name="voices_add_file">Faili ya kifurushi cha sauti</string>
+    <string name="voices_add_file_help">.tar.bz2 au .zip</string>
+    <string name="voices_add_folder">Folda iliyofunguliwa</string>
+    <string name="voices_add_folder_help">Folda yenye faili za modeli</string>
+    <string name="voices_group_quality">Sauti kuu · Supertonic 3</string>
+    <string name="voices_group_eco">Sauti nyepesi · Piper</string>
+    <string name="cd_remove_voice">Ondoa %1$s</string>
+    <string name="voices_remove_body">Hii itaacha nafasi ya %1$s kwenye simu hii. Unaweza kuiongeza tena baadaye kwa faili ileile.</string>
+    <string name="voices_licence_title">Leseni: %1$s</string>
+    <string name="voices_not_added">Haikuongezwa: %1$s</string>
+    <string name="reject_missing_files">Faili za modeli hazipo: %1$s</string>
+    <string name="reject_empty_files">Faili za modeli hazina kitu: %1$s</string>
+    <string name="reject_multiple_onnx">Sauti ya Piper lazima iwe na faili moja tu ya .onnx. Zilizopatikana: %1$s</string>
+    <string name="reject_unknown_language">Ni sauti hizi za Piper pekee zinazotumika: %1$s.</string>
+    <string name="reject_unrecognized">Hii si sauti ya Supertonic 3 wala Piper (sherpa-onnx).</string>
+    <string name="reject_cannot_open">Faili haikufunguka.</string>
+    <string name="reject_not_archive">Hii si kumbukumbu ya .tar.bz2 wala .zip.</string>
+    <string name="reject_unreadable">Kifurushi cha sauti hakikusomeka.</string>
+    <string name="reject_already_installed">“%1$s” tayari imesakinishwa. Iondoe kwanza ili uiongeze tena.</string>
+    <string name="reject_cannot_move">Sauti haikuhifadhiwa.</string>
+
+    <!-- A.9 Licenses -->
+    <string name="licenses_title">Leseni</string>
+    <string name="licenses_intro">Prosona ni programu huria chini ya GPL-3.0-or-later. Imejengwa juu ya miradi, fonti na sauti zilizoorodheshwa hapa chini.</string>
+    <string name="licenses_english_note">Maandishi ya leseni yanaonyeshwa kwa Kiingereza, kama yalivyochapishwa.</string>
+
+    <!-- v1.1 tabs, shelves and journal (docs/specs/v1-1-tabs-and-stats.md Appendix A) -->
+    <string name="tab_now">Sasa</string>
+    <string name="tab_library">Maktaba</string>
+    <string name="tab_journal">Shajara</string>
+    <string name="cd_mini_player">Inacheza sasa: %1$s</string>
+    <string name="state_playing">Inacheza</string>
+    <string name="action_open">Fungua</string>
+    <string name="action_open_book">Fungua kitabu</string>
+    <string name="action_save">Hifadhi</string>
+    <string name="action_create">Unda</string>
+    <string name="duration_min">dak %1$d</string>
+    <string name="duration_h">saa %1$d</string>
+    <string name="duration_h_min">saa %1$d dak %2$d</string>
+    <string name="goal_title">Lengo la siku</string>
+    <string name="goal_label">Dakika kwa siku</string>
+    <string name="goal_help">Siku yoyote yenye angalau dakika moja ya kusoma au kusikiliza huendeleza mfululizo wako.</string>
+    <string name="goal_edit">Badilisha lengo la siku</string>
+    <string name="cd_goal_less">Punguza lengo</string>
+    <string name="cd_goal_more">Ongeza lengo</string>
+    <string name="action_listen">Sikiliza</string>
+    <string name="action_read">Soma</string>
+    <string name="now_left_chapter">Sura: bado %1$s</string>
+    <string name="now_left_book">Kitabu: bado %1$s</string>
+    <string name="now_today">Leo</string>
+    <string name="now_goal_progress">dak %1$d / %2$d</string>
+    <string name="now_goal_met">Lengo limefikiwa</string>
+    <string name="now_streak_none">Soma au sikiliza dakika moja ili uanze mfululizo</string>
+    <string name="now_streak_kept">Leo imehesabiwa kwenye mfululizo wako</string>
+    <string name="now_streak_pending">Dakika moja leo huuendeleza</string>
+    <string name="now_on_desk">Kwenye meza yako</string>
+    <string name="now_empty_title">Bado hakuna kitu kwenye meza yako</string>
+    <string name="now_empty_body">Leta EPUB au PDF kutoka kwenye simu yako ili uanze kusoma na kusikiliza.</string>
+    <string name="now_import">Leta kitabu</string>
+    <string name="library_search">Tafuta</string>
+    <string name="library_search_hint">Jina au mwandishi</string>
+    <string name="cd_search_close">Funga utafutaji</string>
+    <string name="cd_search_clear">Futa utafutaji</string>
+    <string name="filter_all">Vyote</string>
+    <string name="status_unread">Vinavyofuata</string>
+    <string name="status_reading">Ninavyosoma</string>
+    <string name="status_finished">Nilivyomaliza</string>
+    <string name="library_new_shelf">Rafu mpya</string>
+    <string name="library_show_spines">Onyesha migongo ya vitabu</string>
+    <string name="library_show_covers">Onyesha majalada</string>
+    <string name="library_no_results">Hakuna vitabu vinavyolingana</string>
+    <string name="library_no_results_body">Jaribu neno au kichujio kingine.</string>
+    <string name="library_status">Hali</string>
+    <string name="library_shelves">Rafu</string>
+    <string name="library_no_shelves">Bado hakuna rafu. Unda moja ili upange vitabu vyako.</string>
+    <string name="library_manage_shelves">Dhibiti rafu</string>
+    <string name="shelf_name">Jina la rafu</string>
+    <string name="shelf_delete_body">Vitabu vilivyomo hubaki kwenye maktaba yako.</string>
+    <string name="shelf_error_blank">Andika jina.</string>
+    <string name="shelf_error_duplicate">Rafu yenye jina hili tayari ipo.</string>
+    <string name="cd_rename_shelf">Badilisha jina la %1$s</string>
+    <string name="cd_delete_shelf">Futa %1$s</string>
+    <string name="journal_streak_longest">Mfululizo mrefu zaidi</string>
+    <string name="journal_listening">Kusikiliza</string>
+    <string name="journal_reading">Kusoma</string>
+    <string name="journal_month_previous">Mwezi uliopita</string>
+    <string name="journal_month_next">Mwezi unaofuata</string>
+    <string name="journal_day_none">Hukusoma</string>
+    <string name="journal_day_cd">%1$s: %2$s</string>
+    <string name="journal_mode_title">Kusikiliza na kusoma</string>
+    <string name="journal_language_title">Lugha</string>
+    <string name="journal_language_other">Nyingine</string>
+    <string name="journal_share_cd">%1$s: %2$s, %3$s</string>
+    <string name="journal_breakdown_empty">Bado hakuna muda uliorekodiwa mwezi huu.</string>
+    <string name="journal_finished_title">Vilivyomalizika mwaka huu</string>
+    <string name="journal_finished_empty">Vitabu utakavyomaliza mwaka huu vitakaa hapa.</string>
+
+    <!-- A.10 Plurals -->
+    <plurals name="sleep_minutes">
+        <item quantity="one">Dakika %1$d</item>
+        <item quantity="other">Dakika %1$d</item>
+    </plurals>
+    <plurals name="voices_speakers">
+        <item quantity="one">Msomaji %1$d</item>
+        <item quantity="other">Wasomaji %1$d</item>
+    </plurals>
+
+    <!-- v1.1 plurals -->
+    <plurals name="goal_minutes_per_day">
+        <item quantity="one">Dakika %1$d kwa siku</item>
+        <item quantity="other">Dakika %1$d kwa siku</item>
+    </plurals>
+
+    <!-- Quantity follows the goal (%2$d), the number that "minutes" counts. -->
+    <plurals name="cd_goal_ring">
+        <item quantity="one">Leo: %1$d kati ya dakika %2$d</item>
+        <item quantity="other">Leo: %1$d kati ya dakika %2$d</item>
+    </plurals>
+
+    <!-- v1.9.0: stands beside the number, which is drawn on its own, very large: lint asks for a %d here in vain. -->
+    <plurals name="streak_in_a_row" tools:ignore="ImpliedQuantity">
+        <item quantity="one">siku mfululizo</item>
+        <item quantity="other">siku mfululizo</item>
+    </plurals>
+    <plurals name="days_count">
+        <item quantity="one">siku %1$d</item>
+        <item quantity="other">siku %1$d</item>
+    </plurals>
+    <plurals name="shelf_book_count">
+        <item quantity="one">Kitabu %1$d</item>
+        <item quantity="other">Vitabu %1$d</item>
+    </plurals>
+    <plurals name="journal_active_days">
+        <item quantity="one">Siku %1$d ya kusoma, %2$s</item>
+        <item quantity="other">Siku %1$d za kusoma, %2$s</item>
+    </plurals>
+
+    <!-- v1.2 reading comfort (docs/specs/v1-2-reading-comfort.md Appendix A) -->
+    <string name="action_delete">Futa</string>
+    <string name="sentence_sheet_title">Sentensi hii</string>
+    <string name="sentence_bookmark_add">Weka alamisho</string>
+    <string name="sentence_bookmark_remove">Ondoa alamisho</string>
+    <string name="sentence_quote_save">Hifadhi kama nukuu</string>
+    <string name="sentence_quote_edit">Hariri dokezo la nukuu</string>
+    <string name="sentence_quote_remove">Ondoa nukuu</string>
+    <string name="sentence_copy">Nakili sentensi</string>
+    <string name="sentence_copied">Imenakiliwa</string>
+    <string name="sentence_fix_pronunciation">Rekebisha matamshi (kitabu hiki)</string>
+    <string name="quote_note_label">Dokezo (si lazima)</string>
+    <string name="bookmark_added">Alamisho imewekwa</string>
+    <string name="bookmark_kind_bookmark">Alamisho</string>
+    <string name="bookmark_kind_quote">Nukuu</string>
+    <string name="bookmark_note">Dokezo</string>
+    <string name="contents_tab_chapters">Sura</string>
+    <string name="contents_tab_bookmarks">Alamisho</string>
+    <string name="contents_bookmarks_empty">Bonyeza sentensi yoyote kwa muda ili uiwekee alamisho.</string>
+    <string name="listening_pronunciation">Matamshi</string>
+    <string name="listening_pronunciation_none">Bado hakuna kanuni. Ifundishe Prosona jinsi ya kutamka jina.</string>
+    <string name="journal_quotes_title">Alamisho na Nukuu</string>
+    <string name="journal_quotes_empty">Bonyeza sentensi kwa muda unaposoma ili uihifadhi hapa.</string>
+    <string name="settings_pronunciation">Kamusi ya matamshi</string>
+    <string name="settings_pronunciation_help">Ifundishe sauti kutamka majina na maneno</string>
+    <string name="quotes_filter_all">Zote</string>
+    <string name="quotes_filter_quotes">Nukuu</string>
+    <string name="quotes_filter_bookmarks">Alamisho</string>
+    <string name="quotes_filter_all_books">Vitabu vyote</string>
+    <string name="quotes_search_hint">Tafuta nukuu, madokezo na majina</string>
+    <string name="quotes_search_clear">Futa utafutaji</string>
+    <string name="quotes_removed_book">%1$s (kimeondolewa)</string>
+    <string name="quotes_removed_help">Kitabu hiki hakipo tena kwenye maktaba yako.</string>
+    <string name="quotes_empty_title">Bado hakuna kilichohifadhiwa</string>
+    <string name="quotes_empty_body">Unaposoma, bonyeza sentensi yoyote kwa muda ili uiwekee alamisho au uihifadhi kama nukuu yenye dokezo lako.</string>
+    <string name="quotes_no_results">Hakuna kilichopatikana</string>
+    <string name="quotes_export">Hamisha</string>
+    <string name="quotes_export_title">Hamisha alamisho na nukuu</string>
+    <string name="quotes_export_plain">Maandishi matupu (.txt)</string>
+    <string name="quotes_export_markdown">Markdown (.md)</string>
+    <string name="quotes_export_share">Shiriki</string>
+    <string name="quotes_export_save">Hifadhi kwenye faili</string>
+    <string name="quotes_export_saved">Imehifadhiwa</string>
+    <string name="quotes_export_failed">Faili haikuhifadhiwa</string>
+    <string name="quotes_share_failed">Haikushirikiwa. Badala yake jaribu Hifadhi kwenye faili.</string>
+    <string name="quotes_item_title">Sentensi iliyohifadhiwa</string>
+    <string name="quotes_open_in_book">Fungua kwenye kitabu</string>
+    <string name="quotes_edit_note">Hariri dokezo</string>
+    <string name="quotes_saved_on">Imehifadhiwa %1$s</string>
+    <string name="export_document_title">Prosona: Alamisho na Nukuu</string>
+    <string name="export_removed_book">kimeondolewa kwenye maktaba</string>
+    <string name="pron_title">Kamusi ya matamshi</string>
+    <string name="pron_tab_global">Kwa vyote</string>
+    <string name="pron_tab_books">Kwa kitabu</string>
+    <string name="pron_add">Ongeza kanuni</string>
+    <string name="pron_add_title">Kanuni mpya</string>
+    <string name="pron_edit_title">Hariri kanuni</string>
+    <string name="pron_book_sheet_title">Matamshi ya kitabu hiki</string>
+    <string name="pron_scope">Inatumika kwa</string>
+    <string name="pron_scope_this_book">Kitabu hiki</string>
+    <string name="pron_scope_global">Vitabu vyote: %1$s</string>
+    <string name="pron_source_label">Huandikwa</string>
+    <string name="pron_source_help">Neno au fungu la maneno, kama lilivyochapishwa kitabuni</string>
+    <string name="pron_replacement_label">Hutamkwa</string>
+    <string name="pron_field_required">Inahitajika</string>
+    <string name="pron_case_sensitive">Tofautisha herufi kubwa na ndogo</string>
+    <string name="pron_case_sensitive_help">Ikizimwa: “Hamlet” hulingana na “HAMLET” pia.</string>
+    <string name="pron_preview">Hakikisho</string>
+    <string name="pron_preview_input">Jaribu sentensi</string>
+    <string name="pron_preview_before">Iliyoandikwa</string>
+    <string name="pron_preview_after">Inayotamkwa</string>
+    <string name="pron_preview_overrides">Hapa kanuni ya kitabu hiki inatumika badala ya kanuni ya vitabu vyote.</string>
+    <string name="pron_preview_no_match">Hakuna kinacholingana kwenye maandishi haya.</string>
+    <string name="pron_preview_listen">Sikiliza</string>
+    <string name="pron_preview_no_voice">Sakinisha sauti ya lugha hii ili usikilize.</string>
+    <string name="pron_preview_busy">Inapatikana wakati hakuna kinachochezwa.</string>
+    <string name="pron_badge_case">Herufi kubwa na ndogo ni tofauti</string>
+    <string name="pron_rule_enabled">Tumia kanuni hii</string>
+    <string name="pron_rule_cd">%1$s, hutamkwa %2$s</string>
+    <string name="pron_delete">Futa kanuni</string>
+    <string name="pron_saved">Kanuni imehifadhiwa</string>
+    <string name="pron_merged">Kanuni iliyokuwepo imesasishwa</string>
+    <string name="pron_empty_global">Bado hakuna kanuni za vitabu vyote. Ongeza moja ili urekebishe neno kwenye kila kitabu cha lugha hii.</string>
+    <string name="pron_empty_books">Bado hakuna kanuni za vitabu. Kitabuni, bonyeza sentensi kwa muda kisha uchague “Rekebisha matamshi”.</string>
+    <plurals name="listening_pronunciation_count">
+        <item quantity="one">Kanuni %1$d ya kitabu hiki</item>
+        <item quantity="other">Kanuni %1$d za kitabu hiki</item>
+    </plurals>
+    <plurals name="journal_quotes_count">
+        <item quantity="one">%1$d imehifadhiwa</item>
+        <item quantity="other">%1$d zimehifadhiwa</item>
+    </plurals>
+    <plurals name="quotes_export_count">
+        <item quantity="one">Itahamisha kipengee %1$d kinachoonekana</item>
+        <item quantity="other">Itahamisha vipengee %1$d vinavyoonekana</item>
+    </plurals>
+
+    <!-- v1.4.1 §3.4: starter pronunciation packs -->
+    <string name="pron_more">Chaguo zaidi</string>
+    <string name="pron_pack_action">Ongeza kifurushi cha kuanzia</string>
+    <string name="pron_pack_name">Kifurushi cha kuanzia: %1$s</string>
+    <string name="pron_pack_intro">Vifupisho vya kawaida, vikisomwa kwa ukamilifu. Kanuni ulizonazo zinabaki kama zilivyo.</string>
+    <string name="pron_pack_all_added">Zote zimeongezwa</string>
+    <string name="pron_pack_all_present">Kanuni zote za kifurushi hiki tayari zimeongezwa</string>
+    <plurals name="pron_pack_partial">
+        <item quantity="one">Kanuni mpya %1$d, %2$d tayari ipo</item>
+        <item quantity="other">Kanuni mpya %1$d, %2$d tayari zipo</item>
+    </plurals>
+    <plurals name="pron_pack_added">
+        <item quantity="one">Kanuni %1$d imeongezwa</item>
+        <item quantity="other">Kanuni %1$d zimeongezwa</item>
+    </plurals>
+    <plurals name="pron_pack_added_kept">
+        <item quantity="one">Kanuni %1$d imeongezwa (%2$d za awali zimebaki)</item>
+        <item quantity="other">Kanuni %1$d zimeongezwa (%2$d za awali zimebaki)</item>
+    </plurals>
+    <plurals name="pron_rule_count">
+        <item quantity="one">Kanuni %1$d</item>
+        <item quantity="other">Kanuni %1$d</item>
+    </plurals>
+
+    <!-- v1.3 backup and restore -->
+    <string name="settings_backup_title">Hifadhi nakala na urejeshe</string>
+    <string name="settings_backup_summary">Hifadhi au urejeshe maktaba, mahali ulipofika, nukuu na Shajara</string>
+    <string name="backup_title">Hifadhi nakala na urejeshe</string>
+    <string name="backup_export_heading">Hamisha</string>
+    <string name="backup_export_body">Huhifadhi maelezo ya maktaba, mahali ulipofika, rafu, Shajara, nukuu, kanuni za matamshi na mapendeleo. Sauti hazijumuishwi.</string>
+    <string name="backup_include_epubs">Jumuisha faili za vitabu, EPUB na PDF (.prosona.zip)</string>
+    <string name="backup_include_epubs_size">Takriban %1$s</string>
+    <string name="backup_export_action">Hamisha nakala</string>
+    <string name="backup_exporting">Inahamishwa…</string>
+    <string name="backup_export_done">Nakala imehifadhiwa</string>
+    <string name="backup_restore_heading">Rejesha</string>
+    <string name="backup_restore_body">Chagua faili ya .prosona.json au .prosona.zip. Nakala za Dinle (.dinle.json, .dinle.zip) zinafanya kazi pia.</string>
+    <string name="backup_restore_action">Rejesha kutoka kwenye nakala</string>
+    <string name="backup_reading">Nakala inasomwa…</string>
+    <string name="backup_restoring">Inarejeshwa…</string>
+    <string name="backup_preview_title">Nakala ya %1$s</string>
+    <string name="backup_preview_books">Vitabu</string>
+    <string name="backup_preview_epubs">Faili za vitabu (EPUB na PDF) zimo</string>
+    <string name="backup_preview_quotes">Nukuu na alamisho</string>
+    <string name="backup_preview_sessions">Vipindi vya Shajara</string>
+    <string name="backup_preview_rules">Kanuni za matamshi</string>
+    <string name="backup_preview_restore_prefs">Rejesha mapendeleo pia</string>
+    <string name="backup_preview_note">Data iliyopo haifutwi kamwe; rekodi mpya huunganishwa kwa usalama.</string>
+    <string name="backup_preview_confirm">Rejesha</string>
+    <string name="backup_preview_cancel">Ghairi</string>
+    <string name="backup_result_title">Urejeshaji umekamilika</string>
+    <string name="backup_result_linked">Vitabu vilivyounganishwa</string>
+    <string name="backup_result_pending">Vitabu vinavyosubiri faili</string>
+    <string name="backup_result_quotes">Nukuu na alamisho mpya</string>
+    <string name="backup_result_sessions">Vipindi vipya vya Shajara</string>
+    <string name="backup_result_rules">Kanuni mpya za matamshi</string>
+    <string name="backup_result_done">Imekamilika</string>
+    <string name="backup_error_not_backup">Faili hii si nakala ya Prosona wala Dinle.</string>
+    <string name="backup_error_schema_too_new">Nakala hii ilitengenezwa na toleo jipya zaidi la Prosona. Sasisha programu ili uirejeshe.</string>
+    <string name="backup_error_integrity">Nakala hii imeharibika: yaliyomo hayalingani na nambari yake ya uhakiki.</string>
+    <string name="backup_error_malformed">Faili hii ya nakala haikusomeka.</string>
+    <string name="backup_error_unsafe_archive">Kumbukumbu hii ina faili zisizotarajiwa, kwa hivyo haikurejeshwa.</string>
+    <string name="backup_error_too_large">Kumbukumbu hii ni kubwa mno kurejeshwa kwa usalama.</string>
+    <string name="backup_error_epub_mismatch">Faili ya kitabu kwenye kumbukumbu hailingani na jina lake.</string>
+    <string name="backup_error_export">Nakala haikuhifadhiwa.</string>
+    <string name="backup_error_restore">Urejeshaji haukufaulu. Hakuna kilichobadilishwa.</string>
+    <string name="backup_file_name_json">prosona-backup-%1$s.prosona.json</string>
+    <string name="backup_file_name_zip">prosona-backup-%1$s.prosona.zip</string>
+    <string name="library_epub_pending">Faili inasubiriwa</string>
+    <string name="pending_sheet_body">Faili ya kitabu hiki (EPUB au PDF) bado haipo kwenye simu hii. Chagua faili ileile ili uendelee ulipoishia.</string>
+    <string name="pending_sheet_progress">%1$d%% kimesomwa</string>
+    <string name="pending_sheet_quotes">Nukuu na alamisho zilizohifadhiwa</string>
+    <string name="pending_sheet_rules">Kanuni za matamshi za kitabu hiki</string>
+    <string name="pending_sheet_link">Chagua faili ya kitabu ya kuunganisha</string>
+    <string name="pending_sheet_delete">Futa kitabu</string>
+    <string name="pending_link_mismatch">Faili uliyochagua hailingani na kitabu hiki.</string>
+    <string name="pending_link_done">Kitabu kimeunganishwa. Mahali ulipofika, nukuu na kanuni zimerudi.</string>
+    <string name="pending_delete_title">Ungependa kufuta kitabu hiki?</string>
+    <string name="pending_delete_body">Nukuu zake hubaki kwenye Alamisho na Nukuu. Kanuni zake za matamshi zitaondolewa.</string>
+    <string name="pending_delete_confirm">Futa</string>
+
+    <!-- v1.4 rc3: contents tree, quiet page return, compact page row (docs/specs/v1-4-reading-experience.md §14.4) -->
+    <string name="reader_back_to_page_short">‹ %1$d</string>
+    <string name="reader_page_counter">%1$d / %2$d</string>
+    <string name="cd_toc_expand">Panua %1$s</string>
+    <string name="cd_toc_collapse">Kunja %1$s</string>
+    <string name="contents_expanded">Imepanuliwa</string>
+    <string name="contents_collapsed">Imekunjwa</string>
+
+    <!-- v1.4 rc2: reader navigation, search, listen from here (docs/specs/v1-4-reading-experience.md §13.6) -->
+    <string name="sentence_listen_from_here">Sikiliza kuanzia hapa</string>
+    <string name="reader_go_to_page">Nenda kwenye ukurasa</string>
+    <string name="reader_go_to_page_field">Nambari ya ukurasa</string>
+    <string name="reader_go_to_page_range">Andika ukurasa kati ya 1 na %1$d</string>
+    <string name="action_go">Nenda</string>
+    <string name="reader_back_to_page">Rudi kwenye ukurasa wa %1$d</string>
+    <string name="cd_page_scrubber">Kitelezi cha kurasa</string>
+    <string name="reader_search">Tafuta kwenye kitabu</string>
+    <string name="search_field_hint">Tafuta kwenye kitabu hiki</string>
+    <string name="search_clear">Futa utafutaji</string>
+    <plurals name="search_results">
+        <item quantity="one">Tokeo %1$d</item>
+        <item quantity="other">Matokeo %1$d</item>
+    </plurals>
+    <string name="search_results_capped">Matokeo %1$d+</string>
+    <string name="search_searching">Inatafuta…</string>
+    <string name="search_too_short">Andika angalau herufi 2</string>
+    <string name="search_empty">Hakuna kilichopatikana kwenye kitabu hiki</string>
+    <string name="contents_tab_quotes">Nukuu</string>
+    <string name="contents_quotes_empty">Bonyeza sentensi kwa muda kisha uchague Hifadhi kama nukuu.</string>
+
+    <!-- v1.4: page turning, fonts, brightness -->
+    <string name="reader_page_of">Ukurasa wa %1$d kati ya %2$d</string>
+    <string name="reader_page_flip">Kugeuza kurasa</string>
+    <string name="page_flip_vertical">Sogeza</string>
+    <string name="page_flip_horizontal">Kurasa</string>
+    <string name="reader_chapter_previous_swipe">Telezesha ili uone sura iliyotangulia</string>
+    <string name="cd_page_previous">Ukurasa uliotangulia</string>
+    <string name="cd_page_next">Ukurasa unaofuata</string>
+    <string name="cd_toggle_reader_controls">Onyesha au ufiche vitufe vya kusoma</string>
+    <string name="font_title">Fonti</string>
+    <string name="font_import">Leta fonti (.ttf / .otf)</string>
+    <string name="font_section_custom">Fonti zangu</string>
+    <string name="font_section_serif">Serif</string>
+    <string name="font_section_sans">Sans-serif</string>
+    <string name="font_section_accessibility">Usomaji rahisi</string>
+    <string name="font_section_monospace">Monospace</string>
+    <string name="font_section_decorative">Za mapambo</string>
+    <string name="font_preview_sample">The quick brown fox · Çığ öğüş İı</string>
+    <string name="font_system_letters">Baadhi ya herufi (%1$s) hutumia fonti ya simu.</string>
+    <string name="font_delete_title">Ungependa kuondoa fonti hii?</string>
+    <string name="font_delete_body">“%1$s” itaondolewa kwenye simu hii. Ikiwa unasoma nayo, ukurasa utatumia Literata.</string>
+    <string name="font_delete_confirm">Ondoa</string>
+    <string name="font_import_too_large">Fonti hii ni kubwa kuliko MB 15.</string>
+    <string name="font_import_not_a_font">Faili hii si fonti ya TrueType wala OpenType.</string>
+    <string name="font_import_unreadable">Fonti hii haikupakiwa.</string>
+    <string name="font_import_added">Fonti imeongezwa: %1$s</string>
+    <string name="font_import_already">“%1$s” tayari ipo kwenye fonti zako.</string>
+    <string name="cd_font_delete">Ondoa %1$s</string>
+    <string name="cd_brightness_auto_on">Mwangaza wa otomatiki, umewashwa</string>
+    <string name="cd_brightness_auto_off">Mwangaza wa otomatiki, umezimwa</string>
+    <string name="cd_brightness_slider">Mwangaza</string>
+    <string name="cd_volume_slider">Kiwango cha sauti</string>
+    <string name="cd_brightness_collapse">Ficha mwangaza</string>
+    <string name="cd_brightness_expand">Onyesha mwangaza</string>
+    <string name="backup_preview_fonts">Fonti zako</string>
+    <string name="backup_result_fonts">Fonti zako zilizoongezwa</string>
+    <string name="backup_export_fonts">Fonti zako zimo kwenye kumbukumbu ya .prosona.zip.</string>
+    <string name="backup_error_font_mismatch">Fonti kwenye kumbukumbu hailingani na jina lake.</string>
+
+    <!-- v1.5.0: multi-voice cast -->
+    <string name="listening_voice_mode">Usimulizi</string>
+    <string name="cast_mode_multi">Persona</string>
+    <string name="cast_mode_single">Sona</string>
+    <string name="cast_mode_multi_sub">Sauti za wahusika</string>
+    <string name="cast_mode_single_sub">Msimulizi mmoja</string>
+    <string name="cast_mode_default">Tumia ya kuanzia</string>
+    <string name="cast_mode_default_help">Chaguo la kuanzia hutoka kwenye Mipangilio: %1$s.</string>
+    <string name="cast_mode_multi_help">Kila mhusika hupata sauti yake. Msimulizi husoma kwingine kote.</string>
+    <string name="cast_mode_single_help">Sauti uliyochagua husoma kitabu chote.</string>
+    <string name="listening_voice_cast">Sauti za wahusika</string>
+    <string name="narration_analyzing">Wahusika wa kitabu hiki wanatafutwa…</string>
+    <string name="narration_no_cast">Hakuna mazungumzo ya wahusika tofauti yaliyopatikana kwenye kitabu hiki</string>
+    <string name="narration_fallback_power_saver">Sauti moja hutumika sauti nyepesi inaposoma; sauti za wahusika hurudi pamoja na sauti kuu</string>
+    <string name="narration_fallback_thermal">Sauti moja hutumika hadi simu ipoe; sauti za wahusika hurudi zenyewe</string>
+    <string name="narration_fallback_runway">Sauti moja hutumika ili usomaji usikatike; sauti za wahusika hurudi utakapocheza tena</string>
+    <string name="cast_analyzing">Inachanganua…</string>
+    <string name="cast_none_found">Hakuna wahusika waliopatikana</string>
+    <string name="cast_title">Sauti za wahusika</string>
+    <string name="cast_more_options">Chaguo zaidi</string>
+    <string name="cast_reanalyze">Changanua kitabu tena</string>
+    <string name="cast_reset">Rudisha sauti za kuanzia</string>
+    <string name="cast_reset_title">Ungependa kurudisha sauti za kuanzia?</string>
+    <string name="cast_reset_body">Kila sauti uliyochagua na kila muungano wa wahusika kwenye kitabu hiki utafutwa, na kitabu kitachanganuliwa tena.</string>
+    <string name="cast_reset_confirm">Rudisha</string>
+    <string name="cast_skip_cues">Ruka majina ya wahusika yanayotamkwa</string>
+    <string name="cast_skip_cues_help">Kwenye mchezo wa kuigiza, jina lililo kabla ya kila mstari halisomwi. Ukurasa haubadiliki, na alama bado hufuata mstari.</string>
+    <string name="cast_narrator">Msimulizi</string>
+    <string name="cast_narrator_default">Hufuata sauti uliyochagua</string>
+    <string name="cast_narrator_not_recommended">Haipendekezwi kwa lugha hii — gusa ili ubadilishe</string>
+    <string name="cast_characters">Wahusika</string>
+    <string name="cast_gender_female">Mwanamke</string>
+    <string name="cast_gender_male">Mwanamume</string>
+    <string name="cast_gender_unknown">Haijulikani</string>
+    <string name="cast_age_young">Kijana</string>
+    <string name="cast_age_adult">Mtu mzima</string>
+    <string name="cast_age_mature">Mzee</string>
+    <string name="cast_badge">%1$s · %2$s</string>
+    <string name="cast_your_pick">Chaguo lako</string>
+    <string name="cast_pick_voice_title">Sauti ya %1$s</string>
+    <string name="cast_not_auto_cast">Haitumiki kwenye mgao wa otomatiki</string>
+    <string name="cast_preview_voice">Sikiliza mfano wa %1$s</string>
+    <string name="cast_change_voice">Badilisha sauti</string>
+    <string name="cast_merge">Unganisha na…</string>
+    <string name="cast_merge_title">Unganisha %1$s na</string>
+    <string name="cast_merge_help">Maneno yake yanaungana na mhusika unayemchagua na kusomwa kwa sauti ya mhusika huyo.</string>
+    <string name="cast_preview_busy">Simamisha usomaji ili usikilize mfano wa sauti.</string>
+    <string name="cast_preview_no_voice">Mifano inahitaji sauti kuu ya lugha hii.</string>
+    <string name="cast_empty_analyzing">Prosona inasoma kitabu ili kujua nani anazungumza. Hii hufanyika kwenye simu yako na huchukua muda kidogo.</string>
+    <string name="cast_empty_none">Hakuna wazungumzaji waliopatikana. Msimulizi husoma kitabu chote.</string>
+    <string name="cast_done">Imekamilika</string>
+    <string name="settings_default_voice_mode">Usimulizi wa kuanzia</string>
+    <string name="settings_default_voice_mode_help">Persona humpa kila mhusika sauti yake; Sona husoma kwa sauti ya msimulizi mmoja. Chaguo la kitabu chenyewe kwenye Sauti za wahusika hutangulia.</string>
+    <string name="settings_skip_cues">Ruka majina ya wahusika yanayotamkwa kwenye michezo ya kuigiza</string>
+    <string name="settings_skip_cues_help">Ikizimwa, jina la kila mzungumzaji husomwa kabla ya mstari wake.</string>
+    <plurals name="cast_character_count">
+        <item quantity="one">Mhusika %1$d</item>
+        <item quantity="other">Wahusika %1$d</item>
+    </plurals>
+    <plurals name="cast_line_count">
+        <item quantity="one">Mstari %1$d</item>
+        <item quantity="other">Mistari %1$d</item>
+    </plurals>
+
+    <!-- Reader modes: Listen (audiobook stage), Sync (text follows the voice), Read (text alone). -->
+    <string name="reader_mode_listen">Sikiliza</string>
+    <string name="reader_mode_sync">Pamoja</string>
+    <string name="reader_mode_read">Soma</string>
+    <string name="cd_reader_modes">Namna ya kusoma</string>
+    <string name="cd_speaker_pill">Anayezungumza sasa: %1$s</string>
+    <string name="listen_quote_sentence">Hifadhi sentensi hii kama nukuu</string>
+    <string name="listen_bookmark">Alamisho</string>
+    <string name="listen_quote">Nukuu</string>
+
+    <!-- Issue #75: several files, the linked folder and its sync -->
+    <string name="import_title">Ongeza vitabu</string>
+    <string name="import_files">Chagua faili</string>
+    <string name="import_files_help">Faili moja au zaidi za EPUB au PDF, hata kutoka Vipakuliwa. Gusa na ushikilie faili ili uchague kadhaa.</string>
+    <string name="import_folder_link">Unganisha folda</string>
+    <string name="import_folder_link_help">Huongeza faili za EPUB na PDF zilizo kwenye folda na folda zake za ndani. Android hairuhusu folda ya Vipakuliwa yenyewe, lakini folda iliyo ndani yake inafanya kazi.</string>
+    <string name="import_folder_linked">Folda iliyounganishwa</string>
+    <string name="import_folder_sync">Sawazisha sasa</string>
+    <string name="import_folder_sync_help">Huongeza vitabu vipya tu. Hakuna kinachoondolewa kwenye maktaba yako.</string>
+    <string name="import_folder_change">Badilisha folda</string>
+    <string name="import_folder_unlink">Tenganisha folda</string>
+    <string name="import_folder_unlink_help">Vitabu vyako hubaki kwenye maktaba.</string>
+    <string name="import_scanning">Vitabu vinatafutwa…</string>
+    <string name="import_progress">Faili zilizokaguliwa: %1$d kati ya %2$d</string>
+    <string name="import_stop">Simamisha</string>
+    <string name="import_stopping">Inasimama…</string>
+    <string name="import_done_title">Uletaji umekamilika</string>
+    <string name="import_stopped_title">Uletaji umesimamishwa</string>
+    <string name="import_count_added">Vimeongezwa</string>
+    <string name="import_count_present">Tayari vipo kwenye maktaba yako</string>
+    <string name="import_count_removed">Vimerukwa, uliviondoa awali</string>
+    <string name="import_count_failed">Havikuongezwa</string>
+    <string name="import_removed_help">Ili kurudisha kitabu ulichoondoa, kiongeze kwa “%1$s”.</string>
+    <string name="import_incomplete">Baadhi ya folda za ndani hazikukaguliwa.</string>
+    <string name="import_none_found">Hakuna faili za EPUB au PDF kwenye folda hii.</string>
+    <string name="import_folder_lost_title">Folda haipatikani</string>
+    <string name="import_folder_lost_body">Prosona haiwezi tena kufungua folda hii. Huenda imehamishwa, imebadilishwa jina au imefutwa, au ruhusa yake imeondolewa. Vitabu vyako bado vipo kwenye maktaba. Unganisha folda tena ili uendelee kusawazisha.</string>
+
+    <!-- v1.9.0 spec §6: Easy view. -->
+    <string name="layout_title">Mpangilio wa skrini</string>
+    <string name="layout_full">Kamili</string>
+    <string name="layout_easy">Rahisi</string>
+    <string name="layout_full_help">Zana zote hubaki kwenye skrini. Chagua Rahisi upate vitufe vikubwa na maneno machache.</string>
+    <string name="layout_easy_help">Vitufe vikubwa, maneno machache. Vitabu vyako na mahali ulipofika havibadiliki.</string>
+    <string name="easy_previous">Nyuma</string>
+    <string name="easy_next">Mbele</string>
+    <string name="easy_more">Zaidi</string>
+    <string name="easy_sleep">Kulala</string>
+    <string name="easy_save_sentence">Hifadhi sentensi</string>
+    <string name="easy_sentence_saved">Sentensi imehifadhiwa</string>
+    <string name="easy_change_voice">Badilisha sauti</string>
+    <string name="easy_to_full">Nenda kwenye mwonekano kamili</string>
+    <string name="easy_finished">Vitabu vilivyomalizika</string>
+    <string name="easy_goal">Lengo: %1$s</string>
+    <string name="easy_empty_title">Bado huna vitabu</string>
+    <string name="easy_slower">Polepole</string>
+    <string name="easy_faster">Haraka zaidi</string>
+
+    <!-- v1.9.0 spec §7: the first launch. -->
+    <string name="start_title">Ungependa skrini iweje?</string>
+    <string name="start_later">Unaweza kubadilisha hili baadaye kwenye Mipangilio.</string>
+    <string name="start_easy">Vitufe vikubwa, maneno machache</string>
+    <string name="start_full">Zana zote kwenye skrini</string>
+</resources>

@@ -12,5 +12,5 @@ Glavne značajke:
 - Knjige i Dnevnik: složi knjige na vlastite police, prati vrijeme čitanja i slušanja, spremaj oznake i citate s bilješkama te izvezi citate u .txt ili .md.
 - Rječnik izgovora: ispravi kako se izgovaraju imena, kratice i strane riječi, za sve knjige ili samo za jednu.
 - Lokalna sigurnosna kopija i vraćanje: izvezi i vrati knjige, citate, statistiku, glasovne podjele i po želji EPUB i PDF datoteke kao .prosona.json ili .prosona.zip.
-- 22 jezika i pristupačnost: aplikacija i knjige na 22 jezika, arapski zdesna nalijevo i kontrole označene za TalkBack.
+- 26 jezika i pristupačnost: aplikacija na 26 jezika, čitanje knjiga naglas na 22, arapski i urdski zdesna nalijevo i kontrole označene za TalkBack.
 - Privatnost u samoj izradi: nema dozvole INTERNET, nema širokih dozvola za pohranu, a licencija je otvorenog koda GNU GPL v3.0.

@@ -12,5 +12,5 @@ Tärkeimmät ominaisuudet:
 - Kirjasto ja Muistio: järjestä kirjat omiin hyllyihin, seuraa luku- ja kuunteluaikaasi, tallenna kirjanmerkkejä ja lainauksia muistiinpanoineen ja vie lainaukset .txt- tai .md-tiedostoon.
 - Ääntämissanakirja: korjaa, miten nimet, lyhenteet ja vieraskieliset sanat lausutaan joko kaikissa kirjoissa tai yksittäisessä kirjassa.
 - Paikallinen varmuuskopiointi ja palautus: vie ja palauta koko kirjastosi tila, lainaukset, tilastot, roolijaot ja halutessasi myös EPUB- ja PDF-tiedostot .prosona.json- tai .prosona.zip-tiedostona.
-- 22 kieltä ja esteettömyys: sovellus ja kirjat 22 kielellä, arabia oikealta vasemmalle ja TalkBackille nimetyt painikkeet.
+- 26 kieltä ja esteettömyys: sovellus 26 kielellä, ääneen luetut kirjat 22 kielellä, arabia ja urdu oikealta vasemmalle ja TalkBackille nimetyt painikkeet.
 - Yksityisyys lähtökohtana: ei INTERNET-lupaa, ei laajoja tallennustilan käyttöoikeuksia, avoin lähdekoodi GNU GPL v3.0 -lisenssillä.

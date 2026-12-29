@@ -12,5 +12,5 @@ Funzioni principali:
 - Libreria e Diario completi: organizza i libri in scaffali personalizzati, tieni traccia del tempo di lettura e ascolto, salva segnalibri e citazioni annotate ed esporta le citazioni in .txt o .md.
 - Dizionario di pronuncia: correggi come vengono letti nomi, abbreviazioni e parole straniere, per tutti i libri o per uno solo.
 - Backup e ripristino locali: esporta e ripristina l’intera libreria, citazioni, statistiche, cast vocali e, se vuoi, i file EPUB e PDF come .prosona.json o .prosona.zip.
-- 22 lingue e accessibilità: app e libri in 22 lingue, arabo da destra a sinistra e controlli etichettati per TalkBack.
+- 26 lingue e accessibilità: app in 26 lingue, lettura ad alta voce in 22, arabo e urdu da destra a sinistra e controlli etichettati per TalkBack.
 - Privacy fin dalla progettazione: nessun permesso INTERNET, nessun permesso di accesso esteso alla memoria e licenza open source GNU GPL v3.0.
