@@ -1,6 +1,6 @@
 # v1.9: Nepali, Bengali, Urdu and Swahili in the interface
 
-Status: built. Emir's decision, 2026-12-29: these four come before v1.9.0.
+Status: built. order-afk's decision, 2026-12-29: these four come before v1.9.0.
 
 ## 1. Scope
 
