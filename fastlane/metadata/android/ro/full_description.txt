@@ -12,5 +12,5 @@ Funcții principale:
 - Bibliotecă și Jurnal: organizează cărțile pe rafturi, urmărește timpul de citit și de ascultat, salvează marcaje și citate cu note și exportă citatele în .txt sau .md.
 - Dicționar de pronunție: corectează cum se spun numele, abrevierile și cuvintele străine, pentru toate cărțile sau pentru una singură.
 - Backup și restaurare locale: exportă și restaurează biblioteca, citatele, statisticile, distribuțiile de voci și, opțional, fișierele EPUB și PDF ca .prosona.json sau .prosona.zip.
-- 22 de limbi și accesibilitate: aplicația și cărțile în 22 de limbi, araba de la dreapta la stânga și butoane etichetate pentru TalkBack.
+- 26 de limbi și accesibilitate: aplicația în 26 de limbi, cărți citite cu voce tare în 22, araba și urdu de la dreapta la stânga și butoane etichetate pentru TalkBack.
 - Confidențialitate din construcție: nicio permisiune INTERNET, nicio permisiune largă de stocare și licență open-source GNU GPL v3.0.

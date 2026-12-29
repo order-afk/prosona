@@ -142,7 +142,7 @@ class LayoutMatrixTest {
     @Test
     fun everyLanguageAtBothFontScales() {
         val languages = AppLanguage.entries.filter { it.tag != null }
-        assertEquals("the brief's 22 languages", 22, languages.size)
+        assertEquals("languages", UI_LANGUAGES, languages.size)
         val report = QaReport("layout")
         for (language in languages.filter { QaDevice.languages.isEmpty() || it.tag in QaDevice.languages }) {
             for (scale in listOf(1f, 2f)) auditScreens(language, scale, report)
@@ -161,7 +161,7 @@ class LayoutMatrixTest {
                 val config = activity.resources.configuration
                 assertEquals("language", language, AppLanguage.fromLanguageTags(config.locales.toLanguageTags()))
                 assertEquals("font scale", scale, config.fontScale, 0.01f)
-                assertEquals("direction", language == AppLanguage.AR, config.layoutDirection == android.view.View.LAYOUT_DIRECTION_RTL)
+                assertEquals("direction", language.isRtl, config.layoutDirection == android.view.View.LAYOUT_DIRECTION_RTL)
                 density = Density(activity.resources.displayMetrics.density, scale)
                 words = { id -> activity.getString(id) }
                 transport = TRANSPORT.map(words).toSet() + activity.getString(R.string.cd_speed, "1.2×") + activity.getString(R.string.cd_sleep_on, activity.getString(R.string.sleep_end_of_chapter))
@@ -175,7 +175,7 @@ class LayoutMatrixTest {
             for (surface in SURFACES) {
                 shown = surface
                 compose.waitForIdle()
-                val rtl = language == AppLanguage.AR
+                val rtl = language.isRtl
                 val roots = compose.onAllNodes(isRoot(), useUnmergedTree = true).fetchSemanticsNodes()
                 // A sheet is a window of its own, above the empty Activity.
                 val index = roots.indices.maxBy { roots[it].flatten().size }

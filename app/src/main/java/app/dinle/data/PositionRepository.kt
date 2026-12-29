@@ -21,8 +21,8 @@ import kotlinx.coroutines.withContext
 
 /**
  * Positions change every segment during playback; writing each one would churn the disk.
- * [save] keeps only the latest and writes it after [debounceMillis]; [flush] writes it now
- * (call on pause, stop and app background).
+ * [save] keeps only the latest place of each book and writes it after [debounceMillis]; [flush] writes them now
+ * (call on pause, stop and app background). Per book, because one can be heard while another is leafed through.
  */
 class PositionRepository(
     private val dao: PositionDao,
@@ -30,7 +30,7 @@ class PositionRepository(
     private val debounceMillis: Long = DEFAULT_DEBOUNCE_MS,
 ) : PositionWriter {
     private val lock = Any()
-    private var pending: ReadingPosition? = null
+    private val pending = LinkedHashMap<BookId, ReadingPosition>()
     private var pendingWrite: Job? = null
 
     /** Held while a taken position is written, so [flush] returns only once a write already under way has landed. */
@@ -43,7 +43,7 @@ class PositionRepository(
 
     override fun save(position: ReadingPosition) {
         synchronized(lock) {
-            pending = position
+            pending[position.bookId] = position
             pendingWrite?.cancel()
             pendingWrite = scope.launch {
                 delay(debounceMillis)
@@ -55,7 +55,7 @@ class PositionRepository(
     /** Writes without the debounce (MANUAL scroll-idle and JUMP writes are already settled). */
     fun saveNow(position: ReadingPosition) {
         synchronized(lock) {
-            pending = position
+            pending[position.bookId] = position
             pendingWrite?.cancel()
             pendingWrite = scope.launch { flush() }
         }
@@ -68,16 +68,19 @@ class PositionRepository(
     private suspend fun writeTaken() {
         // Taken under [writing]: when [saveNow]'s job has already taken the place and is still writing it, this call
         // waits for that write instead of finding nothing pending and returning before the place is on disk.
-        val position = synchronized(lock) { pending.also { pending = null } } ?: return
-        // Once taken from `pending`, the write must finish even if a newer save cancels this job.
-        withContext(NonCancellable) {
-            try {
-                dao.upsert(position.toEntity())
-            } catch (e: SQLiteConstraintException) {
-                // The book was deleted after this place was taken (its foreign key is gone): nothing to keep it for,
-                // and the exception must not escape into the app scope the debounced write runs in.
-                Log.w(TAG, "place for a deleted book dropped")
-            }
+        val positions = synchronized(lock) { pending.values.toList().also { pending.clear() } }
+        if (positions.isEmpty()) return
+        // Once taken from `pending`, the writes must finish even if a newer save cancels this job.
+        withContext(NonCancellable) { positions.forEach { write(it) } }
+    }
+
+    private suspend fun write(position: ReadingPosition) {
+        try {
+            dao.upsert(position.toEntity())
+        } catch (e: SQLiteConstraintException) {
+            // The book was deleted after this place was taken (its foreign key is gone): nothing to keep it for,
+            // and the exception must not escape into the app scope the debounced write runs in.
+            Log.w(TAG, "place for a deleted book dropped")
         }
     }
 

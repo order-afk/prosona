@@ -9,8 +9,8 @@ import java.nio.ByteBuffer
  * so a label that fits by it fits on the phone. The bundled Noto Sans has no Cyrillic, so those letters are measured in
  * Literata SemiBold, whose Cyrillic is as wide as Noto Sans Bold's (within about 3%) and wider than Roboto Medium's.
  *
- * No bundled font has Devanagari (the phone draws it in Noto Sans Devanagari), so Hindi widths are an *estimate*, see
- * [devanagariEm], and so are Arabic ones, see [arabicEm]. What a phone really draws is NEEDS-DEVICE.
+ * No bundled font has Devanagari (the phone draws it in Noto Sans Devanagari), so Hindi and Nepali widths are an *estimate*,
+ * see [devanagariEm], and so are Bengali ones, see [bengaliEm], and Arabic and Urdu ones, see [arabicEm]. What a phone really draws is NEEDS-DEVICE.
  */
 internal class FontAdvances(file: File, private val fallback: FontAdvances? = null) {
     private val data: ByteBuffer = ByteBuffer.wrap(file.readBytes())
@@ -49,7 +49,7 @@ internal class FontAdvances(file: File, private val fallback: FontAdvances? = nu
 
     /** The width of [text] in sp at [sizeSp]. A character neither the font nor its fallback has counts as a full em. */
     fun widthSp(text: String, sizeSp: Float): Float =
-        text.indices.sumOf { i -> text[i].let { em(it) ?: fallback?.em(it) ?: devanagariEm(it) ?: arabicEm(text, i) ?: 1.0 } }.toFloat() * sizeSp
+        text.indices.sumOf { i -> text[i].let { em(it) ?: fallback?.em(it) ?: devanagariEm(it) ?: bengaliEm(text, i) ?: arabicEm(text, i) ?: 1.0 } }.toFloat() * sizeSp
 
     private fun em(c: Char): Double? {
         val g = glyph(c)
@@ -59,7 +59,8 @@ internal class FontAdvances(file: File, private val fallback: FontAdvances? = nu
     /**
      * The widest a character of its kind gets in Noto Sans Devanagari Bold, rounded up; null outside Devanagari. Marks above
      * and below the headline (matras, anusvara, virama, nukta) add no width. Conjuncts are narrower than their letters, so
-     * the sum errs wide: HarfBuzz gave no more for any of the 629 distinct words `values-hi` was first shipped with.
+     * the sum errs wide: HarfBuzz gave no more for any of the 629 distinct words `values-hi` was first shipped with, nor for
+     * the 712 of `values-ne`.
      */
     private fun devanagariEm(c: Char): Double? = when {
         c !in '\u0900'..'\u097F' -> null
@@ -71,9 +72,37 @@ internal class FontAdvances(file: File, private val fallback: FontAdvances? = nu
     }
 
     /**
+     * The same for the character at [at] in Noto Sans Bengali Bold. A consonant joined to the one before it goes under or
+     * beside it and takes less. HarfBuzz gave no more for any of the 613 distinct words of `values-bn`.
+     */
+    private fun bengaliEm(text: String, at: Int): Double? = when (val c = text[at]) {
+        !in '\u0980'..'\u09FF' -> null
+        else -> if (at > 0 && text[at - 1] == '\u09CD') bengaliJoined(c) else bengaliAlone(c)
+    }
+
+    private fun bengaliJoined(c: Char): Double = when (c) {
+        'র' -> 0.2
+        'ব' -> 0.3
+        'য' -> 0.45
+        else -> 0.6
+    }
+
+    private fun bengaliAlone(c: Char): Double = when {
+        c.category == CharCategory.NON_SPACING_MARK -> 0.0
+        c in "োৌ" -> 0.7
+        c in "ংঃেৈ" -> 0.5
+        c.category == CharCategory.COMBINING_SPACING_MARK -> 0.3
+        c in "আঐঔ" -> 1.3
+        c in "অজ" -> 1.0
+        c in "কঝফওএলশর" -> 0.95
+        else -> 0.78
+    }
+
+    /**
      * The widest the character at [at] gets in Noto Sans Arabic Bold, which is wider than Noto Naskh Arabic, rounded up;
      * null outside Arabic. A letter that joins the next one is far narrower than at the end of a word, where its tail
-     * shows. The sum errs a little wide: HarfBuzz gave no more for any distinct word `values-ar` was first shipped with.
+     * shows. The sum errs a little wide: HarfBuzz gave no more for any distinct word `values-ar` was first shipped with,
+     * nor for the 623 of `values-ur` in Noto Naskh Arabic Bold. A phone that draws Urdu in Nastaliq is narrower and taller.
      */
     private fun arabicEm(text: String, at: Int): Double? {
         val c = text[at]
@@ -82,15 +111,15 @@ internal class FontAdvances(file: File, private val fallback: FontAdvances? = nu
             c !in '\u0600'..'\u06FF' -> null
             c.category == CharCategory.NON_SPACING_MARK -> 0.0
             c in "اأإآ،؛" -> 0.35
-            c in "رزءؤوةدذ؟" -> 0.6
-            next != null && next in '\u0621'..'\u064A' && next != 'ء' -> when (c) {
-                in "لبتثنيئ" -> 0.42
-                in "كفقعغ" -> 0.57
+            c in "رزءؤوةدذ؟ڈڑژ" -> 0.6
+            next != null && next in '\u0621'..'\u06D3' && next != 'ء' -> when (c) {
+                in "لبتثنيئٹپیں" -> 0.42
+                in "كفقعغکگ" -> 0.57
                 in "سشصض" -> 1.05
                 else -> 0.77
             }
-            c in "عغمجحخهلن" -> 0.85
-            c in "ئىيقطظك" -> 1.0
+            c in "عغمجحخهلنںچہھ" -> 0.85
+            c in "ئىيقطظكی" -> 1.0
             else -> 1.45
         }
     }

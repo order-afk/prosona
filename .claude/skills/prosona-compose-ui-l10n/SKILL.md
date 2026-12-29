@@ -129,7 +129,8 @@ new input to the turn estimate becomes a key too.
 - There are 22 book languages: never list them inline, open the shared `LanguageSheet` (`bookLanguageOptions`).
 - Never add a string per book language: pass `LanguageProfile.endonym` to a template (`pron_scope_global`). Book languages
   (`BookLanguage`, rows in `core/.../language/LanguageProfiles.kt`) and UI languages (`AppLanguage`, `values-*`,
-  `locales_config`) are separate lists. `StringResourcesTest` finds translations by folder.
+  `locales_config`) are separate lists: 22 and 26 of them, since Urdu, Bengali, Nepali and Swahili are interface only.
+  `StringResourcesTest` finds translations by folder.
 - Write calm, inclusive copy: say what happens and that the user's choice stands. Avoid alarm and blame.
 - `StringResourcesTest` rules are summarised with their exact keys in `references/accessibility-and-l10n.md`.
 
@@ -174,7 +175,7 @@ which one is shown; the app reads it from `AppContainer.openingView`, so the fir
 - Sizes follow the window: `easyTall()` (640 dp), `easyRoomy()` (720 dp), `easyWide()` (on its side).
 - In the reader the bars never hide, Listen, Sync and Read share one page box, and pages always turn.
 - A new Full view feature needs no Easy twin: "Switch to full view" is the way to it. A new **setting** must make sense in both.
-- Every Easy screen goes into `EasySurfaces.ALL` in its widest state: `LayoutMatrixTest` reads it in 22 languages,
+- Every Easy screen goes into `EasySurfaces.ALL` in its widest state: `LayoutMatrixTest` reads it in every UI language,
   `EasyScreensTest` on six phone sizes. Behaviour is in `EasyViewTest`.
 - `null` in `Settings.screenLayout` means nobody has chosen; `write(...)` leaves the key out. Never store a default there.
 - With `null` and an empty library the app opens on the first launch's question (§7, `ui/start/FirstLaunch.kt`). A test that

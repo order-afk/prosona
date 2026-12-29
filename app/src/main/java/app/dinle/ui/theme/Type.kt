@@ -31,7 +31,7 @@ val HankenGrotesk: FontFamily = FontFamily(
 )
 
 /** Languages (ISO 639) written in letters Hanken Grotesk does not have. */
-private val OTHER_SCRIPTS: Set<String> = setOf("ru", "uk", "hi", "ar")
+private val OTHER_SCRIPTS: Set<String> = setOf("ru", "uk", "hi", "ne", "bn", "ar", "ur")
 
 /**
  * The type for an interface, or a generated cover, in [language]. Where Hanken Grotesk lacks the letters the phone's own font draws everything:

@@ -27,6 +27,8 @@ This file starts with v1.8.0. Earlier notes are in [`docs/releases`](docs/releas
   Settings → Screen layout turns it on and off, and the book, the place and the voice carry on.
 - The first launch asks how the screen should look, Easy or Full, once and only while there are no books. The app's language
   can be changed on the same screen.
+- The interface in Nepali, Bengali, Urdu and Swahili, 26 languages in all, with store listings to match. Urdu runs from
+  right to left. The voices still read books in 22 languages.
 - Backups keep the screen layout and Easy view's text size.
 - Import several books at once: pick any number of EPUB and PDF files. A bar shows how far it is and can stop it, and a
   summary lists what was added, what was there already and what could not be read.
@@ -44,7 +46,8 @@ This file starts with v1.8.0. Earlier notes are in [`docs/releases`](docs/releas
 - In Sync the controls are one row: speed, previous, play, next and sleep. The voice's name is in Listen and in Listening.
 - In the Library every book has a thin bar in its own color, filters are tabs, and the plus adds a book.
 - The streak and the daily goal live in the Journal; Now keeps today's minutes. Voices moved from the top bar into Settings.
-- The interface is set in Hanken Grotesk. Russian, Ukrainian, Hindi and Arabic use the phone's own font.
+- The interface is set in Hanken Grotesk. Russian, Ukrainian, Hindi, Nepali, Bengali, Arabic and Urdu
+  use the phone's own font.
 - The Library's title stands where Now's and Journal's do, instead of sliding up as you scroll.
 - The blue, green and red accents have names of their own in every language: Indigo, Pine and Claret in English.
 - The reader is full screen: in Read and Sync the text fills the display, and a tap shows or hides the controls together
@@ -54,6 +57,8 @@ This file starts with v1.8.0. Earlier notes are in [`docs/releases`](docs/releas
 
 ### Fixed
 
+- Leafing through one book while another is read aloud could lose the latest place in one of them.
+- The Journal's calendar writes the year in the figures of the app's language.
 - A bookmark added in Listen shows at once instead of at the next sentence.
 - The Now tab could open scrolled past the book in hand, most of all with large text.
 - The Library and the Journal no longer show an empty shelf or a zero for a moment when first opened.

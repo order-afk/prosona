@@ -17,9 +17,9 @@ class LanguageChoicesTest {
         assertEquals(
             listOf(
                 AppLanguage.SYSTEM, AppLanguage.TR, AppLanguage.ID, AppLanguage.CS, AppLanguage.DA, AppLanguage.DE, AppLanguage.EN,
-                AppLanguage.ES, AppLanguage.FR, AppLanguage.HR, AppLanguage.IT, AppLanguage.HU, AppLanguage.NL,
+                AppLanguage.ES, AppLanguage.FR, AppLanguage.HR, AppLanguage.IT, AppLanguage.SW, AppLanguage.HU, AppLanguage.NL,
                 AppLanguage.PL, AppLanguage.PT, AppLanguage.RO, AppLanguage.FI, AppLanguage.SV,
-                AppLanguage.VI, AppLanguage.RU, AppLanguage.UK, AppLanguage.AR, AppLanguage.HI,
+                AppLanguage.VI, AppLanguage.RU, AppLanguage.UK, AppLanguage.UR, AppLanguage.AR, AppLanguage.NE, AppLanguage.HI, AppLanguage.BN,
             ),
             choices(AppLanguage.TR).map { it.language },
         )
@@ -29,9 +29,9 @@ class LanguageChoicesTest {
         assertEquals(
             listOf(
                 AppLanguage.SYSTEM, AppLanguage.ID, AppLanguage.CS, AppLanguage.DA, AppLanguage.DE, AppLanguage.EN, AppLanguage.ES,
-                AppLanguage.FR, AppLanguage.HR, AppLanguage.IT, AppLanguage.HU, AppLanguage.NL, AppLanguage.PL,
+                AppLanguage.FR, AppLanguage.HR, AppLanguage.IT, AppLanguage.SW, AppLanguage.HU, AppLanguage.NL, AppLanguage.PL,
                 AppLanguage.PT, AppLanguage.RO, AppLanguage.FI, AppLanguage.SV, AppLanguage.VI,
-                AppLanguage.TR, AppLanguage.RU, AppLanguage.UK, AppLanguage.AR, AppLanguage.HI,
+                AppLanguage.TR, AppLanguage.RU, AppLanguage.UK, AppLanguage.UR, AppLanguage.AR, AppLanguage.NE, AppLanguage.HI, AppLanguage.BN,
             ),
             choices(AppLanguage.SYSTEM).map { it.language },
         )
@@ -47,6 +47,11 @@ class LanguageChoicesTest {
         assertEquals(listOf(AppLanguage.HI), found("hindi"))
         assertEquals(listOf(AppLanguage.AR), found("العربية"))
         assertEquals(listOf(AppLanguage.AR), found("arabic"))
+        assertEquals(listOf(AppLanguage.NE), found("nepali"))
+        assertEquals(listOf(AppLanguage.NE), found("नेपाली"))
+        assertEquals(listOf(AppLanguage.BN), found("বাংলা"))
+        assertEquals(listOf(AppLanguage.UR), found("urdu"))
+        assertEquals(listOf(AppLanguage.SW), found("swahili"))
     }
 
     @Test fun findsByTheNameInTheUiLanguage() {

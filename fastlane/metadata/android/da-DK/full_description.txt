@@ -12,5 +12,5 @@ Vigtigste funktioner:
 - Bibliotek og Journal: Saml bøger på egne hylder, følg din læse- og lyttetid, gem bogmærker og citater med noter, og eksportér citater som .txt eller .md.
 - Udtaleordbog: Ret, hvordan navne, forkortelser og fremmedord udtales, for alle bøger eller den enkelte bog.
 - Lokal sikkerhedskopi: Eksportér og gendan hele dit bibliotek, citater, statistik, rollebesætninger og eventuelt EPUB- og PDF-filer som .prosona.json eller .prosona.zip.
-- 22 sprog og tilgængelighed: app og bøger på 22 sprog, arabisk fra højre mod venstre og knapper med navne til TalkBack.
+- 26 sprog og tilgængelighed: appen på 26 sprog, oplæsning af bøger på 22, arabisk og urdu fra højre mod venstre og knapper med navne til TalkBack.
 - Privatliv fra grunden: Ingen INTERNET-tilladelse, ingen brede lagertilladelser og open source-licensen GNU GPL v3.0.

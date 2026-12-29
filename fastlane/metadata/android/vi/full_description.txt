@@ -12,5 +12,5 @@ Tính năng chính:
 - Sách và Nhật ký: xếp sách lên các kệ tự tạo, theo dõi thời gian đọc và nghe, lưu dấu trang cùng trích dẫn có ghi chú, và xuất trích dẫn ra .txt hoặc .md.
 - Từ điển phát âm: sửa cách đọc tên riêng, từ viết tắt và từ nước ngoài cho mọi sách hoặc từng cuốn.
 - Sao lưu cục bộ: xuất và khôi phục toàn bộ danh sách sách, trích dẫn, số liệu, phân vai, và nếu muốn cả tệp EPUB và PDF dưới dạng .prosona.json hoặc .prosona.zip.
-- 22 ngôn ngữ và trợ năng: ứng dụng và sách bằng 22 ngôn ngữ, tiếng Ả Rập từ phải sang trái, và các nút có nhãn cho TalkBack.
+- 26 ngôn ngữ và trợ năng: ứng dụng bằng 26 ngôn ngữ, đọc sách thành tiếng bằng 22 ngôn ngữ, tiếng Ả Rập và tiếng Urdu từ phải sang trái, và các nút có nhãn cho TalkBack.
 - Riêng tư ngay từ thiết kế: không có quyền INTERNET, không có quyền lưu trữ rộng, giấy phép mã nguồn mở GNU GPL v3.0.

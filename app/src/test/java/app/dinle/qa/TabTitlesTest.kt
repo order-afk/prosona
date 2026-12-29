@@ -61,7 +61,7 @@ class TabTitlesTest {
                         compose.waitForIdle()
                         // The tab bar holds the same word: the title is the one without a click.
                         val bounds = compose.onNode(hasText(words.second) and !hasClickAction()).fetchSemanticsNode().boundsInRoot
-                        Offset(if (language == AppLanguage.AR) bounds.right else bounds.left, bounds.top)
+                        Offset(if (language.isRtl) bounds.right else bounds.left, bounds.top)
                     }
                 assertEquals("${language.tag} $scale: $places", 1, places.toSet().size)
             }

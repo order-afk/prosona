@@ -22,8 +22,8 @@ the app today loses a feature.
 
 ### Not in this work
 
-- New interface or book languages. They come next, with their own spec: book languages need an edit to the frozen
-  `Contracts.kt` and Emir's explicit yes.
+- New interface languages: they have a spec of their own, [v1-9-interface-languages.md](v1-9-interface-languages.md).
+- New book languages, which need an edit to the frozen `Contracts.kt` and Emir's explicit yes.
 - The other explored directions (stage, chat, radio and the rest).
 - 32-bit phones, tablet layouts, new fonts for reading.
 
@@ -143,7 +143,7 @@ Standard Ebooks. Text on the flood never fell under 7:1, and no other text pair 
 | Mini-player | A strip in the cover's colour |
 
 - Interface type: Hanken Grotesk (OFL, 133 KB variable), bundled once. It has no Cyrillic, Devanagari or Arabic, so
-  Russian, Ukrainian, Hindi and Arabic keep the system font. Literata stays the
+  Russian, Ukrainian, Hindi, Nepali, Bengali, Arabic and Urdu keep the system font. Literata stays the
   default for books and leaves the interface.
 - `ic_spark` goes. Persona gets the two theatre masks (§5.2).
 - Corners: 8 dp on buttons, none on colour areas. No cards with shadows.

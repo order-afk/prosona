@@ -12,5 +12,5 @@ Fonctions principales :
 - Bibliothèque et Journal complets : range tes livres sur des étagères, suis ton temps de lecture et d’écoute, garde des signets et des citations annotées, et exporte les citations en .txt ou .md.
 - Dictionnaire de prononciation : corrige la façon de dire les noms, abréviations et mots étrangers, pour tous les livres ou pour un seul.
 - Sauvegarde et restauration locales : exporte et restaure toute ta bibliothèque, tes citations, tes statistiques, tes distributions de voix et, si tu veux, les fichiers EPUB et PDF en .prosona.json ou .prosona.zip.
-- 22 langues et accessibilité : l’application et les livres en 22 langues, l’arabe de droite à gauche et des commandes décrites pour TalkBack.
+- 26 langues et accessibilité : l’application en 26 langues, la lecture à voix haute en 22, l’arabe et l’ourdou de droite à gauche et des commandes décrites pour TalkBack.
 - Respect de la vie privée dès la conception : aucune permission INTERNET, aucune permission de stockage étendu, et une licence libre GNU GPL v3.0.

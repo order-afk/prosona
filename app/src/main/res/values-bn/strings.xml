@@ -1,0 +1,707 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bengali UI: polite "আপনি". Short labels in fixed slots are pinned by the fit-budget tests. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- A.1 Common -->
+    <string name="action_back">ফিরে যান</string>
+    <string name="action_close">বন্ধ করুন</string>
+    <string name="action_cancel">বাতিল</string>
+    <string name="action_ok">ঠিক আছে</string>
+    <string name="action_remove">সরান</string>
+    <string name="action_try_again">আবার চেষ্টা করুন</string>
+    <string name="action_get_voices">কণ্ঠ যোগ করুন</string>
+    <string name="action_back_to_library">লাইব্রেরিতে ফিরুন</string>
+    <string name="cd_settings">সেটিংস</string>
+    <string name="percent_value">%1$d%%</string>
+    <string name="chapter_of">অধ্যায় %1$d / %2$d</string>
+    <string name="chapter_number">অধ্যায় %1$d</string>
+    <string name="dialog_remove_title">“%1$s” সরাবেন?</string>
+    <string name="engine_quality">প্রধান কণ্ঠ</string>
+    <string name="engine_eco">হালকা কণ্ঠ</string>
+    <string name="engine_quality_lowered">প্রধান কণ্ঠ ↓</string>
+    <string name="engine_eco_auto">হালকা কণ্ঠ · অটো</string>
+    <string name="voice_number">কণ্ঠ %1$d</string>
+
+    <!-- A.2 Library -->
+    <string name="library_title">লাইব্রেরি</string>
+    <string name="library_add_book">বই যোগ করুন</string>
+    <string name="library_adding">যোগ হচ্ছে…</string>
+    <string name="library_paused">থেমে আছে</string>
+    <string name="library_new">নতুন</string>
+    <string name="library_read_percent">%1$d%% পড়া হয়েছে</string>
+    <string name="cd_book">%1$s। %2$s</string>
+    <string name="cd_book_with_author">%1$s, লেখক: %2$s। %3$s</string>
+    <string name="cd_book_options">%1$s-এর বিকল্প</string>
+    <string name="library_book_language">বইয়ের ভাষা</string>
+    <string name="library_remove_book">লাইব্রেরি থেকে সরান</string>
+    <string name="library_remove_body">এই বই ও এতে আপনার পড়ার জায়গা এই ফোন থেকে সরে যাবে। আপনার কণ্ঠগুলো থেকে যাবে।</string>
+    <string name="library_empty_title">আপনার তাক খালি</string>
+    <string name="library_empty_body">পড়া ও শোনা শুরু করতে আপনার ফোন থেকে একটি EPUB বা PDF যোগ করুন।</string>
+    <string name="library_no_voices_title">এখনও কোনো কণ্ঠ নেই</string>
+    <string name="library_no_voices_body">আপনি এখনই পড়তে পারেন। শুনতে চাইলে একটি কণ্ঠের প্যাকেজ যোগ করুন।</string>
+    <string name="library_duplicate">এই বই আপনার লাইব্রেরিতে আগে থেকেই আছে।</string>
+    <string name="library_import_failed">এই বই যোগ করা যায়নি (%1$s)।</string>
+
+    <!-- v1.6: PDFs that cannot be read aloud. -->
+    <string name="library_pdf_encrypted">এই PDF পাসওয়ার্ড দিয়ে সুরক্ষিত, অথবা এর লেখা পড়তে দেয় না। সুরক্ষা তুলে আবার চেষ্টা করুন।</string>
+    <string name="library_pdf_corrupted">এই PDF নষ্ট হয়ে গেছে, অথবা এটি সঠিক PDF ফাইল নয়।</string>
+    <string name="library_pdf_scanned">এই PDF-এ পড়ার মতো লেখা নেই: মনে হচ্ছে এটি স্ক্যান করা, অথবা এতে শুধু ছবি আছে।</string>
+
+    <!-- A.3 Reader and contents -->
+    <string name="reader_opening">খুলছে…</string>
+    <string name="reader_contents">সূচিপত্র</string>
+    <string name="reader_text_and_theme">লেখা ও থিম</string>
+    <string name="reader_previous_chapter">আগের অধ্যায়</string>
+    <string name="reader_next_chapter">পরের অধ্যায়</string>
+    <string name="reader_the_end">সমাপ্ত</string>
+    <string name="reader_empty_chapter">এই অধ্যায়ে কোনো লেখা নেই।</string>
+    <string name="reader_cover">প্রচ্ছদ</string>
+    <string name="reader_error_book_missing">এই বই আর এই ফোনে নেই।</string>
+    <string name="reader_error_chapter">এই অধ্যায় খোলা যায়নি।</string>
+    <string name="reader_return_to_audio">কণ্ঠ যেখানে আছে সেখানে ফিরুন</string>
+    <string name="contents_current">বর্তমান অধ্যায়</string>
+    <string name="contents_playing">পড়ে শোনানো হচ্ছে</string>
+
+    <!-- A.4 Dock and playback -->
+    <string name="cd_previous_sentence">আগের বাক্য</string>
+    <string name="cd_next_sentence">পরের বাক্য</string>
+    <string name="cd_play">চালান</string>
+    <string name="cd_pause">থামান</string>
+    <string name="cd_resume">আবার চালান</string>
+    <string name="state_preparing_audio">কণ্ঠ তৈরি হচ্ছে</string>
+    <string name="cd_engine_lowered">কণ্ঠ: প্রধান কণ্ঠ, না থেমে শোনাতে আপাতত হালকা করা হয়েছে</string>
+    <string name="cd_engine_auto">কণ্ঠ: আপাতত একটি হালকা কণ্ঠ। আপনার প্রধান কণ্ঠ নিজে থেকেই ফিরে আসবে।</string>
+    <string name="cd_speed">গতি %1$s</string>
+    <string name="dock_sleep_chapter_end">অধ্যায়</string>
+    <string name="cd_sleep_off">ঘুমের টাইমার বন্ধ</string>
+    <string name="cd_sleep_on">ঘুমের টাইমার: %1$s</string>
+    <string name="error_no_model">এই বইয়ের ভাষার জন্য কোনো কণ্ঠ ইনস্টল করা নেই।</string>
+    <string name="error_model_load">কণ্ঠটি লোড করা যায়নি।</string>
+    <string name="error_low_memory">এই কণ্ঠের জন্য যথেষ্ট মেমরি নেই। অন্য অ্যাপ বন্ধ করে আবার চেষ্টা করুন।</string>
+    <string name="error_synthesis">কণ্ঠ এই বাক্যে থেমে গেছে। আবার চেষ্টা করতে চালানোর বোতামে চাপ দিন।</string>
+    <string name="error_audio_output">শব্দ বের হয়নি। আপনার হেডফোন বা স্পিকার দেখুন।</string>
+    <string name="error_unknown">শোনানো থেমে গেছে।</string>
+    <string name="engine_switch_failed">কণ্ঠ বদলানো যায়নি। %1$s</string>
+    <string name="autoeco_runway">না থেমে শোনাতে হালকা কণ্ঠ চলছে।</string>
+    <string name="autoeco_hot">ফোন গরম হয়েছে — কিছুক্ষণের জন্য হালকা কণ্ঠ চলছে।</string>
+
+    <!-- A.5 Listening sheet -->
+    <string name="listening_title">শোনার সেটিংস</string>
+    <string name="listening_lowered_help">না থেমে শোনাতে প্রধান কণ্ঠ আপাতত হালকা করা হয়েছে।</string>
+    <string name="listening_notice_lowered_hot">ফোন গরম হয়েছে — প্রধান কণ্ঠ আপাতত হালকা করা হয়েছে।</string>
+    <string name="listening_notice_auto_hot">ফোন গরম হয়েছে — কিছুক্ষণের জন্য হালকা কণ্ঠ চলছে। ফোন ঠান্ডা হলে আপনার প্রধান কণ্ঠ নিজে থেকেই ফিরে আসবে।</string>
+    <string name="listening_notice_auto_runway">না থেমে শোনাতে হালকা কণ্ঠ চলছে। পরের বার চালালে আপনার প্রধান কণ্ঠ আবার চেষ্টা করা হবে।</string>
+    <string name="listening_notice_other">আপাতত হালকা কণ্ঠে পড়া হচ্ছে। কণ্ঠের প্যাকে গিয়ে এই ভাষার জন্য একটি প্রধান কণ্ঠ যোগ করুন।</string>
+    <string name="listening_rhythm">ছন্দ</string>
+    <string name="prosody_calm">শান্ত</string>
+    <string name="prosody_natural">স্বাভাবিক</string>
+    <string name="prosody_brisk">চটপটে</string>
+    <string name="prosody_calm_help">ধীরেসুস্থে, বাক্যের মাঝে শ্বাস নেওয়ার জায়গা রেখে।</string>
+    <string name="prosody_natural_help">রোজকার পড়ার গতি।</string>
+    <string name="prosody_brisk_help">একটু দ্রুত, ছোট বিরতি দিয়ে।</string>
+    <string name="listening_voice">কণ্ঠ</string>
+    <string name="cd_previous_voice">আগের কণ্ঠ</string>
+    <string name="cd_next_voice">পরের কণ্ঠ</string>
+    <string name="listening_speed">গতি</string>
+    <string name="listening_sleep">ঘুমের টাইমার</string>
+    <string name="sleep_off">বন্ধ</string>
+    <string name="sleep_end_of_chapter">অধ্যায়ের শেষ</string>
+    <string name="sleep_stops_at">%1$s-এ থামবে</string>
+
+    <!-- A.6 Text & theme -->
+    <string name="theme_title">থিম</string>
+    <string name="theme_auto">অটো</string>
+    <string name="theme_paper">কাগজ</string>
+    <string name="theme_sepia">সেপিয়া</string>
+    <string name="theme_night">রাত</string>
+    <string name="theme_black">কালো</string>
+    <string name="theme_auto_help">অটো অ্যাপের থিম মেনে চলে।</string>
+    <string name="text_size">লেখার আকার</string>
+    <string name="line_spacing">লাইনের ফাঁক</string>
+    <string name="cd_text_smaller">লেখা ছোট করুন</string>
+    <string name="cd_text_larger">লেখা বড় করুন</string>
+    <string name="cd_spacing_less">লাইনের ফাঁক কমান</string>
+    <string name="cd_spacing_more">লাইনের ফাঁক বাড়ান</string>
+
+    <!-- A.7 Settings -->
+    <string name="settings_title">সেটিংস</string>
+    <string name="settings_listening">শোনা ও কণ্ঠ</string>
+    <string name="settings_voices">কণ্ঠ</string>
+    <string name="settings_voices_help">ফোন গরম বা ব্যস্ত থাকলে কিছুক্ষণ হালকা কণ্ঠ পড়ে। আপনার প্রধান কণ্ঠ নিজে থেকেই ফিরে আসে।</string>
+    <string name="settings_about">অ্যাপ সম্পর্কে</string>
+    <string name="settings_general">ডেটা ও ভাষা</string>
+    <string name="settings_language">ভাষা</string>
+    <string name="settings_language_system">ফোনের ভাষা</string>
+    <string name="settings_language_search">ভাষা খুঁজুন</string>
+    <string name="settings_language_none">এমন কোনো ভাষা নেই</string>
+    <string name="settings_reader_theme">পড়ার পাতার থিম</string>
+    <string name="settings_section_appearance">চেহারা ও পড়া</string>
+    <string name="settings_app_theme">অ্যাপের থিম</string>
+    <string name="app_theme_system">ফোনের মতো</string>
+    <string name="app_theme_paper">কাগজ</string>
+    <string name="app_theme_night">রাত</string>
+    <string name="app_theme_amoled">AMOLED</string>
+
+    <!-- v1.6.1: the accent palette, picked under App theme. -->
+    <string name="settings_color">রং</string>
+    <string name="color_from_cover">বইয়ের প্রচ্ছদ থেকে</string>
+    <string name="color_from_cover_help">স্ক্রিন খোলা বইয়ের রং নেয়।</string>
+    <string name="color_fixed">সব সময় একই রং</string>
+    <string name="accent_terracotta">পোড়ামাটি</string>
+    <string name="accent_slate_blue">নীলাভ বেগুনি</string>
+    <string name="accent_forest_green">পাইন</string>
+    <string name="accent_claret_red">মেরুন</string>
+    <string name="accent_ochre_amber">অ্যাম্বার</string>
+    <string name="accent_muted_teal">টিল</string>
+    <string name="accent_dusty_plum">আলুবোখারা</string>
+    <string name="accent_graphite_ink">গ্রাফাইট</string>
+    <string name="settings_follow">কণ্ঠের সঙ্গে চলুন</string>
+    <string name="settings_follow_help">বই খুললে পাতা কণ্ঠের সঙ্গে সঙ্গে সরে।</string>
+    <string name="settings_pause">বাক্যের মাঝের বিরতি</string>
+    <string name="settings_rhythm">শুরুর ছন্দ</string>
+    <string name="settings_speed">শুরুর গতি</string>
+    <string name="settings_no_voice">এই ভাষার জন্য কোনো কণ্ঠ ইনস্টল করা নেই</string>
+    <string name="settings_no_lighter_voice">এই ভাষার জন্য হালকা কণ্ঠ নেই; প্রধান কণ্ঠই পড়ে</string>
+    <string name="voice_pack_default">ইনস্টল করা কণ্ঠের প্যাক</string>
+    <string name="settings_play_once">%1$s · কণ্ঠের তালিকা দেখতে একবার চালান</string>
+    <string name="settings_pick_model">%2$s-এর জন্য %1$s</string>
+    <string name="settings_pick_speaker">পাঠক · %1$s, %2$s</string>
+    <string name="settings_manage_voices">কণ্ঠের প্যাক সামলান</string>
+    <string name="settings_manage_voices_help">কণ্ঠ যোগ করুন, দেখুন বা সরান</string>
+    <string name="settings_battery_help">স্ক্রিন বন্ধ হলে শোনানো থেমে যায়</string>
+    <string name="settings_battery_help_sub">কিছু ফোনের ব্যাটারি সেটিংস</string>
+    <string name="settings_battery_dialog_title">স্ক্রিন বন্ধ থাকলেও শুনতে থাকুন</string>
+    <string name="settings_battery_intro">Prosona একটি মিডিয়া সার্ভিস হিসেবে চলে, স্ক্রিন বন্ধ থাকলেও Android তা চালু রাখে। তবু কিছু ফোন ব্যাটারি বাঁচাতে এটি থামিয়ে দেয়। নিজে থেকে থেমে গেলে:</string>
+    <string name="settings_battery_xiaomi">Xiaomi / Poco / Redmi (HyperOS, MIUI): সেটিংস › অ্যাপ › Prosona › ব্যাটারি সেভার › কোনো বিধিনিষেধ নেই, আর Autostart চালু করুন।</string>
+    <string name="settings_battery_samsung">Samsung (One UI): সেটিংস › অ্যাপ › Prosona › ব্যাটারি › বিধিনিষেধহীন; ঘুমন্ত অ্যাপের তালিকা থেকে Prosona সরান।</string>
+    <string name="settings_battery_huawei">Huawei / Honor: সেটিংস › ব্যাটারি › অ্যাপ চালু › Prosona › নিজে সামলান, সব সুইচ চালু।</string>
+    <string name="settings_battery_oneplus">OnePlus / Oppo / Realme: সেটিংস › ব্যাটারি › Prosona › ব্যাকগ্রাউন্ডে চলতে দিন।</string>
+    <string name="settings_battery_other">অন্য ফোন: সেটিংস › অ্যাপ › Prosona › ব্যাটারি › বিধিনিষেধহীন (বা “অপ্টিমাইজ করবেন না”)।</string>
+    <string name="settings_battery_more">dontkillmyapp.com-এ আরও কোম্পানির ফোন আছে।</string>
+    <string name="settings_licenses">লাইসেন্স</string>
+    <string name="settings_licenses_help">Prosona মুক্ত সফটওয়্যার (GPL-3.0-or-later)</string>
+    <string name="settings_version">সংস্করণ %1$s</string>
+    <string name="settings_offline">ইন্টারনেট ছাড়াই চলে: নেটওয়ার্ক ব্যবহার নেই, তথ্য সংগ্রহ নেই, অ্যাকাউন্ট নেই।</string>
+
+    <!-- A.8 Voices -->
+    <string name="voices_title">কণ্ঠ</string>
+    <string name="voices_empty">এখনও কোনো কণ্ঠ ইনস্টল করা নেই</string>
+    <string name="voices_intro_title">কণ্ঠ যেভাবে যোগ করবেন</string>
+    <string name="voices_step_1">আপনার ব্রাউজারে একটি Supertonic 3 বা Piper কণ্ঠের প্যাকেজ ডাউনলোড করুন।</string>
+    <string name="voices_step_2">“কণ্ঠ যোগ করুন”-এ চাপ দিয়ে .tar.bz2 ফাইল বা খোলা ফোল্ডারটি বেছে নিন।</string>
+    <string name="voices_step_3">এর লাইসেন্স পড়ুন, তারপর সেটিংসে প্রতিটি ভাষার জন্য একটি কণ্ঠ বেছে নিন।</string>
+    <string name="voices_open_download">ডাউনলোডের পাতা খুলুন</string>
+    <string name="voices_no_browser">ডাউনলোডের পাতা খোলার মতো কোনো ব্রাউজার ফোনে নেই।</string>
+    <string name="voices_add">কণ্ঠ যোগ করুন</string>
+    <string name="voices_adding">কণ্ঠ যোগ হচ্ছে…</string>
+    <string name="voices_add_file">কণ্ঠের প্যাকেজ ফাইল</string>
+    <string name="voices_add_file_help">.tar.bz2 বা .zip</string>
+    <string name="voices_add_folder">খোলা ফোল্ডার</string>
+    <string name="voices_add_folder_help">যে ফোল্ডারে মডেলের ফাইলগুলো আছে</string>
+    <string name="voices_group_quality">প্রধান কণ্ঠ · Supertonic 3</string>
+    <string name="voices_group_eco">হালকা কণ্ঠ · Piper</string>
+    <string name="cd_remove_voice">%1$s সরান</string>
+    <string name="voices_remove_body">এতে এই ফোনে %1$s জায়গা খালি হবে। পরে একই ফাইল থেকে আবার যোগ করতে পারবেন।</string>
+    <string name="voices_licence_title">লাইসেন্স: %1$s</string>
+    <string name="voices_not_added">যোগ হয়নি: %1$s</string>
+    <string name="reject_missing_files">মডেলের ফাইল নেই: %1$s</string>
+    <string name="reject_empty_files">মডেলের ফাইল খালি: %1$s</string>
+    <string name="reject_multiple_onnx">Piper কণ্ঠে ঠিক একটি .onnx ফাইল থাকতে হবে। পাওয়া গেছে: %1$s</string>
+    <string name="reject_unknown_language">শুধু এই Piper কণ্ঠগুলো চলে: %1$s।</string>
+    <string name="reject_unrecognized">এটি Supertonic 3 বা Piper (sherpa-onnx) কণ্ঠ নয়।</string>
+    <string name="reject_cannot_open">ফাইলটি খোলা যায়নি।</string>
+    <string name="reject_not_archive">এটি .tar.bz2 বা .zip আর্কাইভ নয়।</string>
+    <string name="reject_unreadable">কণ্ঠের প্যাকেজটি পড়া যায়নি।</string>
+    <string name="reject_already_installed">“%1$s” আগে থেকেই ইনস্টল করা আছে। আবার যোগ করতে আগে এটি সরান।</string>
+    <string name="reject_cannot_move">কণ্ঠটি সেভ করা যায়নি।</string>
+
+    <!-- A.9 Licenses -->
+    <string name="licenses_title">লাইসেন্স</string>
+    <string name="licenses_intro">Prosona GPL-3.0-or-later-এর অধীনে মুক্ত সফটওয়্যার। এটি নিচের প্রকল্প, ফন্ট ও কণ্ঠগুলোর ওপর তৈরি।</string>
+    <string name="licenses_english_note">লাইসেন্সের লেখা যেমন প্রকাশিত হয়েছে, তেমনই ইংরেজিতে দেখানো হয়।</string>
+
+    <!-- v1.1 tabs, shelves and journal (docs/specs/v1-1-tabs-and-stats.md Appendix A) -->
+    <string name="tab_now">এখন</string>
+    <string name="tab_library">লাইব্রেরি</string>
+    <string name="tab_journal">ডায়েরি</string>
+    <string name="cd_mini_player">এখন চলছে: %1$s</string>
+    <string name="state_playing">চলছে</string>
+    <string name="action_open">খুলুন</string>
+    <string name="action_open_book">বই খুলুন</string>
+    <string name="action_save">সেভ করুন</string>
+    <string name="action_create">তৈরি করুন</string>
+    <string name="duration_min">%1$d মিনিট</string>
+    <string name="duration_h">%1$d ঘণ্টা</string>
+    <string name="duration_h_min">%1$d ঘণ্টা %2$d মিনিট</string>
+    <string name="goal_title">দিনের লক্ষ্য</string>
+    <string name="goal_label">দিনে কত মিনিট</string>
+    <string name="goal_help">যেদিন অন্তত এক মিনিট পড়বেন বা শুনবেন, সেদিনও আপনার ধারা চলতে থাকবে।</string>
+    <string name="goal_edit">দিনের লক্ষ্য বদলান</string>
+    <string name="cd_goal_less">লক্ষ্য কমান</string>
+    <string name="cd_goal_more">লক্ষ্য বাড়ান</string>
+    <string name="action_listen">শুনুন</string>
+    <string name="action_read">পড়ুন</string>
+    <string name="now_left_chapter">অধ্যায়: %1$s বাকি</string>
+    <string name="now_left_book">বই: %1$s বাকি</string>
+    <string name="now_today">আজ</string>
+    <string name="now_goal_progress">%1$d / %2$d মিনিট</string>
+    <string name="now_goal_met">লক্ষ্য পূরণ হয়েছে</string>
+    <string name="now_streak_none">ধারা শুরু করতে এক মিনিট পড়ুন বা শুনুন</string>
+    <string name="now_streak_kept">আজকের দিন আপনার ধারায় যোগ হয়েছে</string>
+    <string name="now_streak_pending">আজ এক মিনিটেই ধারা চলতে থাকবে</string>
+    <string name="now_on_desk">আপনার টেবিলে</string>
+    <string name="now_empty_title">আপনার টেবিলে এখনও কিছু নেই</string>
+    <string name="now_empty_body">পড়া ও শোনা শুরু করতে আপনার ফোন থেকে একটি EPUB বা PDF আনুন।</string>
+    <string name="now_import">বই আনুন</string>
+    <string name="library_search">খুঁজুন</string>
+    <string name="library_search_hint">নাম বা লেখক</string>
+    <string name="cd_search_close">খোঁজা বন্ধ করুন</string>
+    <string name="cd_search_clear">খোঁজা মুছুন</string>
+    <string name="filter_all">সব</string>
+    <string name="status_unread">এরপর পড়ব</string>
+    <string name="status_reading">পড়ছি</string>
+    <string name="status_finished">শেষ</string>
+    <string name="library_new_shelf">নতুন তাক</string>
+    <string name="library_show_spines">বইয়ের পিঠ দেখান</string>
+    <string name="library_show_covers">প্রচ্ছদ দেখান</string>
+    <string name="library_no_results">এমন কোনো বই নেই</string>
+    <string name="library_no_results_body">অন্য শব্দ বা ফিল্টার দিয়ে দেখুন।</string>
+    <string name="library_status">অবস্থা</string>
+    <string name="library_shelves">তাক</string>
+    <string name="library_no_shelves">এখনও কোনো তাক নেই। বই গুছিয়ে রাখতে একটি তৈরি করুন।</string>
+    <string name="library_manage_shelves">তাক সামলান</string>
+    <string name="shelf_name">তাকের নাম</string>
+    <string name="shelf_delete_body">এতে থাকা বইগুলো আপনার লাইব্রেরিতে থেকে যাবে।</string>
+    <string name="shelf_error_blank">একটি নাম লিখুন।</string>
+    <string name="shelf_error_duplicate">এই নামে একটি তাক আগে থেকেই আছে।</string>
+    <string name="cd_rename_shelf">%1$s-এর নাম বদলান</string>
+    <string name="cd_delete_shelf">%1$s মুছুন</string>
+    <string name="journal_streak_longest">সবচেয়ে লম্বা ধারা</string>
+    <string name="journal_listening">শোনা</string>
+    <string name="journal_reading">পড়া</string>
+    <string name="journal_month_previous">আগের মাস</string>
+    <string name="journal_month_next">পরের মাস</string>
+    <string name="journal_day_none">পড়া হয়নি</string>
+    <string name="journal_day_cd">%1$s: %2$s</string>
+    <string name="journal_mode_title">শোনা ও পড়া</string>
+    <string name="journal_language_title">ভাষা</string>
+    <string name="journal_language_other">অন্যান্য</string>
+    <string name="journal_share_cd">%1$s: %2$s, %3$s</string>
+    <string name="journal_breakdown_empty">এই মাসে এখনও কোনো সময় যোগ হয়নি।</string>
+    <string name="journal_finished_title">এ বছর শেষ করেছেন</string>
+    <string name="journal_finished_empty">এ বছর যেসব বই শেষ করবেন, সেগুলো এখানে থাকবে।</string>
+
+    <!-- A.10 Plurals -->
+    <plurals name="sleep_minutes">
+        <item quantity="one">%1$d মিনিট</item>
+        <item quantity="other">%1$d মিনিট</item>
+    </plurals>
+    <plurals name="voices_speakers">
+        <item quantity="one">%1$d জন পাঠক</item>
+        <item quantity="other">%1$d জন পাঠক</item>
+    </plurals>
+
+    <!-- v1.1 plurals -->
+    <plurals name="goal_minutes_per_day">
+        <item quantity="one">দিনে %1$d মিনিট</item>
+        <item quantity="other">দিনে %1$d মিনিট</item>
+    </plurals>
+
+    <!-- Quantity follows the goal (%2$d), the number that "minutes" counts. -->
+    <plurals name="cd_goal_ring">
+        <item quantity="one">আজ: %2$d মিনিটের মধ্যে %1$d</item>
+        <item quantity="other">আজ: %2$d মিনিটের মধ্যে %1$d</item>
+    </plurals>
+
+    <!-- v1.9.0: stands beside the number, which is drawn on its own, very large: lint asks for a %d here in vain. -->
+    <plurals name="streak_in_a_row" tools:ignore="ImpliedQuantity">
+        <item quantity="one">দিন টানা</item>
+        <item quantity="other">দিন টানা</item>
+    </plurals>
+    <plurals name="days_count">
+        <item quantity="one">%1$d দিন</item>
+        <item quantity="other">%1$d দিন</item>
+    </plurals>
+    <plurals name="shelf_book_count">
+        <item quantity="one">%1$dটি বই</item>
+        <item quantity="other">%1$dটি বই</item>
+    </plurals>
+    <plurals name="journal_active_days">
+        <item quantity="one">%2$s-এ %1$dটি সক্রিয় দিন</item>
+        <item quantity="other">%2$s-এ %1$dটি সক্রিয় দিন</item>
+    </plurals>
+
+    <!-- v1.2 reading comfort (docs/specs/v1-2-reading-comfort.md Appendix A) -->
+    <string name="action_delete">মুছুন</string>
+    <string name="sentence_sheet_title">এই বাক্য</string>
+    <string name="sentence_bookmark_add">বুকমার্ক যোগ করুন</string>
+    <string name="sentence_bookmark_remove">বুকমার্ক সরান</string>
+    <string name="sentence_quote_save">উদ্ধৃতি হিসেবে রাখুন</string>
+    <string name="sentence_quote_edit">উদ্ধৃতির নোট বদলান</string>
+    <string name="sentence_quote_remove">উদ্ধৃতি সরান</string>
+    <string name="sentence_copy">বাক্য কপি করুন</string>
+    <string name="sentence_copied">কপি হয়েছে</string>
+    <string name="sentence_fix_pronunciation">উচ্চারণ ঠিক করুন (এই বই)</string>
+    <string name="quote_note_label">নোট (ইচ্ছা হলে)</string>
+    <string name="bookmark_added">বুকমার্ক যোগ হয়েছে</string>
+    <string name="bookmark_kind_bookmark">বুকমার্ক</string>
+    <string name="bookmark_kind_quote">উদ্ধৃতি</string>
+    <string name="bookmark_note">নোট</string>
+    <string name="contents_tab_chapters">অধ্যায়</string>
+    <string name="contents_tab_bookmarks">বুকমার্ক</string>
+    <string name="contents_bookmarks_empty">বুকমার্ক করতে যেকোনো বাক্য চেপে ধরে রাখুন।</string>
+    <string name="listening_pronunciation">উচ্চারণ</string>
+    <string name="listening_pronunciation_none">এখনও কোনো নিয়ম নেই। কোনো নাম কীভাবে বলতে হয়, Prosona-কে শেখান।</string>
+    <string name="journal_quotes_title">বুকমার্ক ও উদ্ধৃতি</string>
+    <string name="journal_quotes_empty">পড়ার সময় কোনো বাক্য চেপে ধরে রাখলে তা এখানে থাকবে।</string>
+    <string name="settings_pronunciation">উচ্চারণের অভিধান</string>
+    <string name="settings_pronunciation_help">নাম ও শব্দ কীভাবে বলতে হয়, কণ্ঠকে শেখান</string>
+    <string name="quotes_filter_all">সব</string>
+    <string name="quotes_filter_quotes">উদ্ধৃতি</string>
+    <string name="quotes_filter_bookmarks">বুকমার্ক</string>
+    <string name="quotes_filter_all_books">সব বই</string>
+    <string name="quotes_search_hint">উদ্ধৃতি, নোট ও বইয়ের নামে খুঁজুন</string>
+    <string name="quotes_search_clear">খোঁজা মুছুন</string>
+    <string name="quotes_removed_book">%1$s (সরানো হয়েছে)</string>
+    <string name="quotes_removed_help">এই বই আর আপনার লাইব্রেরিতে নেই।</string>
+    <string name="quotes_empty_title">এখনও কিছু রাখা হয়নি</string>
+    <string name="quotes_empty_body">পড়ার সময় যেকোনো বাক্য চেপে ধরে বুকমার্ক করুন, অথবা নিজের নোটসহ উদ্ধৃতি হিসেবে রাখুন।</string>
+    <string name="quotes_no_results">কিছু পাওয়া যায়নি</string>
+    <string name="quotes_export">এক্সপোর্ট</string>
+    <string name="quotes_export_title">বুকমার্ক ও উদ্ধৃতি এক্সপোর্ট</string>
+    <string name="quotes_export_plain">সাদামাটা লেখা (.txt)</string>
+    <string name="quotes_export_markdown">Markdown (.md)</string>
+    <string name="quotes_export_share">শেয়ার করুন</string>
+    <string name="quotes_export_save">ফাইলে সেভ করুন</string>
+    <string name="quotes_export_saved">সেভ হয়েছে</string>
+    <string name="quotes_export_failed">ফাইলটি সেভ করা যায়নি</string>
+    <string name="quotes_share_failed">শেয়ার করা যায়নি। বদলে ফাইলে সেভ করে দেখুন।</string>
+    <string name="quotes_item_title">রাখা বাক্য</string>
+    <string name="quotes_open_in_book">বইয়ে খুলুন</string>
+    <string name="quotes_edit_note">নোট বদলান</string>
+    <string name="quotes_saved_on">%1$s-এ রাখা</string>
+    <string name="export_document_title">Prosona: বুকমার্ক ও উদ্ধৃতি</string>
+    <string name="export_removed_book">লাইব্রেরি থেকে সরানো</string>
+    <string name="pron_title">উচ্চারণের অভিধান</string>
+    <string name="pron_tab_global">সবার জন্য</string>
+    <string name="pron_tab_books">বই অনুযায়ী</string>
+    <string name="pron_add">নিয়ম যোগ করুন</string>
+    <string name="pron_add_title">নতুন নিয়ম</string>
+    <string name="pron_edit_title">নিয়ম বদলান</string>
+    <string name="pron_book_sheet_title">এই বইয়ের উচ্চারণ</string>
+    <string name="pron_scope">যেখানে চলবে</string>
+    <string name="pron_scope_this_book">এই বই</string>
+    <string name="pron_scope_global">সব বই: %1$s</string>
+    <string name="pron_source_label">যেভাবে লেখা</string>
+    <string name="pron_source_help">একটি শব্দ বা কয়েকটি শব্দ, বইয়ে যেমন ছাপা আছে</string>
+    <string name="pron_replacement_label">যেভাবে বলা হবে</string>
+    <string name="pron_field_required">এটি দরকার</string>
+    <string name="pron_case_sensitive">বড় ও ছোট হাতের অক্ষর আলাদা ধরুন</string>
+    <string name="pron_case_sensitive_help">বন্ধ থাকলে “Hamlet” দিয়ে “HAMLET”-ও মিলবে।</string>
+    <string name="pron_preview">নমুনা</string>
+    <string name="pron_preview_input">একটি বাক্য লিখে দেখুন</string>
+    <string name="pron_preview_before">লেখা</string>
+    <string name="pron_preview_after">বলা</string>
+    <string name="pron_preview_overrides">এখানে সবার জন্য রাখা নিয়মের বদলে এই বইয়ের নিয়ম চলে।</string>
+    <string name="pron_preview_no_match">এই লেখায় কিছু মেলেনি।</string>
+    <string name="pron_preview_listen">শুনুন</string>
+    <string name="pron_preview_no_voice">শুনতে চাইলে এই ভাষার একটি কণ্ঠ ইনস্টল করুন।</string>
+    <string name="pron_preview_busy">কিছু না চললে তবেই শোনা যাবে।</string>
+    <string name="pron_badge_case">বড়-ছোট হাতের অক্ষর আলাদা</string>
+    <string name="pron_rule_enabled">এই নিয়ম চালু রাখুন</string>
+    <string name="pron_rule_cd">%1$s, বলা হবে %2$s</string>
+    <string name="pron_delete">নিয়ম মুছুন</string>
+    <string name="pron_saved">নিয়ম রাখা হয়েছে</string>
+    <string name="pron_merged">আগের একটি নিয়ম বদলানো হয়েছে</string>
+    <string name="pron_empty_global">সবার জন্য এখনও কোনো নিয়ম নেই। এই ভাষার সব বইয়ে একটি শব্দ ঠিক করতে একটি যোগ করুন।</string>
+    <string name="pron_empty_books">বইয়ের কোনো নিয়ম এখনও নেই। বইয়ে একটি বাক্য চেপে ধরে “উচ্চারণ ঠিক করুন” বেছে নিন।</string>
+    <plurals name="listening_pronunciation_count">
+        <item quantity="one">এই বইয়ের জন্য %1$dটি নিয়ম</item>
+        <item quantity="other">এই বইয়ের জন্য %1$dটি নিয়ম</item>
+    </plurals>
+    <plurals name="journal_quotes_count">
+        <item quantity="one">%1$dটি রাখা</item>
+        <item quantity="other">%1$dটি রাখা</item>
+    </plurals>
+    <plurals name="quotes_export_count">
+        <item quantity="one">দেখানো %1$dটি এক্সপোর্ট হবে</item>
+        <item quantity="other">দেখানো %1$dটি এক্সপোর্ট হবে</item>
+    </plurals>
+
+    <!-- v1.4.1 §3.4: starter pronunciation packs -->
+    <string name="pron_more">আরও বিকল্প</string>
+    <string name="pron_pack_action">শুরুর প্যাক যোগ করুন</string>
+    <string name="pron_pack_name">শুরুর প্যাক: %1$s</string>
+    <string name="pron_pack_intro">প্রচলিত সংক্ষিপ্ত রূপ, পুরো করে পড়া হয়। আপনার আগের নিয়মগুলো যেমন আছে তেমনই থাকবে।</string>
+    <string name="pron_pack_all_added">সব যোগ হয়েছে</string>
+    <string name="pron_pack_all_present">এই প্যাকের সব নিয়ম আগে থেকেই যোগ করা আছে</string>
+    <plurals name="pron_pack_partial">
+        <item quantity="one">%1$dটি নতুন নিয়ম, %2$dটি আগেই যোগ করা</item>
+        <item quantity="other">%1$dটি নতুন নিয়ম, %2$dটি আগেই যোগ করা</item>
+    </plurals>
+    <plurals name="pron_pack_added">
+        <item quantity="one">%1$dটি নিয়ম যোগ হয়েছে</item>
+        <item quantity="other">%1$dটি নিয়ম যোগ হয়েছে</item>
+    </plurals>
+    <plurals name="pron_pack_added_kept">
+        <item quantity="one">%1$dটি নিয়ম যোগ হয়েছে (আগের %2$dটি রাখা হয়েছে)</item>
+        <item quantity="other">%1$dটি নিয়ম যোগ হয়েছে (আগের %2$dটি রাখা হয়েছে)</item>
+    </plurals>
+    <plurals name="pron_rule_count">
+        <item quantity="one">%1$dটি নিয়ম</item>
+        <item quantity="other">%1$dটি নিয়ম</item>
+    </plurals>
+
+    <!-- v1.3 backup and restore -->
+    <string name="settings_backup_title">ব্যাকআপ ও ফিরিয়ে আনা</string>
+    <string name="settings_backup_summary">লাইব্রেরি, পড়ার জায়গা, উদ্ধৃতি ও ডায়েরি সেভ করুন বা ফিরিয়ে আনুন</string>
+    <string name="backup_title">ব্যাকআপ ও ফিরিয়ে আনা</string>
+    <string name="backup_export_heading">এক্সপোর্ট</string>
+    <string name="backup_export_body">লাইব্রেরির তথ্য, পড়ার জায়গা, তাক, ডায়েরি, উদ্ধৃতি, উচ্চারণের নিয়ম ও পছন্দ সেভ হয়। কণ্ঠ এতে থাকে না।</string>
+    <string name="backup_include_epubs">EPUB ও PDF বইয়ের ফাইলও রাখুন (.prosona.zip)</string>
+    <string name="backup_include_epubs_size">প্রায় %1$s</string>
+    <string name="backup_export_action">ব্যাকআপ এক্সপোর্ট করুন</string>
+    <string name="backup_exporting">এক্সপোর্ট হচ্ছে…</string>
+    <string name="backup_export_done">ব্যাকআপ সেভ হয়েছে</string>
+    <string name="backup_restore_heading">ফিরিয়ে আনা</string>
+    <string name="backup_restore_body">একটি .prosona.json বা .prosona.zip ফাইল বেছে নিন। Dinle-র ব্যাকআপও (.dinle.json, .dinle.zip) চলে।</string>
+    <string name="backup_restore_action">ব্যাকআপ থেকে ফিরিয়ে আনুন</string>
+    <string name="backup_reading">ব্যাকআপ পড়া হচ্ছে…</string>
+    <string name="backup_restoring">ফিরিয়ে আনা হচ্ছে…</string>
+    <string name="backup_preview_title">%1$s-এর ব্যাকআপ</string>
+    <string name="backup_preview_books">বই</string>
+    <string name="backup_preview_epubs">বইয়ের ফাইল (EPUB ও PDF) আছে</string>
+    <string name="backup_preview_quotes">উদ্ধৃতি ও বুকমার্ক</string>
+    <string name="backup_preview_sessions">ডায়েরির বৈঠক</string>
+    <string name="backup_preview_rules">উচ্চারণের নিয়ম</string>
+    <string name="backup_preview_restore_prefs">পছন্দগুলোও ফিরিয়ে আনুন</string>
+    <string name="backup_preview_note">আগের তথ্য কখনও মোছা হয় না; নতুন তথ্য নিরাপদে যোগ হয়।</string>
+    <string name="backup_preview_confirm">ফিরিয়ে আনুন</string>
+    <string name="backup_preview_cancel">বাতিল</string>
+    <string name="backup_result_title">ফিরিয়ে আনা শেষ</string>
+    <string name="backup_result_linked">যুক্ত হওয়া বই</string>
+    <string name="backup_result_pending">ফাইলের অপেক্ষায় থাকা বই</string>
+    <string name="backup_result_quotes">নতুন উদ্ধৃতি ও বুকমার্ক</string>
+    <string name="backup_result_sessions">ডায়েরির নতুন বৈঠক</string>
+    <string name="backup_result_rules">উচ্চারণের নতুন নিয়ম</string>
+    <string name="backup_result_done">হয়ে গেছে</string>
+    <string name="backup_error_not_backup">এই ফাইল Prosona বা Dinle-র ব্যাকআপ নয়।</string>
+    <string name="backup_error_schema_too_new">এই ব্যাকআপ Prosona-র নতুন সংস্করণে তৈরি। ফিরিয়ে আনতে অ্যাপ আপডেট করুন।</string>
+    <string name="backup_error_integrity">এই ব্যাকআপ নষ্ট হয়ে গেছে: ভেতরের তথ্য এর যাচাই-সংখ্যার সঙ্গে মেলে না।</string>
+    <string name="backup_error_malformed">এই ব্যাকআপ ফাইল পড়া যায়নি।</string>
+    <string name="backup_error_unsafe_archive">এই আর্কাইভে অপ্রত্যাশিত ফাইল আছে, তাই ফিরিয়ে আনা হয়নি।</string>
+    <string name="backup_error_too_large">নিরাপদে ফিরিয়ে আনার পক্ষে এই আর্কাইভ খুব বড়।</string>
+    <string name="backup_error_epub_mismatch">আর্কাইভের একটি বইয়ের ফাইল নিজের নামের সঙ্গে মেলে না।</string>
+    <string name="backup_error_export">ব্যাকআপ সেভ করা যায়নি।</string>
+    <string name="backup_error_restore">ফিরিয়ে আনা যায়নি। কিছুই বদলায়নি।</string>
+    <string name="backup_file_name_json">prosona-backup-%1$s.prosona.json</string>
+    <string name="backup_file_name_zip">prosona-backup-%1$s.prosona.zip</string>
+    <string name="library_epub_pending">ফাইল বাকি</string>
+    <string name="pending_sheet_body">এই বইয়ের ফাইল (EPUB বা PDF) এখনও এই ফোনে নেই। যেখানে ছেড়েছিলেন সেখান থেকে শুরু করতে একই ফাইল বেছে নিন।</string>
+    <string name="pending_sheet_progress">%1$d%% পড়া হয়েছে</string>
+    <string name="pending_sheet_quotes">রাখা উদ্ধৃতি ও বুকমার্ক</string>
+    <string name="pending_sheet_rules">এই বইয়ের উচ্চারণের নিয়ম</string>
+    <string name="pending_sheet_link">যুক্ত করতে বইয়ের ফাইল বেছে নিন</string>
+    <string name="pending_sheet_delete">বই মুছুন</string>
+    <string name="pending_link_mismatch">বেছে নেওয়া ফাইল এই বইয়ের সঙ্গে মেলে না।</string>
+    <string name="pending_link_done">বই যুক্ত হয়েছে। আপনার জায়গা, উদ্ধৃতি ও নিয়ম ফিরে এসেছে।</string>
+    <string name="pending_delete_title">এই বই মুছবেন?</string>
+    <string name="pending_delete_body">এর উদ্ধৃতি “বুকমার্ক ও উদ্ধৃতি”-তে থাকবে। উচ্চারণের নিয়ম সরে যাবে।</string>
+    <string name="pending_delete_confirm">মুছুন</string>
+
+    <!-- v1.4 rc3: contents tree, quiet page return, compact page row (docs/specs/v1-4-reading-experience.md §14.4) -->
+    <string name="reader_back_to_page_short">‹ %1$d</string>
+    <string name="reader_page_counter">%1$d / %2$d</string>
+    <string name="cd_toc_expand">%1$s খুলে দেখান</string>
+    <string name="cd_toc_collapse">%1$s গুটিয়ে নিন</string>
+    <string name="contents_expanded">খোলা</string>
+    <string name="contents_collapsed">গুটানো</string>
+
+    <!-- v1.4 rc2: reader navigation, search, listen from here (docs/specs/v1-4-reading-experience.md §13.6) -->
+    <string name="sentence_listen_from_here">এখান থেকে শুনুন</string>
+    <string name="reader_go_to_page">পাতায় যান</string>
+    <string name="reader_go_to_page_field">পাতার নম্বর</string>
+    <string name="reader_go_to_page_range">১ থেকে %1$d-এর মধ্যে একটি পাতা লিখুন</string>
+    <string name="action_go">যান</string>
+    <string name="reader_back_to_page">পাতা %1$d-এ ফিরুন</string>
+    <string name="cd_page_scrubber">পাতার স্লাইডার</string>
+    <string name="reader_search">বইয়ে খুঁজুন</string>
+    <string name="search_field_hint">এই বইয়ে খুঁজুন</string>
+    <string name="search_clear">খোঁজা মুছুন</string>
+    <plurals name="search_results">
+        <item quantity="one">%1$dটি ফল</item>
+        <item quantity="other">%1$dটি ফল</item>
+    </plurals>
+    <string name="search_results_capped">%1$d+ ফল</string>
+    <string name="search_searching">খোঁজা হচ্ছে…</string>
+    <string name="search_too_short">অন্তত ২টি অক্ষর লিখুন</string>
+    <string name="search_empty">এই বইয়ে কিছু পাওয়া যায়নি</string>
+    <string name="contents_tab_quotes">উদ্ধৃতি</string>
+    <string name="contents_quotes_empty">একটি বাক্য চেপে ধরে “উদ্ধৃতি হিসেবে রাখুন” বেছে নিন।</string>
+
+    <!-- v1.4: page turning, fonts, brightness -->
+    <string name="reader_page_of">পাতা %1$d / %2$d</string>
+    <string name="reader_page_flip">পাতা ওল্টানো</string>
+    <string name="page_flip_vertical">স্ক্রল</string>
+    <string name="page_flip_horizontal">পাতা</string>
+    <string name="reader_chapter_previous_swipe">আগের অধ্যায়ের জন্য সোয়াইপ করুন</string>
+    <string name="cd_page_previous">আগের পাতা</string>
+    <string name="cd_page_next">পরের পাতা</string>
+    <string name="cd_toggle_reader_controls">পড়ার বোতামগুলো দেখান বা লুকান</string>
+    <string name="font_title">ফন্ট</string>
+    <string name="font_import">ফন্ট আনুন (.ttf / .otf)</string>
+    <string name="font_section_custom">আমার ফন্ট</string>
+    <string name="font_section_serif">সেরিফ</string>
+    <string name="font_section_sans">স্যান্স-সেরিফ</string>
+    <string name="font_section_accessibility">সহজে পড়ার জন্য</string>
+    <string name="font_section_monospace">মনোস্পেস</string>
+    <string name="font_section_decorative">নকশাদার</string>
+    <string name="font_preview_sample">The quick brown fox · Çığ öğüş İı</string>
+    <string name="font_system_letters">কিছু অক্ষর (%1$s) ফোনের নিজের ফন্টে দেখায়।</string>
+    <string name="font_delete_title">এই ফন্ট সরাবেন?</string>
+    <string name="font_delete_body">“%1$s” এই ফোন থেকে সরে যাবে। আপনি এতেই পড়লে পাতা Literata-তে বদলে যাবে।</string>
+    <string name="font_delete_confirm">সরান</string>
+    <string name="font_import_too_large">এই ফন্ট ১৫ MB-র চেয়ে বড়।</string>
+    <string name="font_import_not_a_font">এটি TrueType বা OpenType ফন্ট ফাইল নয়।</string>
+    <string name="font_import_unreadable">এই ফন্ট লোড করা যায়নি।</string>
+    <string name="font_import_added">ফন্ট যোগ হয়েছে: %1$s</string>
+    <string name="font_import_already">“%1$s” আপনার ফন্টে আগে থেকেই আছে।</string>
+    <string name="cd_font_delete">%1$s সরান</string>
+    <string name="cd_brightness_auto_on">স্বয়ংক্রিয় উজ্জ্বলতা, চালু</string>
+    <string name="cd_brightness_auto_off">স্বয়ংক্রিয় উজ্জ্বলতা, বন্ধ</string>
+    <string name="cd_brightness_slider">উজ্জ্বলতা</string>
+    <string name="cd_volume_slider">ভলিউম</string>
+    <string name="cd_brightness_collapse">উজ্জ্বলতা লুকান</string>
+    <string name="cd_brightness_expand">উজ্জ্বলতা দেখান</string>
+    <string name="backup_preview_fonts">নিজের ফন্ট</string>
+    <string name="backup_result_fonts">যোগ হওয়া ফন্ট</string>
+    <string name="backup_export_fonts">নিজের ফন্ট .prosona.zip আর্কাইভে থাকে।</string>
+    <string name="backup_error_font_mismatch">আর্কাইভের একটি ফন্ট নিজের নামের সঙ্গে মেলে না।</string>
+
+    <!-- v1.5.0: multi-voice cast -->
+    <string name="listening_voice_mode">পাঠ</string>
+    <string name="cast_mode_multi">Persona</string>
+    <string name="cast_mode_single">Sona</string>
+    <string name="cast_mode_multi_sub">চরিত্রের কণ্ঠ</string>
+    <string name="cast_mode_single_sub">একজন পাঠক</string>
+    <string name="cast_mode_default">শুরুরটাই রাখুন</string>
+    <string name="cast_mode_default_help">শুরুর পছন্দ সেটিংস থেকে আসে: %1$s।</string>
+    <string name="cast_mode_multi_help">প্রতিটি চরিত্রের নিজের কণ্ঠ থাকে। বাকিটা পাঠক পড়েন।</string>
+    <string name="cast_mode_single_help">আপনার বেছে নেওয়া কণ্ঠ পুরো বই পড়ে।</string>
+    <string name="listening_voice_cast">কণ্ঠের চরিত্র</string>
+    <string name="narration_analyzing">এই বইয়ের চরিত্র খোঁজা হচ্ছে…</string>
+    <string name="narration_no_cast">এই বইয়ে আলাদা চরিত্রের সংলাপ পাওয়া যায়নি</string>
+    <string name="narration_fallback_power_saver">হালকা কণ্ঠ পড়ার সময় একটি কণ্ঠই চলে; প্রধান কণ্ঠের সঙ্গে চরিত্রের কণ্ঠ ফিরে আসে</string>
+    <string name="narration_fallback_thermal">ফোন ঠান্ডা হওয়া পর্যন্ত একটি কণ্ঠ চলে; চরিত্রের কণ্ঠ নিজে থেকেই ফিরে আসে</string>
+    <string name="narration_fallback_runway">না থেমে শোনাতে একটি কণ্ঠ চলে; পরের বার চালালে চরিত্রের কণ্ঠ ফিরে আসে</string>
+    <string name="cast_analyzing">খোঁজা হচ্ছে…</string>
+    <string name="cast_none_found">চরিত্র পাওয়া যায়নি</string>
+    <string name="cast_title">কণ্ঠের চরিত্র</string>
+    <string name="cast_more_options">আরও বিকল্প</string>
+    <string name="cast_reanalyze">বইটি আবার দেখুন</string>
+    <string name="cast_reset">শুরুর অবস্থায় ফেরান</string>
+    <string name="cast_reset_title">কণ্ঠের ভাগ শুরুর অবস্থায় ফেরাবেন?</string>
+    <string name="cast_reset_body">এই বইয়ের জন্য আপনার বেছে নেওয়া সব কণ্ঠ ও মেলানো চরিত্র মুছে যাবে, আর বইটি আবার দেখা হবে।</string>
+    <string name="cast_reset_confirm">ফেরান</string>
+    <string name="cast_skip_cues">বলা চরিত্রের নাম বাদ দিন</string>
+    <string name="cast_skip_cues_help">নাটকে প্রতিটি সংলাপের আগের নাম পড়া হয় না। পাতা বদলায় না, আর দাগ সংলাপের সঙ্গেই চলে।</string>
+    <string name="cast_narrator">পাঠক</string>
+    <string name="cast_narrator_default">আপনার বেছে নেওয়া কণ্ঠ মেনে চলে</string>
+    <string name="cast_narrator_not_recommended">এই ভাষার জন্য ভালো নয় — বদলাতে চাপ দিন</string>
+    <string name="cast_characters">চরিত্র</string>
+    <string name="cast_gender_female">নারী</string>
+    <string name="cast_gender_male">পুরুষ</string>
+    <string name="cast_gender_unknown">অজানা</string>
+    <string name="cast_age_young">তরুণ</string>
+    <string name="cast_age_adult">প্রাপ্তবয়স্ক</string>
+    <string name="cast_age_mature">প্রবীণ</string>
+    <string name="cast_badge">%1$s · %2$s</string>
+    <string name="cast_your_pick">আপনার পছন্দ</string>
+    <string name="cast_pick_voice_title">%1$s-এর কণ্ঠ</string>
+    <string name="cast_not_auto_cast">স্বয়ংক্রিয় ভাগে নেই</string>
+    <string name="cast_preview_voice">%1$s শুনে দেখুন</string>
+    <string name="cast_change_voice">কণ্ঠ বদলান</string>
+    <string name="cast_merge">এতে মেলান…</string>
+    <string name="cast_merge_title">%1$s-কে এতে মেলান</string>
+    <string name="cast_merge_help">এর সংলাপ আপনার বেছে নেওয়া চরিত্রের সঙ্গে মিশে যায় আর সেই চরিত্রের কণ্ঠে পড়া হয়।</string>
+    <string name="cast_preview_busy">কণ্ঠ শুনে দেখতে এখনকার শোনানো থামান।</string>
+    <string name="cast_preview_no_voice">শুনে দেখতে এই ভাষার একটি প্রধান কণ্ঠ লাগে।</string>
+    <string name="cast_empty_analyzing">কে কে কথা বলে তা বের করতে Prosona বইটি পড়ছে। এটি আপনার ফোনেই হয়, একটু সময় লাগে।</string>
+    <string name="cast_empty_none">কথা বলা কাউকে পাওয়া যায়নি। পাঠক পুরো বই পড়েন।</string>
+    <string name="cast_done">হয়ে গেছে</string>
+    <string name="settings_default_voice_mode">শুরুর পাঠ</string>
+    <string name="settings_default_voice_mode_help">Persona প্রতিটি চরিত্রকে নিজের কণ্ঠ দেয়; Sona একজন পাঠকের কণ্ঠে পড়ে। কণ্ঠের চরিত্রে কোনো বইয়ের জন্য যা বেছেছেন, সেটিই আগে ধরা হয়।</string>
+    <string name="settings_skip_cues">নাটকে বলা চরিত্রের নাম বাদ দিন</string>
+    <string name="settings_skip_cues_help">বন্ধ থাকলে প্রতিটি সংলাপের আগে বক্তার নাম পড়া হয়।</string>
+    <plurals name="cast_character_count">
+        <item quantity="one">%1$dটি চরিত্র</item>
+        <item quantity="other">%1$dটি চরিত্র</item>
+    </plurals>
+    <plurals name="cast_line_count">
+        <item quantity="one">%1$dটি সংলাপ</item>
+        <item quantity="other">%1$dটি সংলাপ</item>
+    </plurals>
+
+    <!-- Reader modes: Listen (audiobook stage), Sync (text follows the voice), Read (text alone). -->
+    <string name="reader_mode_listen">শোনা</string>
+    <string name="reader_mode_sync">মিলিয়ে</string>
+    <string name="reader_mode_read">পড়া</string>
+    <string name="cd_reader_modes">পড়ার ধরন</string>
+    <string name="cd_speaker_pill">এখন বলছে: %1$s</string>
+    <string name="listen_quote_sentence">এই বাক্য উদ্ধৃতিতে রাখুন</string>
+    <string name="listen_bookmark">বুকমার্ক</string>
+    <string name="listen_quote">উদ্ধৃতি</string>
+
+    <!-- Issue #75: several files, the linked folder and its sync -->
+    <string name="import_title">বই যোগ করুন</string>
+    <string name="import_files">ফাইল বেছে নিন</string>
+    <string name="import_files_help">এক বা একাধিক EPUB বা PDF ফাইল, ডাউনলোড থেকেও। কয়েকটি বাছতে একটি ফাইল চেপে ধরে রাখুন।</string>
+    <string name="import_folder_link">ফোল্ডার যুক্ত করুন</string>
+    <string name="import_folder_link_help">একটি ফোল্ডার ও তার ভেতরের ফোল্ডারের EPUB ও PDF ফাইল যোগ করে। Android ডাউনলোড ফোল্ডারটি নিজে যুক্ত করতে দেয় না, তবে তার ভেতরের ফোল্ডার চলে।</string>
+    <string name="import_folder_linked">যুক্ত ফোল্ডার</string>
+    <string name="import_folder_sync">এখন সিঙ্ক করুন</string>
+    <string name="import_folder_sync_help">শুধু নতুন বই যোগ করে। আপনার লাইব্রেরি থেকে কিছুই সরে না।</string>
+    <string name="import_folder_change">ফোল্ডার বদলান</string>
+    <string name="import_folder_unlink">ফোল্ডার ছাড়িয়ে দিন</string>
+    <string name="import_folder_unlink_help">আপনার বই লাইব্রেরিতেই থাকবে।</string>
+    <string name="import_scanning">বই খোঁজা হচ্ছে…</string>
+    <string name="import_progress">দেখা হয়েছে: %2$dটির মধ্যে %1$dটি ফাইল</string>
+    <string name="import_stop">থামিয়ে দিন</string>
+    <string name="import_stopping">থামানো হচ্ছে…</string>
+    <string name="import_done_title">যোগ করা শেষ</string>
+    <string name="import_stopped_title">যোগ করা থেমেছে</string>
+    <string name="import_count_added">যোগ হয়েছে</string>
+    <string name="import_count_present">আগে থেকেই লাইব্রেরিতে আছে</string>
+    <string name="import_count_removed">বাদ গেছে, আপনি আগে সরিয়েছিলেন</string>
+    <string name="import_count_failed">যোগ করা যায়নি</string>
+    <string name="import_removed_help">সরানো বই ফেরাতে “%1$s” দিয়ে যোগ করুন।</string>
+    <string name="import_incomplete">ভেতরের কিছু ফোল্ডার দেখা যায়নি।</string>
+    <string name="import_none_found">এই ফোল্ডারে কোনো EPUB বা PDF ফাইল নেই।</string>
+    <string name="import_folder_lost_title">ফোল্ডারটি পাওয়া যাচ্ছে না</string>
+    <string name="import_folder_lost_body">Prosona আর এই ফোল্ডার খুলতে পারছে না। এটি হয়তো সরানো, নাম বদলানো বা মোছা হয়েছে, অথবা এর অনুমতি তুলে নেওয়া হয়েছে। আপনার বই এখনও লাইব্রেরিতে আছে। সিঙ্ক চালিয়ে যেতে ফোল্ডারটি আবার যুক্ত করুন।</string>
+
+    <!-- v1.9.0 spec §6: Easy view. -->
+    <string name="layout_title">স্ক্রিনের ধরন</string>
+    <string name="layout_full">পুরো</string>
+    <string name="layout_easy">সহজ</string>
+    <string name="layout_full_help">সব টুল স্ক্রিনেই থাকে। বড় বোতাম আর অল্প লেখা চাইলে “সহজ” বেছে নিন।</string>
+    <string name="layout_easy_help">বড় বোতাম, অল্প লেখা। আপনার বই ও পড়ার জায়গা একই থাকে।</string>
+    <string name="easy_previous">পেছনে</string>
+    <string name="easy_next">সামনে</string>
+    <string name="easy_more">আরও</string>
+    <string name="easy_sleep">ঘুম</string>
+    <string name="easy_save_sentence">বাক্য রাখুন</string>
+    <string name="easy_sentence_saved">বাক্য রাখা হয়েছে</string>
+    <string name="easy_change_voice">কণ্ঠ বদলান</string>
+    <string name="easy_to_full">পুরো রূপে যান</string>
+    <string name="easy_finished">শেষ করা বই</string>
+    <string name="easy_goal">লক্ষ্য: %1$s</string>
+    <string name="easy_empty_title">আপনার এখনও কোনো বই নেই</string>
+    <string name="easy_slower">ধীরে</string>
+    <string name="easy_faster">দ্রুত</string>
+
+    <!-- v1.9.0 spec §7: the first launch. -->
+    <string name="start_title">স্ক্রিন কেমন হবে?</string>
+    <string name="start_later">পরে সেটিংসে এটি বদলাতে পারবেন।</string>
+    <string name="start_easy">বড় বোতাম, অল্প লেখা</string>
+    <string name="start_full">সব টুল স্ক্রিনে</string>
+</resources>

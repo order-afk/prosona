@@ -17,7 +17,7 @@
   <a href="LICENSE"><img alt="License: GPL-3.0" src="https://img.shields.io/badge/license-GPL--3.0-6B5B4B?style=flat&labelColor=292521"></a>
   <img alt="Android 8.0 or later" src="https://img.shields.io/badge/Android-8.0%2B-6B5B4B?style=flat&labelColor=292521">
   <img alt="100% offline" src="https://img.shields.io/badge/100%25-offline-4A6636?style=flat&labelColor=292521">
-  <img alt="22 languages" src="https://img.shields.io/badge/languages-22-6B5B4B?style=flat&labelColor=292521">
+  <img alt="26 interface languages" src="https://img.shields.io/badge/interface-26_languages-6B5B4B?style=flat&labelColor=292521">
   <img alt="INTERNET permission: none" src="https://img.shields.io/badge/INTERNET%20permission-none-4A6636?style=flat&labelColor=292521">
 </p>
 
@@ -72,11 +72,11 @@ Everything below is in v1.9.0. The last column says where a feature ends.
 |---|---|---|
 | **Books** | Opens EPUB and PDF files, with their tables of contents | No DRM, no scanned PDFs |
 | **Adding books** | Several files at once, or a linked folder whose new books come in when you tap Sync now | One folder; sync only adds. Android does not allow Download itself, but a folder inside it works |
-| **22 languages** | The interface and the books: English, Turkish, Spanish, German, French, Italian, Portuguese, Romanian, Dutch, Swedish, Danish, Finnish, Polish, Czech, Hungarian, Croatian, Ukrainian, Russian, Indonesian, Vietnamese, Hindi and Arabic | |
-| **Right to left** | Arabic books, menus, page turns and PDFs run from right to left | |
+| **Languages** | The interface in 26. The voices read books in 22 of them: English, Turkish, Spanish, German, French, Italian, Portuguese, Romanian, Dutch, Swedish, Danish, Finnish, Polish, Czech, Hungarian, Croatian, Ukrainian, Russian, Indonesian, Vietnamese, Hindi and Arabic. The interface adds Urdu, Bengali, Nepali and Swahili | A book in one of those four opens and can be read, but no voice reads it aloud yet |
+| **Right to left** | Arabic books, menus, page turns and PDFs run from right to left, and so do the menus in Urdu | For an Urdu book, set the book's language to Arabic to turn its pages from right to left |
 | **TalkBack** | Labelled controls, read in the right order in both directions; labels stay whole at 200% text size | Prosona is a reader, not a screen reader |
 | **Easy view** | Its own screens for Now, Library, Journal and the reader. The first launch asks; Settings → Screen layout changes it, and the book, the place and the voice carry on | Search, shelves and the choice of character voices are in Full view |
-| **Fonts** | 14 fonts from 40 embedded font files plus the phone's Roboto, among them Atkinson Hyperlegible and OpenDyslexic; import your own `.ttf` or `.otf` | 15 MB per file. Hindi and Arabic use the phone's font |
+| **Fonts** | 14 fonts from 40 embedded font files plus the phone's Roboto, among them Atkinson Hyperlegible and OpenDyslexic; import your own `.ttf` or `.otf` | 15 MB per file. Hindi, Nepali, Bengali, Arabic and Urdu use the phone's font |
 | **Colour** | From the cover of the open book, or one of eight fixed colours. Books without a cover get a bright one | |
 | **Themes** | App: System, Paper, Night, AMOLED. Reader: Auto, Paper, Sepia, Night, Black | |
 | **Listen, Sync, Read** | A cover view with brightness and volume at hand that shows who is speaking, text that follows the voice, or a page with no audio controls | |

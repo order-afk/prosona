@@ -71,6 +71,10 @@ class StringResourcesTest {
         "ru" to "Качество|Стандарт|Стандартный|Эко|Энергосбережение|Экономия энергии|Экономия заряда",
         "hi" to "गुणवत्ता|क्वालिटी|मानक|स्टैंडर्ड|ईको|इको|पावर सेवर|ऊर्जा की बचत|बैटरी की बचत",
         "ar" to "الجودة|جودة|قياسي|القياسي|معياري|إيكو|اقتصادي|الاقتصادي|توفير الطاقة|توفير البطارية",
+        "ne" to "गुणस्तर|मानक|स्ट्यान्डर्ड|इको|पावर सेभर|ऊर्जा बचत",
+        "bn" to "গুণমান|মানক|স্ট্যান্ডার্ড|ইকো|পাওয়ার সেভার|শক্তি সাশ্রয়",
+        "ur" to "کوالٹی|معیاری|اسٹینڈرڈ|ایکو|پاور سیور|توانائی کی بچت",
+        "sw" to "Ubora|Eko|Kiokoa nishati",
     )
 
     private fun placeholders(values: List<String>): Set<String> =
@@ -209,7 +213,8 @@ class StringResourcesTest {
             "standaard|termiczn|termáln|termikus|termičk|hemat daya|standar|tiêu chuẩn|tiết kiệm|" +
             "термічн|термическ|стандарт|\\bеко\\b|\\bэко\\b|енергозбереж|енергоощад|энергосбереж|экономи[ия] (энергии|заряда)|" +
             "थर्मल|मानक|स्टैंडर्ड|ईको|इको|पावर सेवर|ऊर्जा की बचत|बैटरी की बचत|" +
-            "حراري|قياسي|معياري|إيكو|اقتصادي|توفير (الطاقة|البطارية)"
+            "حراري|قياسي|معياري|إيكو|اقتصادي|توفير (الطاقة|البطارية)|" +
+            "मानक|स्ट्यान्डर्ड|पावर सेभर|থার্মাল|স্ট্যান্ডার্ড|ইকো|পাওয়ার সেভার|تھرمل|اسٹینڈرڈ|ایکو|پاور سیور|nishati"
         val notices = listOf("autoeco_", "listening_notice_", "listening_lowered_help", "narration_fallback_", "cd_engine", "settings_voices_help")
         all.forEach { (language, lang) ->
             // German "Standard" is plain speech; everywhere else it named the retired engine. Swedish, Danish and Dutch use
@@ -329,6 +334,10 @@ class StringResourcesTest {
         "vi" to "Xanh dương|Xanh lá|Đỏ",
         "hi" to "नीला|हरा|लाल",
         "ar" to "أزرق|أخضر|أحمر",
+        "ne" to "नीलो|हरियो|रातो",
+        "bn" to "নীল|সবুজ|লাল",
+        "ur" to "نیلا|سبز|سرخ",
+        "sw" to "Bluu|Kijani|Nyekundu",
     )
 
     @Test

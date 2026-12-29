@@ -12,5 +12,5 @@ Principais recursos:
 - Biblioteca e Diário completos: organize os livros em estantes, acompanhe o tempo de leitura e de audição, salve marcadores de frases e citações com notas e exporte as citações para .txt ou .md.
 - Dicionário de pronúncia: corrija como nomes, abreviações e palavras estrangeiras são ditos, em todos os livros ou em um só.
 - Backup e restauração locais: exporte e restaure toda a biblioteca, citações, estatísticas, elencos de vozes e, se quiser, os arquivos EPUB e PDF como .prosona.json ou .prosona.zip.
-- 22 idiomas e acessibilidade: app e livros em 22 idiomas, árabe da direita para a esquerda e controles com rótulos para o TalkBack.
+- 26 idiomas e acessibilidade: app em 26 idiomas, leitura em voz alta em 22, árabe e urdu da direita para a esquerda e controles com rótulos para o TalkBack.
 - Privacidade desde o projeto: zero permissão de INTERNET, zero permissões amplas de armazenamento e licença de código aberto GNU GPL v3.0.

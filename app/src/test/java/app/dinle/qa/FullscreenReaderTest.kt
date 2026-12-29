@@ -199,7 +199,7 @@ class FullscreenReaderTest {
         val found = ArrayList<String>()
         for (landscape in listOf(false, true)) for (language in LANGUAGES) for (scale in listOf(1f, 2f)) for (flip in PageFlipMode.entries) {
             RuntimeEnvironment.setQualifiers(if (landscape) "+w740dp-h360dp-land" else "+w360dp-h740dp-port")
-            val rtl = language == AppLanguage.AR
+            val rtl = language.isRtl
             open(language, scale, rtl, Settings(pageFlipMode = flip)) {
                 phone()
                 for (mode in listOf(R.string.reader_mode_sync, R.string.reader_mode_read)) {
@@ -232,7 +232,7 @@ class FullscreenReaderTest {
         for (size in standing + flat) for (language in LANGUAGES) for (scale in listOf(1f, 2f)) {
             val case = "$size ${language.tag} $scale"
             RuntimeEnvironment.setQualifiers("+$size")
-            open(language, scale, language == AppLanguage.AR, Settings()) {
+            open(language, scale, language.isRtl, Settings()) {
                 phone()
                 mode(R.string.reader_mode_listen)
                 val bars = listOf(R.string.cd_brightness_slider, R.string.cd_volume_slider).map { checkNotNull(described(it)) { "$case: ${string(it)}" } }
@@ -249,7 +249,7 @@ class FullscreenReaderTest {
         for (size in listOf("w360dp-h640dp-port", "w360dp-h740dp-port", "w320dp-h600dp-port", "w740dp-h360dp-land", "w600dp-h480dp-land")) for (language in LANGUAGES) for (scale in listOf(1f, 1.3f)) {
             if (scale > 1f && !size.startsWith("w360")) continue // scrolls
             RuntimeEnvironment.setQualifiers("+$size")
-            open(language, scale, language == AppLanguage.AR, Settings()) {
+            open(language, scale, language.isRtl, Settings()) {
                 phone()
                 mode(R.string.reader_mode_listen)
                 val skip = if (size.startsWith("w320")) 48 else 56

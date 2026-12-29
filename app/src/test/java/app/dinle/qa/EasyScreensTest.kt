@@ -69,7 +69,7 @@ class EasyScreensTest {
                     compose.waitForIdle()
                     val merged = compose.onAllNodes(isRoot()).fetchSemanticsNodes()[0]
                     val unmerged = compose.onAllNodes(isRoot(), useUnmergedTree = true).fetchSemanticsNodes()[0]
-                    Shown(merged, unmerged, density, words).check("$size ${language.tag} $scale ${easy.name}", easy, language == AppLanguage.AR)
+                    Shown(merged, unmerged, density, words).check("$size ${language.tag} $scale ${easy.name}", easy, language.isRtl)
                 }
             }
         }
@@ -113,7 +113,7 @@ class EasyScreensTest {
 
     private companion object {
         val SIZES = listOf("w320dp-h568dp-port", "w360dp-h640dp-port", "w390dp-h844dp-port", "w412dp-h915dp-port", "w640dp-h360dp-land", "w844dp-h390dp-land")
-        val LANGUAGES = listOf(AppLanguage.EN, AppLanguage.TR, AppLanguage.DE, AppLanguage.RU, AppLanguage.HI, AppLanguage.AR)
+        val LANGUAGES = listOf(AppLanguage.EN, AppLanguage.TR, AppLanguage.DE, AppLanguage.RU, AppLanguage.HI, AppLanguage.BN, AppLanguage.AR, AppLanguage.UR)
         val TRANSPORT = listOf(R.string.easy_previous, R.string.easy_next, R.string.cd_play, R.string.cd_pause, R.string.action_get_voices)
         val MAIN = mapOf(
             "Easy-Now" to R.string.action_listen, "Easy-Now-playing" to R.string.cd_pause, "Easy-Empty" to R.string.library_add_book,

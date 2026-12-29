@@ -29,6 +29,10 @@ class AppLanguageTest {
         assertEquals("ru", AppLanguage.RU.tag)
         assertEquals("hi", AppLanguage.HI.tag)
         assertEquals("ar", AppLanguage.AR.tag)
+        assertEquals("ur", AppLanguage.UR.tag)
+        assertEquals("bn", AppLanguage.BN.tag)
+        assertEquals("ne", AppLanguage.NE.tag)
+        assertEquals("sw", AppLanguage.SW.tag)
     }
 
     @Test fun readsTheFirstLanguageOfAList() {
@@ -60,6 +64,10 @@ class AppLanguageTest {
         assertEquals(AppLanguage.HI, AppLanguage.fromLanguageTags("hi-IN,en"))
         assertEquals(AppLanguage.AR, AppLanguage.fromLanguageTags("ar-EG,en"))
         assertEquals(AppLanguage.AR, AppLanguage.fromLanguageTags("ar-SA"))
+        assertEquals(AppLanguage.UR, AppLanguage.fromLanguageTags("ur-PK,en"))
+        assertEquals(AppLanguage.BN, AppLanguage.fromLanguageTags("bn-BD"))
+        assertEquals(AppLanguage.NE, AppLanguage.fromLanguageTags("ne-NP,en"))
+        assertEquals(AppLanguage.SW, AppLanguage.fromLanguageTags("sw-TZ"))
     }
 
     @Test fun emptyOrUnsupportedIsSystem() {
@@ -75,9 +83,10 @@ class AppLanguageTest {
     /** What the first launch names as the app's language, before anyone picked one. */
     @Test fun theLanguageShownIsThePhonesFirstOneWithATranslation() {
         assertEquals(AppLanguage.TR, AppLanguage.shownFor("tr-TR,en-US"))
-        assertEquals(AppLanguage.HI, AppLanguage.shownFor("ne-NP,hi-IN,en-US"))
+        assertEquals(AppLanguage.HI, AppLanguage.shownFor("mr-IN,hi-IN,en-US"))
         assertEquals(AppLanguage.ID, AppLanguage.shownFor("in-ID"))
-        assertEquals(AppLanguage.EN, AppLanguage.shownFor("ne-NP"))
+        assertEquals(AppLanguage.NE, AppLanguage.shownFor("ne-NP"))
+        assertEquals(AppLanguage.EN, AppLanguage.shownFor("mr-IN"))
         assertEquals(AppLanguage.EN, AppLanguage.shownFor(""))
     }
 }

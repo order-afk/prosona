@@ -22,4 +22,8 @@
     <locale android:name="ru" />
     <locale android:name="hi" />
     <locale android:name="ar" />
+    <locale android:name="ur" />
+    <locale android:name="bn" />
+    <locale android:name="ne" />
+    <locale android:name="sw" />
 </locale-config>

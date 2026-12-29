@@ -46,7 +46,7 @@ internal object QaDevice {
             AppLanguage.EN -> "en-rUS"
             else -> language.tag!!
         }
-        RuntimeEnvironment.setQualifiers("+$tag-${if (language == AppLanguage.AR) "ldrtl" else "ldltr"}")
+        RuntimeEnvironment.setQualifiers("+$tag-${if (language.isRtl) "ldrtl" else "ldltr"}")
         RuntimeEnvironment.setFontScale(fontScale)
     }
 
