@@ -100,7 +100,7 @@ class FrameTest(unittest.TestCase):
     def test_a_store_picture_takes_its_colour_from_the_captures(self) -> None:
         self.capture("02-listen-light", colour=BLUE)
         self.run_script("--set", "play", "--language", "en", "--crop-top", "90")
-        with Image.open(self.out / STORE / "2.jpg") as image:
+        with Image.open(self.out / STORE / "1.jpg") as image:
             self.assertTrue(near(image.getpixel((20, 20)), BLUE), image.getpixel((20, 20)))
 
     def test_readme_images_have_a_clear_background_and_the_untouched_screen(self) -> None:

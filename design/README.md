@@ -54,13 +54,9 @@ the artwork. Sepia and AMOLED keep their own colours.
 
 ## The store images
 
-`icon.png` and `featureGraphic.png` in `fastlane/metadata/android/en-US/images/` and `tr-TR/images/` are the exports above:
-the same icon in both, and layout 2 in each language. After a change on the page, export both and copy them there:
+In `fastlane/metadata/android/en-US/images/` and `tr-TR/images/`:
 
-```bash
-scripts/export-brand-assets.sh concept-d --out design/export/en
-```
-
-```bash
-scripts/export-brand-assets.sh concept-d --feature 2-tr --out design/export/tr
-```
+- `icon.png` is the export above, the same in both: `scripts/export-brand-assets.sh concept-d --out design/export/en`.
+- `featureGraphic.png` is the picture of the README, drawn by `scripts/readme-artwork.py` in each language. The page's
+  layout 2 stood there up to v1.9.1.
+- `phoneScreenshots/` come from `scripts/frame-screenshots.py --set play`.
