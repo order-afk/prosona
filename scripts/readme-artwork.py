@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Draws the pictures of the READMEs that are not plain screens, in English and in Turkish.
+"""Draws the pictures of the READMEs and the Play listing that are not plain screens, in English and in Turkish.
 
     docs/assets/readme/hero-<en|tr>.webp      glasses left on a book, and the phone reading the marked sentence on
     docs/assets/readme/steps-<en|tr>.webp     the three steps from a file to a voice, cut from real screens
     docs/assets/readme/button-<en|tr>.svg     the download button
     docs/assets/social-preview.png            for GitHub: Settings, Social preview
+    fastlane/metadata/android/<locale>/images/featureGraphic.png    the wide picture of the Play listing
 
 Every screen in them is a capture from docs/screenshots/raw/ (StoreScreenshotsTest); only the book, the glasses and the
 sound wave are drawn. The ground takes the colour of the book on the screen, as the app does. Run from the repository
@@ -58,6 +59,11 @@ BUTTON_TEXT = {
     "tr": ("APK’yı indirin", "Ücretsiz, Android 8.0 ve üstü"),
 }
 SOCIAL_TEXT = ("Who reads to you", "when your eyes", "are tired?")
+FEATURE_TEXT = {
+    "en": SOCIAL_TEXT,
+    "tr": ("Gözleriniz", "yorulunca kitabı", "size kim okur?"),
+}
+LOCALES = {"en": "en-US", "tr": "tr-TR"}
 
 Colour = tuple[int, int, int]
 Box = tuple[float, float, float, float]
@@ -258,6 +264,17 @@ def social() -> str:
   <g transform="translate(424 56)">{scene("en", 840, 584)}</g></svg>"""
 
 
+def feature(language: str) -> str:
+    """The question and the scene, for Play: 1024x500 without rounded corners, words clear of the edges Play may cut."""
+    logo = "data:image/svg+xml;base64," + base64.b64encode(LOGO.read_bytes()).decode()
+    question = "".join(f'<g transform="translate(56 {262 + 46 * i})">{outline(line, 34, 700)[0]}</g>' for i, line in enumerate(FEATURE_TEXT[language]))
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="500" viewBox="0 0 1024 500">
+  <rect width="1024" height="500" fill="{hex_of(ground_of(language))}"/>
+  <image href="{logo}" x="56" y="92" width="84" height="84"/>
+  <g fill="#fff"><g transform="translate(158 151)">{outline("Prosona", 48, 800)[0]}</g>{question}</g>
+  <g transform="translate(352 0) scale(.8)">{scene(language, 840, 625)}</g></svg>"""
+
+
 # ---------------------------------------------------------------------------------------------------------- text
 
 
@@ -326,6 +343,8 @@ def main() -> int:
     for language in LANGUAGES:
         save(render(hero(language), 840, 520, 2), OUT / f"hero-{language}.webp", **webp)
         save(render(steps(language), 840, 320, 2), OUT / f"steps-{language}.webp", **webp)
+        wide = ROOT / "fastlane/metadata/android" / LOCALES[language] / "images/featureGraphic.png"
+        save(render(feature(language), 1024, 500, 1).convert("RGB"), wide, optimize=True)
         (OUT / f"button-{language}.svg").write_text(button(language), encoding="utf-8")
     save(render(social(), 1280, 640, 1).convert("RGB"), SOCIAL, optimize=True)
     return 0

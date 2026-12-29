@@ -99,11 +99,11 @@ class Picture:
 
 # In the order of the listing. A store shows the first three before anyone scrolls.
 PICTURES: tuple[Picture, ...] = (
-    Picture("01-now-light", "05-easy-now", {"en": ("The cover colours", "your screen"), "tr": ("Rengi kitabınızın", "kapağı verir")}),
     Picture("02-listen-light", "02-listen-light", {"en": ("Books read aloud,", "without internet"), "tr": ("Sesli okuma,", "internet olmadan")}),
     Picture("03-sync-light", "01-now-light", {"en": ("Follow the voice,", "sentence by sentence"), "tr": ("Okunan cümleyi", "gözünüzle izleyin")}),
-    Picture("05-easy-now", "01-now-light", {"en": ("Easy view:", "very large buttons"), "tr": ("Kolay görünüm:", "kocaman düğmeler")}),
-    Picture("06-easy-sync", "05-easy-now", {"en": ("Large text,", "one clear sentence"), "tr": ("Büyük yazı,", "belirgin cümle")}),
+    Picture("05-easy-now", "05-easy-now", {"en": ("Easy view:", "very large buttons"), "tr": ("Kolay görünüm:", "kocaman düğmeler")}),
+    Picture("06-easy-sync", "01-now-light", {"en": ("Large text,", "one clear sentence"), "tr": ("Büyük yazı,", "belirgin cümle")}),
+    Picture("01-now-light", "05-easy-now", {"en": ("The cover colors", "your screen"), "tr": ("Rengi kitabınızın", "kapağı verir")}),
     Picture("04-library-light", "02-listen-light", {"en": ("EPUBs and PDFs", "on one shelf"), "tr": ("EPUB ve PDF’ler", "aynı rafta")}),
     Picture("07-themes", "05-easy-now", {"en": ("Fourteen fonts,", "five reading themes"), "tr": ("On dört font,", "beş okuma teması")}),
     Picture("04-library-dark", None, {"en": ("Dark themes", "for the night"), "tr": ("Geceye uygun", "koyu temalar")}),
