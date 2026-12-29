@@ -1,7 +1,7 @@
 # Prosona v1.9.0: Cover Colour and Easy View
 
-**Target version:** `v1.9.0`. The release waits for this work (Emir, 2026-12-28).
-**Status:** the look is approved by Emir (2026-12-28); all six phases of §9 are built.
+**Target version:** `v1.9.0`. The release waits for this work (order-afk, 2026-12-28).
+**Status:** the look is approved by order-afk (2026-12-28); all six phases of §9 are built.
 **Scope:** a new look for every main screen, in which the screen takes its colour from the open book's cover, and an
 optional second layout, Easy view, with very large buttons and little text.
 
@@ -12,7 +12,7 @@ Lines marked *(call)* were settled while writing and can still be changed.
 ## 1. Why
 
 - The app still looks machine-made: cream, serif titles, a terracotta accent and rows of identical rounded cards.
-- One design has to suit everyone. Emir's main audience is people in countries where internet and books are hard to
+- One design has to suit everyone. order-afk's main audience is people in countries where internet and books are hard to
   come by, often on small, cheap phones. Some read little. Some are old, or have low vision or limited dexterity.
 - Free classics come with a cover or with none. The cover is the one thing on screen that belongs to the reader, so it
   should set the mood.
@@ -23,7 +23,7 @@ the app today loses a feature.
 ### Not in this work
 
 - New interface languages: they have a spec of their own, [v1-9-interface-languages.md](v1-9-interface-languages.md).
-- New book languages, which need an edit to the frozen `Contracts.kt` and Emir's explicit yes.
+- New book languages, which need an edit to the frozen `Contracts.kt` and order-afk's explicit yes.
 - The other explored directions (stage, chat, radio and the rest).
 - 32-bit phones, tablet layouts, new fonts for reading.
 
@@ -150,7 +150,7 @@ Standard Ebooks. Text on the flood never fell under 7:1, and no other text pair 
 
 ### 5.1 The two bars in Listen
 
-Emir's request (2026-12-28): use the empty space above the voice name; long and slim, but not too thin.
+order-afk's request (2026-12-28): use the empty space above the voice name; long and slim, but not too thin.
 
 - Each bar is 28 dp wide with a 48 dp touch area, as tall as the space above the voice allows, and fills from the foot. The
   icon (sun, loudspeaker) stands under it. Always visible: no button opens or closes them.
@@ -167,7 +167,7 @@ Emir's request (2026-12-28): use the empty space above the voice name; long and 
 
 ![Persona's masks trading places, and Sona's page turning](v1-9/speaker-icons.jpg)
 
-**Persona** (Emir's request, 2026-12-28): the masks of comedy and tragedy, one in front of the other. When the character
+**Persona** (order-afk's request, 2026-12-28): the masks of comedy and tragedy, one in front of the other. When the character
 changes, the one behind comes to the front.
 
 - Comedy stays on the left and tragedy on the right. The front one is full size and bright, the back one smaller and dim.
@@ -177,7 +177,7 @@ changes, the one behind comes to the front.
   as a speaker. A change that arrives during the motion is taken into it; motions never queue.
 - Which mask is in front says nothing about the character or the mood *(call)*.
 
-**Sona** (Emir's choice, 2026-12-28): an open book. At the start of a new paragraph one page turns (0.56 s). The other
+**Sona** (order-afk's choice, 2026-12-28): an open book. At the start of a new paragraph one page turns (0.56 s). The other
 drawing, a single calm mask whose mouth moves, was left out: too close to Persona.
 
 **Both:** nothing moves between changes, while paused, or off screen, so a cheap phone pays for half a second at a time.
