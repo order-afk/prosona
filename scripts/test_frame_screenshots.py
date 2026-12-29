@@ -71,7 +71,7 @@ class FrameTest(unittest.TestCase):
         source = (fs.ROOT / "app/src/test/java/app/dinle/qa/StoreScreenshotsTest.kt").read_text(encoding="utf-8")
         shots = set()
         for name in re.findall(r'shot\(language, "([^"]+)"\)', source):
-            shots |= {name.replace("$look", look) for look in ("light", "dark")} if "$look" in name else {name}
+            shots |= {name.replace("$look", look).replace("$dark", dark) for look, dark in (("light", ""), ("dark", "-dark"))}
         self.assertEqual(shots, set(fs.CAPTURES))
 
     def test_a_full_run_writes_both_sets_in_both_languages(self) -> None:
@@ -80,7 +80,7 @@ class FrameTest(unittest.TestCase):
         self.assertEqual(code, 0, said)
         expected = set()
         for language, locale in fs.LOCALES.items():
-            expected |= {f"readme/{language}/{n}.webp" for n in (*fs.README_SCREENS, *fs.README_TOPS)}
+            expected |= {f"readme/{language}/{n}.webp" for n in fs.README_PAIRS}
             expected |= {f"play/{locale}/images/phoneScreenshots/{n}.jpg" for n in range(1, 9)}
         self.assertEqual(self.written(), expected)
 
@@ -88,7 +88,7 @@ class FrameTest(unittest.TestCase):
         for file, language in (("README.md", "en"), ("README.tr.md", "tr")):
             shown = set(re.findall(r'docs/screenshots/dist/readme/([^"]+)', (fs.ROOT / file).read_text(encoding="utf-8")))
             self.assertTrue(shown, file)
-            self.assertLessEqual(shown, {f"{language}/{n}.webp" for n in (*fs.README_SCREENS, *fs.README_TOPS)}, file)
+            self.assertLessEqual(shown, {f"{language}/{n}.webp" for n in fs.README_PAIRS}, file)
 
     def test_store_pictures_are_opaque_1080_by_1920(self) -> None:
         self.capture_all()
@@ -104,20 +104,23 @@ class FrameTest(unittest.TestCase):
             self.assertTrue(near(image.getpixel((20, 20)), BLUE), image.getpixel((20, 20)))
 
     def test_readme_images_have_a_clear_background_and_the_untouched_screen(self) -> None:
-        self.capture("03-sync-light")
+        for name in fs.README_PAIRS["listen-light"]:
+            self.capture(name)
         self.run_script("--set", "readme", "--language", "en")
-        with Image.open(self.out / "readme/en/03-sync-light.webp") as image:
+        with Image.open(self.out / "readme/en/listen-light.webp") as image:
             rgba = image.convert("RGBA")
             for corner in ((0, 0), (rgba.width - 1, 0), (0, rgba.height - 1)):
                 self.assertEqual(rgba.getpixel(corner)[3], 0)
-            self.assertTrue(near(rgba.getpixel((rgba.width // 2, rgba.height // 2)), (*GREEN, 255)))
+            self.assertEqual(rgba.getpixel((rgba.width // 2, rgba.height // 2))[3], 0, "the gap between the phones")
+            for middle in (rgba.width // 4, rgba.width * 3 // 4):
+                self.assertTrue(near(rgba.getpixel((middle, rgba.height // 2)), (*GREEN, 255)))
 
     def test_a_missing_capture_is_named_and_never_drawn(self) -> None:
         self.capture("04-library-dark")
         code, said = self.run_script("--language", "en")
         self.assertEqual(code, 1)
         self.assertIn("en/03-sync-dark.png", said)
-        self.assertEqual(self.written(), {"readme/en/04-library-dark.webp", f"{STORE}/8.jpg"})
+        self.assertEqual(self.written(), {f"{STORE}/8.jpg"})
 
     def test_no_captures_at_all_writes_nothing(self) -> None:
         code, _ = self.run_script()
@@ -125,9 +128,10 @@ class FrameTest(unittest.TestCase):
         self.assertFalse(self.out.exists())
 
     def test_cropping_takes_the_system_bars_off(self) -> None:
-        self.capture("04-library-dark")
+        for name in fs.README_PAIRS["library-dark"]:
+            self.capture(name)
         self.run_script("--crop-top", "90", "--crop-bottom", "60", "--set", "readme")
-        with Image.open(self.out / "readme/en/04-library-dark.webp") as image:
+        with Image.open(self.out / "readme/en/library-dark.webp") as image:
             colours = {c[:3] for _, c in image.convert("RGBA").getcolors(1 << 24) if c[3] == 255}
         self.assertTrue(any(near(c, GREEN) for c in colours))
         self.assertFalse(any(near(c, bar) for c in colours for bar in (RED, BLUE)), "a system bar is still in the picture")

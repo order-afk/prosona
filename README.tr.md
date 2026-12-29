@@ -1,199 +1,292 @@
-<p align="right"><a href="README.md">English</a> | Türkçe</p>
+<p align="right">Türkçe | <a href="README.md">English</a></p>
 
-<p align="center"><img src="docs/assets/logo.svg" width="112" height="112" alt="Prosona simgesi: ses dalgasına dönüşen kiremit rengi ayracıyla ciltli bir kitap"></p>
+<p align="center"><img src="docs/assets/logo.svg" width="88" height="88" alt="Prosona logosu: ayracı bir ses dalgasının parçası olan ciltli kitap"></p>
 
-<h1 align="center">Prosona: EPUB & TTS Reader</h1>
+<h1 align="center">Prosona</h1>
 
-<p align="center">EPUB ve PDF kitaplarınızı açan ve onları 22 dilde,<br>bütünüyle telefonunuzda sesli okuyan ücretsiz bir Android okuyucu.</p>
+<p align="center"><b>Gözleriniz yorulunca kitabı size kim okur?</b><br>Kendi e-kitaplarınızı açan ve isterseniz internet olmadan sesli okuyan ücretsiz bir Android uygulaması.</p>
 
 <p align="center">
-  <a href="https://github.com/order-afk/Prosona/releases/latest"><img src="docs/assets/badge-github-tr.svg" height="54" alt="APK'yı GitHub Sürümleri sayfasından indirin"></a>
-  &nbsp;
-  <img src="docs/assets/badge-play-status-tr.svg" height="54" alt="Google Play: kapalı test, yakında">
+  <a href="https://github.com/order-afk/Prosona/releases/latest"><img src="docs/assets/readme/button-tr.svg" height="64" alt="APK'yı indirin. Ücretsiz, Android 8.0 ve üstü"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/order-afk/Prosona/releases/latest"><img alt="Son sürüm" src="https://img.shields.io/github/v/release/order-afk/Prosona?style=flat&labelColor=292521&color=9D4725&label=s%C3%BCr%C3%BCm"></a>
+  <img src="docs/assets/readme/hero-tr.webp" width="840" alt="Açık bir kitabın üstüne bırakılmış gözlük. Kitapta işaretli cümle ses dalgasına dönüşüp bir telefona uzanıyor; telefonda Prosona, okuduğu cümleyi işaretliyor">
+  <br>
+  <sub>Gözlüğü bıraksanız da kitap sürer: Prosona sesli okur ve hangi cümlede olduğunu gösterir.<br>Telefondaki ekran uygulamanın kendisinden, açık olan Ömer Seyfettin'in <i>Kaşağı</i>'sı; kâğıt kitap çizimdir.</sub>
+</p>
+
+<p align="center">
+  <a href="https://github.com/order-afk/Prosona/releases/latest"><img alt="Son sürüm" src="https://img.shields.io/github/v/release/order-afk/Prosona?style=flat&label=s%C3%BCr%C3%BCm&labelColor=292521&color=9D4725"></a>
+  <img alt="Android 8.0 ve üstü" src="https://img.shields.io/badge/Android-8.0%2B-6B5B4B?style=flat&labelColor=292521">
+  <img alt="22 dilde sesli okur" src="https://img.shields.io/badge/sesli%20okuma-22%20dil-6B5B4B?style=flat&labelColor=292521">
+  <img alt="İnternetsiz çalışır" src="https://img.shields.io/badge/internet-gerekmez-4A6636?style=flat&labelColor=292521">
   <a href="LICENSE"><img alt="Lisans: GPL-3.0" src="https://img.shields.io/badge/lisans-GPL--3.0-6B5B4B?style=flat&labelColor=292521"></a>
-  <img alt="Android 8.0 veya üstü" src="https://img.shields.io/badge/Android-8.0%2B-6B5B4B?style=flat&labelColor=292521">
-  <img alt="%100 çevrimdışı" src="https://img.shields.io/badge/%25100-%C3%A7evrimd%C4%B1%C5%9F%C4%B1-4A6636?style=flat&labelColor=292521">
-  <img alt="26 arayüz dili" src="https://img.shields.io/badge/aray%C3%BCz-26_dil-6B5B4B?style=flat&labelColor=292521">
-  <img alt="INTERNET izni: yok" src="https://img.shields.io/badge/INTERNET%20izni-yok-4A6636?style=flat&labelColor=292521">
 </p>
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/dist/readme/tr/top-dark.webp">
-    <img src="docs/screenshots/dist/readme/tr/top-light.webp" width="620" alt="İki Prosona ekranı. Şimdi: mor zeminde Ömer Seyfettin’in Seçme Hikâyeler’i, Dinle ve Oku düğmeleri. Dinle: kiremit zeminde Frankenstein ve oynatma düğmeleri">
-  </picture>
+  <a href="#nasıl-çalışır">Nasıl çalışır</a> |
+  <a href="#kimler-için">Ekranlar</a> |
+  <a href="#özellikler">Özellikler</a> |
+  <a href="#kurulum">Kurulum</a> |
+  <a href="#sık-sorulanlar">Sık sorulanlar</a> |
+  <a href="#yardım-ve-katkı">Yardım</a> |
+  <a href="#geliştirme">Geliştirme</a>
 </p>
 
 ## Neden Prosona?
 
-Adı *prose* (düzyazı) ile *persona* sözcüklerinden gelir: kitabın metni, sakin bir insan sesiyle.
+Kâğıt kitap, gözünüz yorulunca durur. Sesli kitap durmaz ama birinin o kitabı önceden seslendirmiş olması gerekir. Prosona,
+yanınıza oturup size kitap okuyan biri gibidir: siz dinlersiniz, dönüp baktığınızda hangi cümlede olduğunu görürsünüz.
 
-- **Önce sayfa gelir.** Prosona'yı hiç ses eklemeden, sade ve sessiz bir e-kitap okuyucu olarak kullanabilirsiniz.
-- **Rengi kitabınız verir.** Uygulama rengini kapaktan alır; kitap değişince ekran da değişir.
-- **Kolay görünümü vardır.** Az okuyan, az gören ya da küçük telefon kullananlar için kocaman düğmeler ve az yazı.
-- **Ses telefonunuzda kalır.** Konuşma cihazda üretilir. Prosona `INTERNET` iznini istemediği için Android, uygulamaya
-  internete ulaşabileceği bir yol vermez.
-- **Ücretsizdir ve öyle kalır.** GPL-3.0 lisanslıdır; reklam, analitik, hesap ya da satın alınacak bir şey yoktur.
+- **Elinizdeki kitapları okur.** EPUB ve PDF dosyalarını 22 dilde seslendirir. Ses telefonda üretilir, kitabın önceden
+  seslendirilmesi gerekmez.
+- **İsterseniz kendiniz okursunuz.** Ses eklemezseniz on dört yazı tipi ve beş temasıyla sade bir e-kitap okuyucudur.
+- **Kolay görünümü vardır.** Az okuyanlar, iyi göremeyenler ve küçük telefon kullananlar için kocaman düğmeler, az yazı.
+- **Kitaplarınız sizde kalır.** Uygulamanın internete çıkma izni yoktur. Hesap, reklam ve izleme de yoktur.
+- **Her kitabın kendi rengi vardır.** Prosona rengini kapaktan alır; kitap değişince ekran da değişir.
 
-Prosona'nın içinde kitap bulunmaz. DRM'siz EPUB dosyalarınızı ve metin içeren PDF'lerinizi açar.
-[Vikikaynak](https://tr.wikisource.org), [Project Gutenberg](https://www.gutenberg.org) ve
-[Standard Ebooks](https://standardebooks.org) ücretsiz ve yasal kitaplar sunar.
+Adı, İngilizce *prose* (düzyazı) ile *persona* sözcüklerinden gelir: kitabın metnine verilen ses.
+
+## Nasıl çalışır?
+
+Dosyadan sese üç adımda geçersiniz:
+
+<p align="center"><img src="docs/assets/readme/steps-tr.webp" width="840" alt="Uygulamadan üç parça: Kitaplık'taki artı düğmesi, bir kitabın altındaki Dinle düğmesi ve okunan cümlenin işaretli olduğu sayfa"></p>
+
+1. **Kitap ekleyin.** Kitaplık'ta **+** düğmesine dokunup EPUB ya da PDF dosyalarınızı seçin veya bir klasör bağlayın.
+2. **Dinle'ye dokunun.** Telefonda henüz ses yoksa Prosona nasıl ekleneceğini gösterir. Bunu bir kez yaparsınız.
+3. **Dinleyin ya da izleyin.** Okunan cümle işaretlenir, sayfa sesle birlikte ilerler. Ekranı kapatsanız da ses sürer.
+
+## Kimler için?
+
+### Dinleyenler: Dinle ve Takip
+
+Dinle kapağı gösterir; parlaklık ve ses hemen yanındadır. Takip sayfayı gösterir ve sesi izler. Ekran kapalıyken de okuma
+sürer; bildirimden, kilit ekranından ya da kulaklığınızdan yönetirsiniz.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/dist/readme/tr/listen-dark.webp">
+    <img src="docs/screenshots/dist/readme/tr/listen-light.webp" width="540" alt="Dinle: kitabın kapağı kendi renginde bir ekranda, yanında parlaklık ve ses çubukları, altında oynatma düğmeleri. Takip: okunan cümlenin işaretli olduğu sayfa">
+  </picture>
+</p>
+
+### İyi göremeyenler ve az okuyanlar: Kolay görünüm
+
+Aynı kitaplar; kocaman düğmeler, az söz ve büyük harflerle. Prosona ilk açılışta sorar, **Ayarlar → Ekran düzeni** ile
+istediğiniz an değiştirirsiniz.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/dist/readme/tr/easy-dark.webp">
+    <img src="docs/screenshots/dist/readme/tr/easy-light.webp" width="540" alt="Kolay görünüm: üstte eldeki kitap, altında kocaman Dinle ve Oku düğmeleri. Yanında büyük harfli bir sayfa, işaretli cümle ve büyük Geri, Duraklat, İleri düğmeleri">
+  </picture>
+</p>
+
+### Kendisi okuyanlar: Oku
+
+Ses düğmeleri olmayan bir sayfa. Yazı tipini, boyutu, satır aralığını ve temayı siz seçersiniz; sayfaları çevirerek ya da
+kaydırarak okursunuz.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/dist/readme/tr/read-dark.webp">
+    <img src="docs/screenshots/dist/readme/tr/read-light.webp" width="540" alt="Oku: ses düğmeleri olmayan bir metin sayfası. Yanında tema, font, yazı boyutu, satır aralığı ve sayfa çevirme seçenekleriyle Yazı ve tema penceresi">
+  </picture>
+</p>
+
+### Kitabı çok olanlar: Kitaplık ve Günlük
+
+Kapak ya da sırt görünümü, kendi raflarınız ve arama. Günlük, okuduğunuz günleri ve dakikaları toplar; yer imlerinizi ve
+alıntılarınızı saklar.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/dist/readme/tr/library-dark.webp">
+    <img src="docs/screenshots/dist/readme/tr/library-light.webp" width="540" alt="Kitaplık: her birinin altında kendi renginde ince bir çubuk olan kitap kapakları. Günlük: üst üste okunan günler, dinleme ve okuma süreleri, çok okunan günlerin koyu göründüğü ay">
+  </picture>
+</p>
+
+<sub>Bütün ekranlar uygulamanın kendisindendir. Bilgisayarda çizildikleri için telefonun durum çubuğu görünmez. Kitaplar telifsiz, okuma süreleri örnektir; resimli kapaklar <a href="https://standardebooks.org">Standard Ebooks</a>'tan alınmıştır.</sub>
 
 ## Özellikler
 
-<table>
-  <tr>
-    <th width="25%">Kitaplık</th>
-    <th width="25%">Sesi izlemek</th>
-    <th width="25%">Kolay görünüm</th>
-    <th width="25%">Yazı ve temalar</th>
-  </tr>
-  <tr>
-    <td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/dist/readme/tr/04-library-dark.webp"><img src="docs/screenshots/dist/readme/tr/04-library-light.webp" width="210" alt="Kitaplık sekmesi: her birinin altında kendi renginde ince bir çubukla kitap kapakları"></picture></td>
-    <td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/dist/readme/tr/03-sync-dark.webp"><img src="docs/screenshots/dist/readme/tr/03-sync-light.webp" width="210" alt="Takip: Kaşağı hikâyesinden bir sayfa; okunan cümle işaretli, altta tek sıra oynatma düğmesi"></picture></td>
-    <td align="center"><img src="docs/screenshots/dist/readme/tr/05-easy-now.webp" width="210" alt="Kolay görünüm: üstte kitap, ortada kocaman Dinle düğmesi, altında Oku"></td>
-    <td align="center"><img src="docs/screenshots/dist/readme/tr/07-themes.webp" width="210" alt="Yazı ve tema sayfası: okuma temaları, font, yazı boyutu, satır aralığı ve sayfa çevirme"></td>
-  </tr>
-  <tr>
-    <td valign="top">Kapak ya da sırt görünümü, özel raflar, arama ve okuma durumu</td>
-    <td valign="top">Okunan cümle işaretlenir, sayfa kendiliğinden döner</td>
-    <td valign="top">Aynı kitaplar, büyük düğmeler; istediğiniz an geri dönersiniz</td>
-    <td valign="top">On dört yazı tipi, kendi font dosyalarınız, beş okuma teması</td>
-  </tr>
-</table>
+| Özellik | Ne yapar |
+|---|---|
+| **Kitaplar** | EPUB ve PDF dosyalarını içindekiler tablosuyla açar. Birkaç dosyayı birden ekleyebilir ya da bir klasör bağlayıp Şimdi eşitle ile yenileri alabilirsiniz |
+| **Sesler** | 22 dilin hepsi için on ses; 0,8× ile 1,5× arası hız; Sakin, Doğal ya da Akıcı ritim |
+| **Karakter sesleri** | Persona, oyun ve romanlarda kimin konuştuğunu bulur ve her birine ayrı bir ses verir |
+| **Sayılar ve adlar** | Sayıları, tarihleri ve saatleri sözcükle okur. Bir adın nasıl söyleneceğini tek kitap ya da hepsi için öğretebilirsiniz |
+| **Oynatma** | Arka planda ve Bluetooth ile çalışır. Uyku zamanlayıcısı 5–60 dakika sonra ya da bölüm bitince durdurur |
+| **Tam ekran** | Takip ve Oku'da metin ekranı kaplar. Bir dokunuş düğmeleri açıp kapatır, metin yerinden oynamaz |
+| **Yazı tipleri** | On dört tane; aralarında Atkinson Hyperlegible ve OpenDyslexic var. Kendi `.ttf` ve `.otf` dosyalarınızı da ekleyebilirsiniz |
+| **Renk ve temalar** | Renk kapaktan gelir ya da sekiz renkten birini seçersiniz. Açık, koyu, sepya ve siyah sayfa |
+| **Günlük** | Okuma ve dinleme süresi, günlük hedef, yer imleri ve alıntılar; `.txt` ya da `.md` olarak dışa aktarılır |
+| **TalkBack** | Her düğmenin adı vardır ve doğru sırayla okunur. Yazı boyutu %200 iken sözcükler bölünmez |
+| **Sağdan sola** | Arapça kitaplar, menüler ve PDF'ler; Urduca menüler |
+| **Yedekleme** | Kendinizin sakladığı tek dosya: `.prosona.json` ya da kitap ve fontlarla birlikte `.prosona.zip` |
 
-Aşağıdakilerin hepsi v1.9.0'da var. Son sütun, özelliğin nerede bittiğini söyler.
+<details>
+<summary><b>Bütün diller</b></summary>
 
-| Özellik | Ne yapar | Sınırlar |
-|---|---|---|
-| **Kitaplar** | EPUB ve PDF dosyalarını içindekiler tablosuyla açar | DRM'li dosyalar ve taranmış PDF'ler açılmaz |
-| **Kitap ekleme** | Birden çok dosyayı birlikte ekler; bağladığınız klasördeki yeni kitapları da Şimdi eşitle ile alır | Tek klasör; eşitleme yalnızca ekler. Android, İndirilenler'in kendisine izin vermez ama içindeki bir klasör olur |
-| **Diller** | Arayüz 26 dilde. Sesler bunların 22'sinde kitap okur: Türkçe, İngilizce, İspanyolca, Almanca, Fransızca, İtalyanca, Portekizce, Rumence, Felemenkçe, İsveççe, Danca, Fince, Lehçe, Çekçe, Macarca, Hırvatça, Ukraynaca, Rusça, Endonezce, Vietnamca, Hintçe ve Arapça. Arayüzde ayrıca Urduca, Bengalce, Nepalce ve Svahili var | Bu dört dildeki kitaplar açılır ve okunur, ama henüz sesli okunmaz |
-| **Sağdan sola** | Arapça kitaplar, menüler, sayfa çevirme ve PDF'ler sağdan sola akar; Urducada da menüler öyledir | Urduca bir kitabın sayfalarını sağdan sola çevirmek için kitabın dilini Arapça yapın |
-| **TalkBack** | Denetimler etiketlidir ve iki yönde de doğru sırayla okunur; etiketler %200 yazı boyutunda bölünmez | Prosona bir kitap okuyucudur, ekran okuyucu değildir |
-| **Kolay görünüm** | Şimdi, Kitaplık, Günlük ve okuyucu için ayrı ekranlar. İlk açılışta sorulur; Ayarlar → Ekran düzeni ile değişir, kitap, kaldığınız yer ve ses sürer | Arama, raflar ve karakterlerin ses seçimi Tam görünümdedir |
-| **Yazı tipleri** | 40 gömülü font dosyası ve telefonun Roboto'suyla 14 yazı tipi; aralarında Atkinson Hyperlegible ve OpenDyslexic var. Kendi `.ttf` ya da `.otf` dosyanızı da ekleyebilirsiniz | Dosya başına 15 MB. Hintçe, Nepalce, Bengalce, Arapça ve Urducada telefonun fontu kullanılır |
-| **Renk** | Açık kitabın kapağından gelir ya da sekiz sabit renkten birini seçersiniz. Kapaksız kitaplar canlı bir kapak alır | |
-| **Temalar** | Uygulama: Sistem, Kâğıt, Gece, AMOLED. Okuyucu: Otomatik, Kâğıt, Sepya, Gece, Siyah | |
-| **Dinle, Takip, Oku** | Parlaklık ve sesi elinizin altında tutan, kimin konuştuğunu gösteren kapak görünümü; sesi izleyen metin; ya da ses denetimi olmayan sayfa | |
-| **Tam ekran** | Takip ve Oku'da metin ekranı kaplar; bir dokunuş denetimleri metni kaydırmadan açıp kapatır | |
-| **Arka planda oynatma** | Ekran kapalıyken sürer; bildirimden, kilit ekranından ve Bluetooth'tan yönetilir | |
-| **Anında susma** | Atlama, Durdur ve uyku zamanlayıcısı sesi anında keser. Zamanlayıcı 5–60 dakikaya ya da bölüm sonuna kurulur | |
-| **Tempo** | 0,8× ile 1,5× arası hız; Sakin, Doğal ya da Akıcı ritim | |
-| **Sayılar** | Sayılar, yüzdeler, tarihler ve saatler, ana ses okumadan önce kitabın dilinde yazıya çevrilir | İngilizce sayılar yazıldığı gibi verilir; ses onları iyi okur |
-| **Telaffuz** | Adlar ve terimler için bir kitaba ya da hepsine özel kurallar | |
-| **Karakter sesleri** | Persona, oyun ya da romandaki konuşmacıları bulur ve her birine bir ses verir | Türkçe ve İngilizce kitaplar, yalnızca ana ses |
-| **Günlük** | Okuma ve dinleme süresi, günlük hedef, seriler, yer imleri ve alıntılar; `.txt` ya da `.md` olarak dışa aktarılır | |
-| **Yedekleme** | Kendinizin kaydettiği tek dosya: `.prosona.json` ya da kitap ve fontlarla birlikte `.prosona.zip` | Ses paketleri dahil değildir |
+<br>
 
-## Çevrimdışı sesler
+- **Sesli okunan kitaplar ve uygulamanın kendisi (22):** Almanca, Arapça, Çekçe, Danca, Endonezce, Felemenkçe, Fince,
+  Fransızca, Hintçe, Hırvatça, İngilizce, İspanyolca, İsveççe, İtalyanca, Lehçe, Macarca, Portekizce, Rumence, Rusça, Türkçe,
+  Ukraynaca ve Vietnamca.
+- **Yalnızca uygulamanın kendisi (4):** Bengalce, Nepalce, Svahili ve Urduca.
 
-Sesler isteğe bağlıdır. Standart APK ses içermez; GitHub'daki `-with-voice` APK'sında ve Google Play sürümünde ana ses
-ile iki hafif İngilizce ses (İngiliz ve Amerikan) hazır bulunur. Prosona sesleri
-[sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) ile çalıştırır.
+</details>
 
-| | Ana ses | Hafif ses (isteğe bağlı) |
-|---|---|---|
-| Model | Supertonic 3 | Piper |
-| Diller | Tek paketle 22 dilin hepsi | Paket başına bir dil; Hırvatça dışında hepsi |
-| Ses sayısı | 10 | Pakete göre değişir |
-| Ne zaman okur | Normalde | Telefon çok ısındığında ya da ana ses yetişemediğinde bir süreliğine |
-| Lisans | BigScience OpenRAIL-M | Her paketin `MODEL_CARD` dosyasında; bazıları ticari kullanıma kapalıdır |
+**Bilmeniz gereken sınırlar:**
 
-Ses eklemek için:
+- Kopya korumalı (DRM) dosyalar, Kindle biçimleri ve metin içermeyen taranmış PDF'ler açılmaz.
+- Bengalce, Nepalce, Svahili ve Urducayı okuyan bir ses henüz yok. Bu dillerdeki kitaplar açılır ve okunur. Urduca bir
+  kitabın sayfaları sağdan sola dönsün diye **Kitabın dili**'ni Arapça yapın.
+- Karakter sesleri Türkçe ve İngilizce kitaplarda, ana sesle çalışır.
+- Tek klasör bağlanır ve eşitleme yalnızca kitap ekler. Android, İndirilenler klasörünün kendisine izin vermez ama içindeki
+  bir klasör olur.
+- Arama, raflar ve karakterlerin ses seçimi Tam görünümdedir, Kolay görünümde yoktur.
+- Arapça, Bengalce, Hintçe, Nepalce ve Urduca telefonun kendi yazı tipiyle görünür. Ekleyeceğiniz font dosyası en çok
+  15 MB olabilir.
+- Prosona kitap okur; telefonun geri kalanı için bir ekran okuyucu değildir.
+
+## Kurulum
+
+**Gerekenler:** Android 8.0 veya üstü, 64 bit ARM işlemcili (`arm64-v8a`) bir telefon ve indirme için internet.
+
+1. Telefonunuzda [son sürümü](https://github.com/order-afk/Prosona/releases/latest) açıp iki dosyadan birini indirin:
+   - `Prosona-<sürüm>-with-voice.apk`, yaklaşık 320 MB: sesler içindedir, hemen dinleyebilirsiniz.
+   - `Prosona-<sürüm>-arm64-v8a.apk`, yaklaşık 40 MB: okumak için. Sesi sonradan ekleyebilirsiniz.
+2. Dosyayı açın. Android, bu kaynağın uygulama yüklemesine izin verip vermediğinizi bir kez sorar.
+3. **Kolay** ya da **Tam**'ı seçin, **Kitap ekle**'ye dokunun ve bir dosya seçin.
+
+Kararınızı değiştirebilirsiniz: biri ötekinin üzerine kurulur, kitaplarınız kalır.
+
+### Ses ekleme
+
+Sesli dosyayı indirdiyseniz bu bölümü atlayabilirsiniz.
 
 1. Prosona'da **Ayarlar → Ses paketlerini yönet → İndirme sayfasını aç** yolunu izleyin. Tarayıcınızda
-   [sherpa-onnx ses listesi](https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models) açılır.
-2. `sherpa-onnx-supertonic-3-tts-int8-2026-05-11.tar.bz2` dosyasını indirin. Hafif ses için dilinizdeki bir
-   `vits-piper-…` paketini seçin; Türkçe için örneğin `vits-piper-tr_TR-fettah-medium.tar.bz2`.
+   [ses listesi](https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models) açılır.
+2. `sherpa-onnx-supertonic-3-tts-int8-2026-05-11.tar.bz2` dosyasını indirin. 22 dilin hepsini okuyan ana ses budur.
 3. Prosona'ya dönün, **Ses ekle**'ye dokunun ve dosyayı seçin.
 
-İndirme tarayıcınızda yapılır. Prosona yalnızca seçtiğiniz dosyayı okur.
+Hafif ses isteğe bağlıdır. Telefon çok ısındığında ya da ana ses yetişemediğinde bir süre o okur. Aynı listede her dilin kendi
+`vits-piper-…` paketi vardır; Türkçe için örneğin `vits-piper-tr_TR-fettah-medium.tar.bz2`. Hırvatça paketi yoktur.
 
-## Kurulum ve doğrulama
+### İndirmeyi doğrulama
 
-Android 8.0 veya üstü, 64 bit ARM işlemcili (`arm64-v8a`) bir telefon gerekir.
-
-1. [Son sürümü](https://github.com/order-afk/Prosona/releases/latest) açın;
-   `Prosona-<sürüm>-arm64-v8a.apk` dosyasını (yaklaşık 40 MB) ve yanındaki `.sha256` dosyasını indirin. Seslerin hemen
-   çalışmasını istiyorsanız bunun yerine `Prosona-<sürüm>-with-voice.apk` dosyasını (yaklaşık 320 MB) alın. Sonradan
-   değiştirebilirsiniz: biri ötekinin üzerine kurulur.
-2. İndirmeyi bilgisayarda, iki dosya aynı klasördeyken denetleyin. Yanıt `OK` ile bitmelidir.
-
-   ```bash
-   sha256sum -c Prosona-*-arm64-v8a.apk.sha256
-   ```
-
-3. APK'yı telefonda açın. Android, bu kaynağın uygulama yüklemesine izin verip vermediğinizi bir kez sorar.
-4. **Kolay** ya da **Tam**'ı seçin, **Kitap ekle**'ye dokunun ve bir dosya seçin.
-
-**İzinleri kendiniz denetleyin.** `aapt2`, Android SDK derleme araçlarıyla gelir:
+Her APK'nın yanında bir `.sha256` dosyası bulunur. Bilgisayarda, iki dosya aynı klasördeyken yanıt `OK` ile bitmelidir:
 
 ```bash
-aapt2 dump permissions Prosona-*-arm64-v8a.apk
+sha256sum -c Prosona-*.apk.sha256
 ```
 
-Dört izin listelenir: `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_MEDIA_PLAYBACK`, `WAKE_LOCK` ve `POST_NOTIFICATIONS`.
-Beşinci satır, `app.prosona.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`, uygulamanın kendi içindedir. `INTERNET` listede
-yoktur. [`PRIVACY.md`](PRIVACY.md) her birini açıklar (İngilizce).
+### Güncelleme
 
-**Google Play** sürümü kapalı testte ve henüz herkese açık değil. Açılana kadar Prosona'yı GitHub'dan alabilirsiniz.
+Yeni APK'yı eskisinin üzerine kurun. Kitaplarınız, kaldığınız yerler ve alıntılarınız kalır. Uygulama internete çıkmadığı için
+yeni sürümü kendisi arayamaz; bu sayfada **Watch → Custom → Releases** seçerseniz GitHub haber verir.
 
 **Dinle'den mi geliyorsunuz?** Prosona'nın v1.5.3'e kadarki adı Dinle'ydi. Prosona onun yanına kurulur. Dinle'de yedek
 alın, Prosona'da **Ayarlar → Yedekleme ve geri yükleme** ile geri yükleyin, sonra Dinle'yi kaldırın.
 
-## Kaynaktan derleme
+## Sık sorulanlar
 
-JDK 17 veya üstü ile `android-37.1` platformunu içeren Android SDK gerekir. Konuşma kitaplıkları `app/libs/` içindedir,
-bu yüzden NDK gerekmez. `ANDROID_HOME` değişkenine SDK yolunu verin ya da `local.properties` içinde `sdk.dir` yazın.
+**Ücretli mi?**<br>
+Hayır. Satın alınacak bir şey ve reklam yoktur.
 
-Hata ayıklama APK'sı:
+**İnternet gerekir mi?**<br>
+Yalnızca uygulamayı ve isterseniz sesi indirirken. Okumak ve dinlemek için gerekmez.
+
+**Kitabı nereden bulurum?**<br>
+Prosona'nın içinde kitap yoktur. [Vikikaynak](https://tr.wikisource.org), [Project Gutenberg](https://www.gutenberg.org) ve
+[Standard Ebooks](https://standardebooks.org) ücretsiz ve yasal kitaplar sunar. Kopya koruması olmayan EPUB'ları da
+açabilirsiniz.
+
+**Google Play'de var mı?**<br>
+Henüz herkese açık değil, orada kapalı testte. Açılana kadar GitHub'dan indirebilirsiniz.
+
+**iPhone'da çalışır mı?**<br>
+Hayır, yalnızca Android'de.
+
+**Telefonum kaybolursa ya da değişirse ne olur?**<br>
+Her şey telefondadır ve Android'in bulut yedeği kapalıdır. Ara sıra **Ayarlar → Yedekleme ve geri yükleme** ile yedek alıp
+başka bir yerde saklayın, yeni telefonda o dosyayı açın. Ses paketleri yedeğe girmez.
+
+## Gizlilik ve güvenlik
+
+- Kitaplarınız, notlarınız ve okuma süreleriniz telefonda kalır. Prosona hiçbir şey toplamaz, hiçbir yere göndermez.
+- Bir dosyayı ancak siz seçince, bir klasörü ancak siz bağlayınca açar.
+- Yedek, şifrelenmemiş sıradan bir dosyadır. Sakladığınız yere erişebilen herkes okuyabilir.
+- Politikanın tamamı [`PRIVACY.md`](PRIVACY.md) içindedir (İngilizce).
+
+<details>
+<summary><b>Teknik ayrıntılar</b></summary>
+
+<br>
+
+- Uygulama `INTERNET` iznini istemez; bu yüzden Android ona bağlantı açacak bir yol vermez.
+- Dört izin ister: `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_MEDIA_PLAYBACK`, `WAKE_LOCK` ve `POST_NOTIFICATIONS`. Hepsi ses
+  çalmak içindir. Beşinci satır, `app.prosona.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`, uygulamanın kendi içindedir.
+- Bunu kendiniz denetleyebilirsiniz. `aapt2`, Android SDK derleme araçlarıyla gelir:
+
+  ```bash
+  aapt2 dump permissions Prosona-*-arm64-v8a.apk
+  ```
+
+- Sesler Supertonic 3 ve Piper adlı sinir ağı modelleridir; telefonda
+  [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) ile çalışır.
+
+</details>
+
+## Yardım ve katkı
+
+- **Hata ya da öneri için** [GitHub'da kayıt açın](https://github.com/order-afk/Prosona/issues/new) (ücretsiz hesap gerekir).
+  Telefonunuzu, Android sürümünüzü ve kitabın dilini yazın. Kayıtları herkes görür: yedek dosyanızı, özel belgelerinizi ya da
+  paylaşma hakkınız olmayan kitapları eklemeyin.
+- **Güvenlik açığı için** [özel bildirim gönderin](https://github.com/order-afk/Prosona/security/advisories/new); onu
+  yalnızca geliştirici görür.
+- **Çeviri için** `app/src/main/res/values-*/strings.xml` içindeki metinleri düzeltin ya da bir kayıtta söyleyin.
+- **Kod katkısı için** önce [`CLAUDE.md`](CLAUDE.md) içindeki kuralları okuyun (İngilizce) ve `scripts/qa-gate.sh` çalıştırın;
+  CI da aynı betiği çalıştırır. Uygulama çevrimdışı kalır, ağ gerektiren bir değişiklik kabul edilmez.
+
+## Geliştirme
+
+| Dizin | İçerik |
+|---|---|
+| `core` | Android'e bağlı olmayan saf Kotlin: kitabı metne, cümlelere ve okunabilir sözcüklere çevirir |
+| `app` | Android uygulaması: Jetpack Compose, Room, Media3 ve ses motoru |
+| `docs` | İlk tasarım [`PLAN.md`](docs/PLAN.md), sonraki kararlar [`specs`](docs/specs) (İngilizce) |
+| `design` | [Simge çalışmaları](design/README.md) (İngilizce) |
+
+JDK 17 veya üstü ile `android-37.1` platformunu içeren Android SDK gerekir. `ANDROID_HOME` değişkenine SDK yolunu verin.
+Konuşma kitaplıkları `app/libs` içindedir, bu yüzden NDK gerekmez.
 
 ```bash
+# hata ayıklama APK'sı
 ./gradlew :app:assembleDebug
-```
 
-CI'ın çalıştırdığı denetimler (çevrimdışı ve mimari kuralları, birim testleri, lint):
-
-```bash
+# CI'ın çalıştırdığı: çevrimdışı ve mimari kuralları, birim testleri, lint
 scripts/qa-gate.sh
-```
 
-Veritabanı ve PDF testleri emülatör ya da telefon ister:
-
-```bash
+# veritabanı ve PDF testleri, emülatörde ya da telefonda
 ./gradlew :app:connectedDebugAndroidTest
 ```
 
-İki modül vardır. `:core`, Android'e bağlı olmayan saf Kotlin'dir; kitabı metne, cümlelere ve okunabilir sözcüklere
-çevirir. `:app` Android tarafıdır: Jetpack Compose, Room, Media3 ve ses motoru. İlk tasarım
-[`docs/PLAN.md`](docs/PLAN.md), sonraki kararlar [`docs/specs/`](docs/specs) içindedir (İngilizce).
+Cümle bölme ya da seslendirilen metin değişirse `core/src/test/resources/golden/` içindeki dosyalar da güncellenir.
 
-## Katkıda bulunma
+Bu sayfadaki resimler uygulamadan `scripts/readme-pictures.sh` ile üretilir; nasıl olduğunu
+[`docs/screenshots`](docs/screenshots/README.md) anlatır (İngilizce).
 
-Hata için [bir kayıt açın](https://github.com/order-afk/Prosona/issues); telefonunuzu, Android sürümünüzü ve kitabın
-dilini yazın. Çeviri düzeltmeleri de memnuniyetle karşılanır; metinler `app/src/main/res/values-*/strings.xml` içindedir.
+## Yasal uyarı ve lisans
 
-Çekme isteği (pull request) için:
+Prosona, [GNU Genel Kamu Lisansı sürüm 3](LICENSE) ya da dilerseniz daha sonraki bir sürümü altında özgür yazılımdır:
+kullanabilir, inceleyebilir, paylaşabilir ve değiştirebilirsiniz; değiştirilmiş bir sürümü dağıtırsanız kaynak kodunu da aynı
+lisansla verirsiniz. Hiçbir garanti verilmez. © Prosona'ya katkıda bulunanlar.
 
-- Önce `scripts/qa-gate.sh` çalıştırın. CI da aynı betiği çalıştırır.
-- Uygulamayı çevrimdışı tutun. Ağ gerektiren bir değişiklik kabul edilmez.
-- Cümle bölme ya da seslendirilen metin değişirse `core/src/test/resources/golden/` içindeki dosyaları da güncelleyin.
-- Mimari kurallar ve değişmeyen iki sözleşme dosyası [`CLAUDE.md`](CLAUDE.md) içindedir (İngilizce).
-
-Simge çalışmaları [`design/`](design/README.md) içindedir; yukarıdaki görsellerin nasıl hazırlandığını
-[`docs/screenshots/`](docs/screenshots/README.md) anlatır (İngilizce).
-
-## Lisans (GPL-3.0)
-
-Prosona, [GNU Genel Kamu Lisansı sürüm 3](LICENSE) ya da dilerseniz daha sonraki bir sürümü altında özgür yazılımdır.
-Hiçbir garanti verilmez. © Prosona'ya katkıda bulunanlar.
-
-Fontlar, kitaplıklar ve simgeler kendi lisanslarını korur; liste [`licenses.md`](app/src/main/assets/licenses.md)
-dosyasında ve uygulamada **Ayarlar → Lisanslar** altındadır. Hazır gelen ya da indirilen seslerin kendi koşulları vardır.
-Supertonic 3'ün lisansı gerçek kişileri taklit etmeyi yasaklar ve makine üretimi sesi paylaşırken bunu belirtmenizi
-ister.
+Fontlar, kitaplıklar ve simgeler kendi lisanslarını korur; liste [`licenses.md`](app/src/main/assets/licenses.md) dosyasında
+ve uygulamada **Ayarlar → Lisanslar** altındadır. Hazır gelen ya da indirilen seslerin kendi koşulları vardır; bazı Piper
+sesleri ticari kullanıma kapalıdır. Supertonic 3'ün lisansı gerçek kişileri taklit etmeyi yasaklar ve makine üretimi sesi
+paylaşırken bunu belirtmenizi ister.

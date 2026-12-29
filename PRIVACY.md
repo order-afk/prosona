@@ -64,7 +64,7 @@ The installed app also lists `app.prosona.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSI
 keep the app's internal messages private. It gives access to nothing.
 
 `INTERNET` and `ACCESS_NETWORK_STATE` are not in the app. You can confirm this with the command in the
-[README](README.md#installation--verification).
+[README](README.md#privacy-and-security).
 
 ## Deleting your data
 
