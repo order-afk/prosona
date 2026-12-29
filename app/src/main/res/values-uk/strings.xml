@@ -703,4 +703,23 @@
     <string name="import_none_found">У цій теці немає файлів EPUB або PDF.</string>
     <string name="import_folder_lost_title">Тека недоступна</string>
     <string name="import_folder_lost_body">Prosona більше не може відкрити цю теку. Можливо, її перемістили, перейменували чи видалили або доступ до неї скасовано. Твої книги й далі в бібліотеці. Під’єднай теку знову, щоб синхронізувати далі.</string>
+    <!-- v1.9.0 spec §6: Easy view. -->
+    <string name="layout_title">Вигляд екрана</string>
+    <string name="layout_full">Повний</string>
+    <string name="layout_easy">Простий</string>
+    <string name="layout_full_help">Усі інструменти лишаються на екрані. Вибери «Простий», якщо хочеш великі кнопки й мало тексту.</string>
+    <string name="layout_easy_help">Великі кнопки, мало тексту. Твої книжки й місце в них не змінюються.</string>
+    <string name="easy_previous">Назад</string>
+    <string name="easy_next">Вперед</string>
+    <string name="easy_more">Ще</string>
+    <string name="easy_sleep">Сон</string>
+    <string name="easy_save_sentence">Зберегти речення</string>
+    <string name="easy_sentence_saved">Речення збережено</string>
+    <string name="easy_change_voice">Змінити голос</string>
+    <string name="easy_to_full">Перейти до повного вигляду</string>
+    <string name="easy_finished">Прочитані книжки</string>
+    <string name="easy_goal">Ціль: %1$s</string>
+    <string name="easy_empty_title">У тебе ще немає книжок</string>
+    <string name="easy_slower">Повільніше</string>
+    <string name="easy_faster">Швидше</string>
 </resources>

@@ -11,11 +11,11 @@ import app.dinle.core.model.Book
 import app.dinle.core.tts.EngineKind
 import app.dinle.core.tts.PlaybackController
 import app.dinle.core.tts.PlaybackStatus
+import app.dinle.data.AppTheme
 import app.dinle.data.BookRepository
 import app.dinle.data.ChapterTextCache
 import app.dinle.data.ContentHashBackfill
 import app.dinle.data.CoverSeedStore
-import app.dinle.data.AppTheme
 import app.dinle.data.ModelRepository
 import app.dinle.data.PositionRepository
 import app.dinle.data.SettingsRepository
@@ -59,7 +59,6 @@ import app.dinle.ui.common.generatedCoverSeed
 import app.dinle.ui.theme.orAfter
 import app.dinle.ui.theme.screenSeed
 import app.dinle.ui.theme.seed
-import java.io.File
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -72,6 +71,7 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import java.io.File
 
 /** Manual DI (PLAN A3): every app-wide singleton is created lazily here, and every edge is explicit. */
 class AppContainer(context: Context) {
@@ -97,6 +97,11 @@ class AppContainer(context: Context) {
      */
     val appTheme: StateFlow<AppTheme?> by lazy {
         settingsRepository.settings.map { it.appTheme }.distinctUntilChanged().stateIn(appScope, SharingStarted.Eagerly, null)
+    }
+
+    /** v1.9.0 spec §6: whether Easy view is on, null until DataStore's first read. Hot for the same reason as [appTheme]. */
+    val easyView: StateFlow<Boolean?> by lazy {
+        settingsRepository.settings.map { it.easyView }.distinctUntilChanged().stateIn(appScope, SharingStarted.Eagerly, null)
     }
 
     /**

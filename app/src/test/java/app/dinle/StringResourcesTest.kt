@@ -258,6 +258,15 @@ class StringResourcesTest {
         assertEquals("Hafif ses okurken tek sesle çalınır; ana sesle kadro geri gelir", single(tr, "narration_fallback_power_saver"))
     }
 
+    /** v1.9.0: Easy view's reader has them all as words on one screen; French had "Lire" for Play and for Read. */
+    @Test fun noTwoButtonsOfEasyViewsReaderShareAWord() {
+        val keys = listOf(
+            "reader_mode_listen", "reader_mode_sync", "reader_mode_read", "cd_play", "cd_pause", "action_get_voices",
+            "easy_previous", "easy_next", "listening_speed", "easy_sleep", "cd_brightness_slider", "easy_more",
+        )
+        all.forEach { (language, map) -> assertEquals(language, keys.size, keys.map { single(map, it).lowercase() }.toSet().size) }
+    }
+
     /** The brand stays untranslated, and the legacy Dinle backup names survive in every language. */
     @Test fun brandAndLegacyBackupNamesStayInEveryTranslation() {
         translations.forEach { (language, map) ->

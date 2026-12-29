@@ -1,7 +1,7 @@
 # Prosona v1.9.0: Cover Colour and Easy View
 
 **Target version:** `v1.9.0`. The release waits for this work (Emir, 2026-12-28).
-**Status:** the look is approved by Emir (2026-12-28); phases 1 to 4 of §9 are built.
+**Status:** the look is approved by Emir (2026-12-28); phases 1 to 5 of §9 are built.
 **Scope:** a new look for every main screen, in which the screen takes its colour from the open book's cover, and an
 optional second layout, Easy view, with very large buttons and little text.
 
@@ -258,6 +258,35 @@ Easy view does not replace TalkBack, Switch Access or the system font size. It h
 English *Full* / *Easy*, Turkish *Tam* / *Kolay*. Not "Standard": `StringResourcesTest` keeps that word for the engine
 choice retired in v1.7.1.
 
+### 6.2 What Easy view settled while it was built
+
+- **Same ViewModels, other bodies.** Now, Library, Journal and the reader keep one host each, with its pickers, sheets and
+  messages; only the bars and the body are Easy view's (`ui/easy`). A switch changes one setting and nothing else.
+- **Sizes.** An area shares its height between a picture and a word. The word comes first: it shrinks to its line, and two
+  words stand on two lines before they get small. The picture takes the rest and goes last. Where even that is not enough
+  (200% on a small phone) the screen scrolls; no word is ever cut.
+- From 720 dp of height on, the book and the streak are as large as drawn. Between 640 and 720 dp they give way, so that
+  the coloured button stays the largest thing.
+- **On its side** a phone has no height for areas over each other: they stand beside each other, and in Sync and Read the
+  page has the whole height with the buttons at its end.
+- Four dp of the page's own colour separate the Library's tiles, which the drawing sets edge to edge: two books of one
+  colour, or one fixed colour for the app, would run into each other *(call)*.
+- A finished book says 100%. "Finished" is too long for a tile in half of the languages.
+- **Listen and the modes share a word.** The button in the reader says Play and Pause; "Listen" there would be the name of
+  the mode one bar below. On Now it stays Listen, because it opens Listen *(call)*.
+- Without a voice the large button says Get voices and opens them, on Now and in the reader. A Play that cannot speak is a
+  dead end for somebody who does not read messages.
+- **Listen, Sync and Read share one page.** Their bars never hide and take the same height, so a change of mode moves no
+  word. Easy view always turns pages, whatever Full view does, or Back and Forward would have nothing to turn.
+- **Sync** draws the sentence heard a second time in ink over the quieter text, so no line breaks anew. A paused sentence
+  stays lit: it is where the voice goes on. A stopped voice says why over the foot of the page.
+- Back and Forward turn the pages in the book's direction; the transport is left to right in every UI, as in Full view.
+- **Speed** and **Brightness** take the row of four's place, with a cross to leave. **Sleep** and **Change voice** are pages
+  of large rows. Sleep offers Off, 15, 30 and 60 minutes and End of chapter; the rest is in the Listening sheet.
+- In **More**, Add bookmark and Save sentence say so when it is done, and a second press takes it back.
+- The text size is 20 to 44 sp in steps of 4, starting at 28. Settings and Text & theme change the size of the layout in use.
+- The words for the reader's sheets (Contents, Text & theme, Listening) are Full view's: Easy view opens the same ones.
+
 ## 7. First launch
 
 ![First launch](v1-9/first-launch.jpg)
@@ -304,6 +333,8 @@ Each phase is one PR that leaves `main` usable.
 - `StringResourcesTest`: new keys in all 22 languages.
 - Switching layout during playback: no gap in the sound, same sentence.
 - Backup: a v1.8.1 file restores unchanged; a new file restores both choices.
+- `EasyScreensTest`: every Easy screen from 320 × 568 to 412 × 915 and on its side, at 100% and 200%; every button at
+  least 56 dp and on the screen, the main one the largest. `EasyViewTest`: what the buttons do, in the real app.
 - **NEEDS-DEVICE:** TalkBack through first launch, Now, Listen and Sync in Easy view; 200% font; Paper in sunlight and
   Night in the dark; the Poco X7 Pro.
 - **NEEDS-PEOPLE:** at least two or three people who read little, are old or have low vision start a book in Easy view

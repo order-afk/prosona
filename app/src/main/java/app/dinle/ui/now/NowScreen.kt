@@ -33,14 +33,19 @@ import app.dinle.ui.common.DailyGoalSheet
 import app.dinle.ui.common.NoVoicesStrip
 import app.dinle.ui.common.TabTopBar
 import app.dinle.ui.common.messageRes
+import app.dinle.ui.easy.EasyEmpty
+import app.dinle.ui.easy.EasyIcon
+import app.dinle.ui.easy.EasyNow
+import app.dinle.ui.easy.EasyTone
+import app.dinle.ui.easy.EasyTopBar
 import app.dinle.ui.nav.Navigator
 import app.dinle.ui.nav.Route
 import app.dinle.ui.theme.StatusBarOnFlood
 
-/** The Now tab ("Reading Desk"): continue, today's goal, and what is next on the desk. */
+/** The Now tab ("Reading Desk"): continue, today's goal, and what is next on the desk. [easy]: v1.9.0 Easy view's, the same state. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun NowScreen(container: AppContainer, navigator: Navigator) {
+fun NowScreen(container: AppContainer, navigator: Navigator, easy: Boolean = false) {
     val vm: NowViewModel = viewModel(
         factory = viewModelFactory {
             initializer {
@@ -76,16 +81,38 @@ fun NowScreen(container: AppContainer, navigator: Navigator) {
         vm.messageShown()
     }
 
-    StatusBarOnFlood(true)
+    StatusBarOnFlood(!easy)
+    val openSettings = { navigator.push(Route.Settings) }
     Scaffold(
         topBar = {
-            TabTopBar(stringResource(R.string.tab_now), onSettings = { navigator.push(Route.Settings) }, flood = true)
+            if (easy) {
+                EasyTopBar(stringResource(R.string.tab_now), EasyTone.PALE) { EasyIcon(R.drawable.ic_tune, stringResource(R.string.cd_settings), openSettings) }
+            } else {
+                TabTopBar(stringResource(R.string.tab_now), openSettings, flood = true)
+            }
         },
         snackbarHost = { SnackbarHost(snackbar) },
     ) { padding ->
         // A list keeps its place when something is added above it: started early, it would open below the book in hand.
         if (!state.loaded) return@Scaffold
         val open = { id: BookId -> navigator.push(Route.Reader(id)) }
+        val listen = { id: BookId -> navigator.push(Route.Reader(id, listen = true)) }
+        if (easy) {
+            val place = Modifier.padding(padding)
+            when (val hero = state.hero) {
+                null -> EasyEmpty(state.importing, importBook, place)
+                else -> EasyNow(
+                    hero, state.hasVoices,
+                    onOpen = { open(hero.book.id) },
+                    onListen = { listen(hero.book.id) },
+                    onRead = { open(hero.book.id) },
+                    onPause = vm::pause,
+                    onGetVoices = { navigator.push(Route.Models) },
+                    place,
+                )
+            }
+            return@Scaffold
+        }
         LazyColumn(modifier = Modifier.fillMaxSize().padding(padding), contentPadding = PaddingValues(bottom = 24.dp)) {
             if (state.isEmpty) item(key = "empty") { NowEmptyState(state.importing, importBook) }
             state.hero?.let { hero ->
@@ -93,7 +120,7 @@ fun NowScreen(container: AppContainer, navigator: Navigator) {
                     NowHero(
                         hero,
                         onOpen = { open(hero.book.id) },
-                        onListen = { navigator.push(Route.Reader(hero.book.id, listen = true)) },
+                        onListen = { listen(hero.book.id) },
                         onRead = { open(hero.book.id) },
                         onPause = vm::pause,
                         onResume = vm::resume,

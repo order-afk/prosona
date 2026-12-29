@@ -658,4 +658,23 @@
     <string name="import_none_found">Tässä kansiossa ei ole EPUB- tai PDF-tiedostoja.</string>
     <string name="import_folder_lost_title">Kansio ei ole käytettävissä</string>
     <string name="import_folder_lost_body">Prosona ei voi enää avata tätä kansiota. Se on ehkä siirretty, nimetty uudelleen tai poistettu, tai sen käyttöoikeus on peruttu. Kirjasi ovat yhä kirjastossa. Jatka synkronointia linkittämällä kansio uudelleen.</string>
+    <!-- v1.9.0 spec §6: Easy view. -->
+    <string name="layout_title">Näytön asettelu</string>
+    <string name="layout_full">Täysi</string>
+    <string name="layout_easy">Helppo</string>
+    <string name="layout_full_help">Kaikki työkalut pysyvät näytöllä. Valitse Helppo, jos haluat isot painikkeet ja vähän tekstiä.</string>
+    <string name="layout_easy_help">Isot painikkeet, vähän tekstiä. Kirjasi ja kohta, johon jäit, pysyvät samoina.</string>
+    <string name="easy_previous">Taakse</string>
+    <string name="easy_next">Eteen</string>
+    <string name="easy_more">Lisää</string>
+    <string name="easy_sleep">Uni</string>
+    <string name="easy_save_sentence">Tallenna lause</string>
+    <string name="easy_sentence_saved">Lause tallennettu</string>
+    <string name="easy_change_voice">Vaihda ääni</string>
+    <string name="easy_to_full">Vaihda täyteen näkymään</string>
+    <string name="easy_finished">Luetut kirjat</string>
+    <string name="easy_goal">Tavoite: %1$s</string>
+    <string name="easy_empty_title">Sinulla ei ole vielä kirjoja</string>
+    <string name="easy_slower">Hitaammin</string>
+    <string name="easy_faster">Nopeammin</string>
 </resources>

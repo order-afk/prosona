@@ -62,7 +62,7 @@
     <!-- A.4 Dock and playback -->
     <string name="cd_previous_sentence">Phrase précédente</string>
     <string name="cd_next_sentence">Phrase suivante</string>
-    <string name="cd_play">Lire</string>
+    <string name="cd_play">Écouter</string>
     <string name="cd_pause">Pause</string>
     <string name="cd_resume">Reprendre</string>
     <string name="state_preparing_audio">Préparation de l’audio</string>
@@ -676,4 +676,23 @@
     <string name="import_none_found">Il n’y a aucun fichier EPUB ou PDF dans ce dossier.</string>
     <string name="import_folder_lost_title">Dossier indisponible</string>
     <string name="import_folder_lost_body">Prosona ne peut plus ouvrir ce dossier. Il a peut-être été déplacé, renommé ou supprimé, ou son accès a été retiré. Tes livres sont toujours dans la bibliothèque. Associe de nouveau le dossier pour continuer à synchroniser.</string>
+    <!-- v1.9.0 spec §6: Easy view. -->
+    <string name="layout_title">Disposition de l’écran</string>
+    <string name="layout_full">Complète</string>
+    <string name="layout_easy">Facile</string>
+    <string name="layout_full_help">Tous les outils restent à l’écran. Choisis Facile pour de gros boutons et peu de texte.</string>
+    <string name="layout_easy_help">De gros boutons, peu de texte. Tes livres et l’endroit où tu en es ne changent pas.</string>
+    <string name="easy_previous">Reculer</string>
+    <string name="easy_next">Avancer</string>
+    <string name="easy_more">Plus</string>
+    <string name="easy_sleep">Sommeil</string>
+    <string name="easy_save_sentence">Garder la phrase</string>
+    <string name="easy_sentence_saved">Phrase gardée</string>
+    <string name="easy_change_voice">Changer de voix</string>
+    <string name="easy_to_full">Passer à la vue complète</string>
+    <string name="easy_finished">Livres terminés</string>
+    <string name="easy_goal">Objectif : %1$s</string>
+    <string name="easy_empty_title">Tu n’as pas encore de livres</string>
+    <string name="easy_slower">Moins vite</string>
+    <string name="easy_faster">Plus vite</string>
 </resources>

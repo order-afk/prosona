@@ -170,9 +170,15 @@ class LibraryViewModel(
         LibraryFlags(busy || batch.progress != null, msg, hasVoices, error, batch, folder)
     }
 
-    /** Of the books that show a bar; the library does not wait for them. */
+    /** Of the books that show a bar, in Easy view of all: each is a tile of its colour. The library does not wait for them. */
     private val seeds: Flow<Map<BookId, CoverSeed>> =
-        bookSeeds(settings.settings, library.map { list -> list.filter { it.started || it.status == ShelfStatus.FINISHED }.map { it.book } }, seedOf)
+        bookSeeds(
+            settings.settings,
+            combine(library, settings.settings.map { it.easyView }.distinctUntilChanged()) { list, easy ->
+                list.filter { easy || it.started || it.status == ShelfStatus.FINISHED }.map { it.book }
+            },
+            seedOf,
+        )
             .onStart { emit(emptyMap()) }
 
     val state: StateFlow<LibraryUiState> = combine(data, flags, seeds) { d, f, colours ->

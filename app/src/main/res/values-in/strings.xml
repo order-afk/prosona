@@ -648,4 +648,23 @@
     <string name="import_none_found">Tidak ada file EPUB atau PDF di folder ini.</string>
     <string name="import_folder_lost_title">Folder tidak tersedia</string>
     <string name="import_folder_lost_body">Prosona tidak bisa lagi membuka folder ini. Mungkin foldernya dipindahkan, diganti namanya, atau dihapus, atau aksesnya dicabut. Buku-bukumu masih ada. Tautkan lagi foldernya untuk terus menyinkronkan.</string>
+    <!-- v1.9.0 spec §6: Easy view. -->
+    <string name="layout_title">Tata letak layar</string>
+    <string name="layout_full">Lengkap</string>
+    <string name="layout_easy">Mudah</string>
+    <string name="layout_full_help">Semua alat tetap ada di layar. Pilih Mudah untuk tombol besar dan sedikit tulisan.</string>
+    <string name="layout_easy_help">Tombol besar, sedikit tulisan. Bukumu dan tempat terakhirmu tetap sama.</string>
+    <string name="easy_previous">Mundur</string>
+    <string name="easy_next">Maju</string>
+    <string name="easy_more">Lainnya</string>
+    <string name="easy_sleep">Tidur</string>
+    <string name="easy_save_sentence">Simpan kalimat</string>
+    <string name="easy_sentence_saved">Kalimat disimpan</string>
+    <string name="easy_change_voice">Ganti suara</string>
+    <string name="easy_to_full">Beralih ke tampilan lengkap</string>
+    <string name="easy_finished">Buku yang selesai</string>
+    <string name="easy_goal">Target: %1$s</string>
+    <string name="easy_empty_title">Kamu belum punya buku</string>
+    <string name="easy_slower">Lebih lambat</string>
+    <string name="easy_faster">Lebih cepat</string>
 </resources>

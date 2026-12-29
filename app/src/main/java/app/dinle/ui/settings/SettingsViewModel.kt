@@ -17,6 +17,7 @@ import app.dinle.data.ColorSource
 import app.dinle.data.InstalledModel
 import app.dinle.data.ModelRepository
 import app.dinle.data.ReaderTheme
+import app.dinle.data.ScreenLayout
 import app.dinle.data.Settings
 import app.dinle.data.SettingsRepository
 import app.dinle.locale.AppLocaleController
@@ -160,7 +161,10 @@ class SettingsViewModel(
 
     fun setFollowAudio(on: Boolean) = update { it.copy(followAudio = on) }
 
-    fun setFontScale(scale: Float) = update { it.copy(fontScale = scale.coerceIn(0.7f, 2.0f)) }
+    fun stepTextSize(step: Int) = update { it.withTextStep(step) }
+
+    /** v1.9.0 spec §6: which screens the app shows, from this moment on. */
+    fun setScreenLayout(layout: ScreenLayout) = update { it.copy(screenLayout = layout) }
 
     fun setLineHeight(height: Float) = update { it.copy(lineHeight = height.coerceIn(1.0f, 2.2f)) }
 

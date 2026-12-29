@@ -665,4 +665,23 @@
     <string name="import_none_found">Der er ingen EPUB- eller PDF-filer i denne mappe.</string>
     <string name="import_folder_lost_title">Mappen er ikke tilgængelig</string>
     <string name="import_folder_lost_body">Prosona kan ikke længere åbne denne mappe. Den kan være flyttet, omdøbt eller slettet, eller adgangen er trukket tilbage. Dine bøger er stadig i biblioteket. Tilknyt mappen igen for at fortsætte med at synkronisere.</string>
+    <!-- v1.9.0 spec §6: Easy view. -->
+    <string name="layout_title">Skærmlayout</string>
+    <string name="layout_full">Fuld</string>
+    <string name="layout_easy">Enkel</string>
+    <string name="layout_full_help">Alle værktøjer bliver på skærmen. Vælg Enkel for store knapper og lidt tekst.</string>
+    <string name="layout_easy_help">Store knapper, lidt tekst. Dine bøger og dit sted i dem er de samme.</string>
+    <string name="easy_previous">Tilbage</string>
+    <string name="easy_next">Frem</string>
+    <string name="easy_more">Mere</string>
+    <string name="easy_sleep">Søvn</string>
+    <string name="easy_save_sentence">Gem sætning</string>
+    <string name="easy_sentence_saved">Sætning gemt</string>
+    <string name="easy_change_voice">Skift stemme</string>
+    <string name="easy_to_full">Skift til fuld visning</string>
+    <string name="easy_finished">Læste bøger</string>
+    <string name="easy_goal">Mål: %1$s</string>
+    <string name="easy_empty_title">Du har ingen bøger endnu</string>
+    <string name="easy_slower">Langsommere</string>
+    <string name="easy_faster">Hurtigere</string>
 </resources>

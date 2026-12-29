@@ -208,6 +208,13 @@ data class BackupPreferences(
      * decides. Written only when non-null, like [appTheme].
      */
     val colorSource: String? = null,
+    /**
+     * v1.9.0 ScreenLayout.name ("FULL" or "EASY"); null for a file from before v1.9.0 and for a phone on which nobody has
+     * chosen yet. Written only when non-null, like [appTheme].
+     */
+    val screenLayout: String? = null,
+    /** v1.9.0 Easy view's own text size in the reader, in sp; null for a file from before v1.9.0. */
+    val easyTextSp: Int? = null,
 )
 
 /**

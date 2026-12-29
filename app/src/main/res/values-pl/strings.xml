@@ -703,4 +703,23 @@
     <string name="import_none_found">W tym folderze nie ma plików EPUB ani PDF.</string>
     <string name="import_folder_lost_title">Folder niedostępny</string>
     <string name="import_folder_lost_body">Prosona nie może już otworzyć tego folderu. Mógł zostać przeniesiony, usunięty lub zmieniono jego nazwę albo cofnięto do niego dostęp. Twoje książki nadal są w bibliotece. Połącz folder ponownie, żeby dalej synchronizować.</string>
+    <!-- v1.9.0 spec §6: Easy view. -->
+    <string name="layout_title">Układ ekranu</string>
+    <string name="layout_full">Pełny</string>
+    <string name="layout_easy">Łatwy</string>
+    <string name="layout_full_help">Wszystkie narzędzia zostają na ekranie. Wybierz Łatwy, jeśli wolisz duże przyciski i mało tekstu.</string>
+    <string name="layout_easy_help">Duże przyciski, mało tekstu. Twoje książki i miejsce w nich się nie zmieniają.</string>
+    <string name="easy_previous">Wstecz</string>
+    <string name="easy_next">Dalej</string>
+    <string name="easy_more">Więcej</string>
+    <string name="easy_sleep">Sen</string>
+    <string name="easy_save_sentence">Zapisz zdanie</string>
+    <string name="easy_sentence_saved">Zdanie zapisane</string>
+    <string name="easy_change_voice">Zmień głos</string>
+    <string name="easy_to_full">Przejdź do pełnego widoku</string>
+    <string name="easy_finished">Ukończone książki</string>
+    <string name="easy_goal">Cel: %1$s</string>
+    <string name="easy_empty_title">Nie masz jeszcze książek</string>
+    <string name="easy_slower">Wolniej</string>
+    <string name="easy_faster">Szybciej</string>
 </resources>

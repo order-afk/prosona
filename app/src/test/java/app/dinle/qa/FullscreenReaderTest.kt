@@ -338,6 +338,17 @@ class FullscreenReaderTest {
         }
     }
 
+    /** It stayed "Add bookmark" until something else on the screen changed. */
+    @Test
+    fun aBookmarkAddedInListenShowsAtOnce() = open(AppLanguage.EN, 1f, false, Settings()) {
+        mode(R.string.reader_mode_listen)
+        press(R.string.sentence_bookmark_add)
+        compose.waitUntil(15_000) {
+            compose.waitForIdle()
+            described(R.string.sentence_bookmark_remove) != null
+        }
+    }
+
     /** The clock stands on the book's colour in Listen, on the page in the other two. */
     @Test
     fun theStatusBarsIconsFollowTheColourUnderThem() = open(AppLanguage.EN, 1f, false, Settings(colorSource = ColorSource.ACCENT)) { // not the cover's: it is another one every time

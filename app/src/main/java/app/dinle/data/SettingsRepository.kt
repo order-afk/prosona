@@ -64,6 +64,15 @@ enum class LibraryViewMode { COVERS, SPINES }
 /** v1.4 spec §3.1: VERTICAL is the v1.3 scrolling reader; HORIZONTAL shows the chapter as swiped pages. */
 enum class PageFlipMode { VERTICAL, HORIZONTAL }
 
+/** v1.9.0 spec §6: which screens are shown. FULL: every tool. EASY: very large buttons and little text. */
+enum class ScreenLayout { FULL, EASY }
+
+/** The sizes the text of Easy view's reader can have, in sp. */
+val EASY_TEXT_SP: IntProgression = 20..44 step 4
+
+/** The sizes the text of Full view's reader can have, as a share of its usual one. */
+val FONT_SCALES: ClosedFloatingPointRange<Float> = 0.7f..2.0f
+
 data class Settings(
     /**
      * The preferred engine. v1.7.1 retired the manual Standard | Power Saver choice: SettingsRepository reads and writes
@@ -113,7 +122,13 @@ data class Settings(
     val defaultSkipDramaSpeakerCues: Boolean = false,
     /** Spec v3 §5.2: the narration tempo and pause style; a missing or unknown value reads CALM. */
     val prosodyPreset: ProsodyPreset = ProsodyPreset.DEFAULT,
+    /** v1.9.0 spec §8: null until someone chooses; the screen is Full view until then. */
+    val screenLayout: ScreenLayout? = null,
+    /** v1.9.0: the text size of Easy view's reader, within [EASY_TEXT_SP]; [fontScale] is Full view's. */
+    val easyTextSp: Int = DEFAULT_EASY_TEXT_SP,
 ) {
+    val easyView: Boolean get() = screenLayout == ScreenLayout.EASY
+
     fun modelIdFor(kind: EngineKind, language: BookLanguage): String? = when (kind) {
         EngineKind.QUALITY -> qualityModelIds[language]
         EngineKind.ECO -> ecoModelIds[language]
@@ -131,6 +146,10 @@ data class Settings(
         EngineKind.ECO -> copy(ecoVoiceIds = ecoVoiceIds + (language to voiceId))
     }
 
+    /** The reader's text one [step] (±1) larger or smaller, in the layout in use: each has a size of its own. */
+    fun withTextStep(step: Int): Settings =
+        if (easyView) copy(easyTextSp = clampEasyText(easyTextSp + step * EASY_TEXT_SP.step)) else copy(fontScale = (fontScale + step * 0.1f).coerceIn(FONT_SCALES))
+
     /**
      * v1.7.1: the manual engine choice, the Auto-Eco switch and the Save-battery switch are gone from the UI, so no
      * stored value may keep a user on Power Saver, without the safety net or on the battery governor with no way back.
@@ -143,6 +162,7 @@ data class Settings(
     companion object {
         const val DEFAULT_LIGHT_BRIGHTNESS: Float = 0.6f
         const val DEFAULT_DARK_BRIGHTNESS: Float = 0.3f
+        const val DEFAULT_EASY_TEXT_SP: Int = 28
     }
 }
 
@@ -208,6 +228,8 @@ private object Keys {
     val defaultVoiceCastMode = stringPreferencesKey("default_voice_cast_mode")
     val defaultSkipDramaSpeakerCues = booleanPreferencesKey("default_skip_drama_speaker_cues")
     val prosodyPreset = stringPreferencesKey("prosody_preset")
+    val screenLayout = stringPreferencesKey("screen_layout")
+    val easyTextSp = intPreferencesKey("easy_text_sp")
     val sonaDefaultMigrated = booleanPreferencesKey(SonaDefaultMigration.FLAG_KEY)
     fun qualityModel(l: BookLanguage) = stringPreferencesKey("quality_model_${l.tag}")
     fun ecoModel(l: BookLanguage) = stringPreferencesKey("eco_model_${l.tag}")
@@ -221,6 +243,8 @@ private fun <T> Preferences.perLanguage(key: (BookLanguage) -> Preferences.Key<T
 private fun <T> MutablePreferences.writePerLanguage(key: (BookLanguage) -> Preferences.Key<T>, values: Map<BookLanguage, T>) {
     BookLanguage.entries.forEach { l -> values[l]?.let { this[key(l)] = it } ?: remove(key(l)) }
 }
+
+private fun clampEasyText(sp: Int): Int = sp.coerceIn(EASY_TEXT_SP.first, EASY_TEXT_SP.last)
 
 private fun Preferences.toSettings(): Settings {
     val d = Settings()
@@ -260,6 +284,8 @@ private fun Preferences.toSettings(): Settings {
             .firstOrNull { it.name == this[Keys.defaultVoiceCastMode] && it != VoiceCastMode.INHERIT } ?: d.defaultVoiceCastMode,
         defaultSkipDramaSpeakerCues = this[Keys.defaultSkipDramaSpeakerCues] ?: d.defaultSkipDramaSpeakerCues,
         prosodyPreset = ProsodyPreset.entries.firstOrNull { it.name == this[Keys.prosodyPreset] } ?: d.prosodyPreset,
+        screenLayout = ScreenLayout.entries.firstOrNull { it.name == this[Keys.screenLayout] },
+        easyTextSp = clampEasyText(this[Keys.easyTextSp] ?: d.easyTextSp),
     ).withAutomaticSafetyNet()
 }
 
@@ -295,6 +321,9 @@ private fun MutablePreferences.write(settings: Settings) {
         (s.defaultVoiceCastMode.takeIf { it != VoiceCastMode.INHERIT } ?: Settings().defaultVoiceCastMode).name
     this[Keys.defaultSkipDramaSpeakerCues] = s.defaultSkipDramaSpeakerCues
     this[Keys.prosodyPreset] = s.prosodyPreset.name
+    // Left out while nobody has chosen: a default written here would look like a choice, and the first launch never ask.
+    s.screenLayout?.let { this[Keys.screenLayout] = it.name } ?: remove(Keys.screenLayout)
+    this[Keys.easyTextSp] = clampEasyText(s.easyTextSp)
     // Every write follows the migration (DataStore runs it before any read or write), so the default written here,
     // a restored one included, is never reset by it.
     this[Keys.sonaDefaultMigrated] = true

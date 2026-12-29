@@ -35,7 +35,9 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -113,10 +115,12 @@ import app.dinle.R
 import app.dinle.core.model.BlockKind
 import app.dinle.core.model.Book
 import app.dinle.core.model.BookId
+import app.dinle.core.model.BookLanguage
 import app.dinle.core.model.ChapterText
 import app.dinle.core.model.TextSegment
 import app.dinle.data.ColorSource
 import app.dinle.data.PageFlipMode
+import app.dinle.data.ScreenLayout
 import app.dinle.data.db.BookmarkKind
 import app.dinle.fonts.resolveReaderFont
 import app.dinle.playback.PlaybackEvent
@@ -127,6 +131,8 @@ import app.dinle.ui.common.BookDirection
 import app.dinle.ui.common.forBookText
 import app.dinle.ui.common.forUiTextOnPage
 import app.dinle.ui.common.isRtl
+import app.dinle.ui.easy.EasyReader
+import app.dinle.ui.easy.EasyReaderActions
 import app.dinle.ui.nav.ReaderJump
 import app.dinle.ui.pronunciation.BookPronunciationSheet
 import app.dinle.ui.reader.paging.PageSlice
@@ -134,6 +140,7 @@ import app.dinle.ui.reader.paging.PagerOverlayLayout
 import app.dinle.ui.reader.paging.ScrollJumpBackState
 import app.dinle.ui.reader.paging.ScrollPageMapper
 import app.dinle.ui.reader.paging.lineAnchorOffset
+import app.dinle.ui.theme.BOOK_TEXT_SP
 import app.dinle.ui.theme.CardShape
 import app.dinle.ui.theme.DinleTheme
 import app.dinle.ui.theme.DurationMedium
@@ -175,6 +182,8 @@ fun ReaderScreen(
     jump: ReaderJump? = null,
     /** v1.9.0: the Now tab's Listen button: open on the Listen stage and start the voice, once per visit. */
     listen: Boolean = false,
+    /** v1.9.0 spec §6: Easy view's Listen, Sync and Read over the same ViewModel, so a switch keeps the book, the place and the sound. */
+    easy: Boolean = false,
 ) {
     val vm: ReaderViewModel = viewModel(
         key = "reader-${bookId.value}",
@@ -215,7 +224,7 @@ fun ReaderScreen(
         value = if (book != null && settings.colorSource == ColorSource.COVER) container.seedOf(book) else appSeed
     }
     DinleTheme(palette, seed) {
-        ReaderContent(container, vm, brightnessHold, listen, onBack, onOpenModels)
+        ReaderContent(container, vm, brightnessHold, listen, easy, onBack, onOpenModels)
     }
 }
 
@@ -245,11 +254,13 @@ private fun ReaderContent(
     vm: ReaderViewModel,
     brightnessHold: ManualHold,
     startListening: Boolean,
+    easy: Boolean,
     onBack: () -> Unit,
     onOpenModels: () -> Unit,
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
-    val bookmarks by vm.bookmarks.collectAsStateWithLifecycle()
+    // Read here, not by delegate: vm.savedOn below asks the ViewModel, and has to be asked again when one is added.
+    val bookmarks = vm.bookmarks.collectAsStateWithLifecycle().value
     val contents by vm.contents.collectAsStateWithLifecycle()
     // v1.4.0 polish: the leading cover page's spine index, once its picture is confirmed.
     val cover by vm.cover.collectAsStateWithLifecycle()
@@ -287,8 +298,10 @@ private fun ReaderContent(
         resolveReaderFont(settings.fontId, customFonts, fontRepository::loadFamily)
     }
     // v1.4 §3.1: VERTICAL is the v1.3 list; HORIZONTAL pages. The mode is a UI preference: playback keeps running.
-    val horizontal = settings.pageFlipMode == PageFlipMode.HORIZONTAL
-    PageFlipModeSwitchEffect(settings.pageFlipMode, vm)
+    // Easy view always pages: its Back and Forward have to have something to turn.
+    val pageFlipMode = if (easy) PageFlipMode.HORIZONTAL else settings.pageFlipMode
+    val horizontal = pageFlipMode == PageFlipMode.HORIZONTAL
+    PageFlipModeSwitchEffect(pageFlipMode, vm)
     // Listen / Sync / Read: picked once per visit from how the book is playing (rotation keeps the visit's mode).
     val mode by vm.mode.collectAsStateWithLifecycle()
     val speaker by vm.speaker.collectAsStateWithLifecycle()
@@ -305,13 +318,13 @@ private fun ReaderContent(
     LaunchedEffect(mode) { chromeHidden = false }
     // Issue #75: the text takes the whole screen and the chrome floats over it; the system bars come and go with it. A
     // chapter that failed to open has no text to tap, so its chrome stays.
-    val chromeVisible = readerChromeVisible(mode, hidden = chromeHidden && state.error == null)
+    val chromeVisible = easy || readerChromeVisible(mode, hidden = chromeHidden && state.error == null)
     val toggleChrome = { chromeHidden = !chromeHidden }
     val multiWindow = inMultiWindow()
     ReaderSystemBars(hidden = !chromeVisible && !multiWindow)
     val bookColors = LocalBookColors.current
     // A chapter that failed to open says so on the page.
-    val onFlood = mode == ReaderMode.LISTEN && state.error == null
+    val onFlood = mode == ReaderMode.LISTEN && state.error == null && !easy
     SystemBarsFor(
         light = if (onFlood) bookColors.onFlood.luminance() < 0.5f else LocalPalette.current.isLight,
         appLight = LocalAppPalette.current.isLight,
@@ -341,7 +354,7 @@ private fun ReaderContent(
         onQuote = { vm.heardSegment()?.let(vm::openSentenceActions) },
         onUpdateSettings = vm::updateSettings,
     )
-    val stage = if (onFlood && book != null) {
+    val stage = if ((onFlood || easy) && book != null) {
         val heard = vm.heardSegment()
         // Before the first Play the bar and the minutes count from the reading place.
         val place = chapter?.let { shown ->
@@ -365,7 +378,60 @@ private fun ReaderContent(
         null
     }
 
-    Scaffold(
+    val textStyle = @Composable { scale: Float, language: BookLanguage ->
+        bookTextStyle(scale, settings.lineHeight, rememberReaderTextShaping(language), MaterialTheme.colorScheme.onSurface, readerFont.family)
+    }
+
+    if (easy) Scaffold(snackbarHost = { SnackbarHost(snackbar) }, contentWindowInsets = WindowInsets(0)) { padding ->
+        val heard = vm.heardSegment()
+        val quote = heard?.let { vm.savedOn(it, BookmarkKind.QUOTE) }
+        Box(Modifier.padding(padding)) {
+            EasyReader(
+                // A chapter that failed to open says so on the page.
+                mode = if (state.error == null) mode else ReaderMode.READ,
+                state = stage,
+                actions = EasyReaderActions(
+                    stage = stageActions,
+                    onBack = onBack,
+                    onMode = vm::setMode,
+                    onTurn = { probe.pageTurner?.invoke(it) },
+                    onTextSize = vm::stepTextSize,
+                    onSpeed = vm::setSpeed,
+                    onSleep = vm::setSleepTimer,
+                    onVoice = vm::setVoice,
+                    onToggleQuote = { if (quote != null) vm.deleteBookmark(quote.id) else heard?.let { vm.saveQuote(it, null) } },
+                    onOpenText = { sheet = ReaderSheet.Text },
+                    onFullView = { vm.updateSettings { it.copy(screenLayout = ScreenLayout.FULL) } },
+                ),
+                voice = voice,
+                quoted = quote != null,
+                brightnessHold = brightnessHold,
+                insets = chromeInsets,
+            ) {
+                val error = state.error
+                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    when {
+                        error != null -> ReaderErrorView(error, onRetry = { vm.openChapter(state.chapterIndex) }, onBack = onBack, modifier = Modifier.verticalScroll(rememberScrollState()))
+                        book == null || chapter == null -> Loading(MaterialTheme.colorScheme.primary)
+                        else -> BookDirection(book.language.isRtl) {
+                            key(state.chapterIndex) {
+                                ReaderPager(
+                                    book, state, chapter, listen, textStyle(settings.easyTextSp / BOOK_TEXT_SP, book.language), vm, probe, onBack,
+                                    savedOffsets(bookmarks, state.chapterIndex),
+                                    onToggleChrome = null,
+                                    chromeVisible = true,
+                                    cover = cover,
+                                    overlay = EASY_OVERLAY,
+                                    easy = true,
+                                    spotlight = mode == ReaderMode.SYNC,
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    } else Scaffold(
         snackbarHost = { SnackbarHost(snackbar) },
         topBar = {
             ChromeSlot(chromeVisible, order = -2f) {
@@ -455,10 +521,7 @@ private fun ReaderContent(
                     Loading(if (onFlood) bookColors.onFlood else MaterialTheme.colorScheme.primary, Modifier.align(Alignment.Center))
                 }
                 else -> {
-                    val bookStyle = bookTextStyle(
-                        settings.fontScale, settings.lineHeight, rememberReaderTextShaping(book.language),
-                        MaterialTheme.colorScheme.onSurface, readerFont.family,
-                    )
+                    val bookStyle = textStyle(settings.fontScale, book.language)
                     // Under the Listen stage the text stays composed (its scroll, page and layouts survive, and Play still
                     // reads its viewport) but leaves the accessibility tree.
                     // Whatever the text leaves of a tap (margins, the counter's band) toggles the chrome too.
@@ -625,6 +688,9 @@ private fun ReaderContent(
         )
     }
 }
+
+/** Nothing floats over Easy view's page but the way back to the voice, just above its foot. */
+private val EASY_OVERLAY = PageOverlay(top = 0.dp, lift = 0.dp, row = false, chip = true)
 
 private enum class ReaderSheet { Search, Contents, Text, Listening, Pronunciation, VoiceCast }
 
@@ -843,6 +909,9 @@ class ViewportProbe {
 
     /** v1.4 HORIZONTAL: the page shown now, set by the pager. */
     var pageReader: (() -> PageSlice?)? = null
+
+    /** v1.9.0: turns the page as a tap on its edge would, for Easy view's Back and Forward. */
+    var pageTurner: ((delta: Int) -> Unit)? = null
 
     fun read(): Viewport? = reader?.invoke()
 

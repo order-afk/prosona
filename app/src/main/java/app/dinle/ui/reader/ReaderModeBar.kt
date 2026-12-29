@@ -22,6 +22,10 @@ private val MODE_NAMES = mapOf(
     ReaderMode.READ to R.string.reader_mode_read,
 )
 
+/** The three names in bar order, for Full view's bar and Easy view's. */
+@Composable
+internal fun readerModeNames(): List<String> = ReaderMode.entries.map { stringResource(MODE_NAMES.getValue(it)) }
+
 /**
  * Listen | Sync | Read (Dinle | Takip | Oku), docked at the very bottom of the reader above the navigation bar: the app's
  * own tab bar, on the book's colour in Listen and on the page in the other two.
@@ -37,7 +41,7 @@ internal fun ReaderModeBar(
     val page = MaterialTheme.colorScheme
     val book = LocalBookColors.current
     NameBar(
-        names = ReaderMode.entries.map { stringResource(MODE_NAMES.getValue(it)) },
+        names = readerModeNames(),
         selected = mode.ordinal,
         onSelect = { onSelect(ReaderMode.entries[it]) },
         colors = if (onFlood) {

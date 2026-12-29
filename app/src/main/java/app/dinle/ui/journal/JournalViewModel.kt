@@ -12,10 +12,7 @@ import app.dinle.data.repository.StatsBreakdown
 import app.dinle.domain.library.ShelfStatus
 import app.dinle.domain.stats.StreakCalculator
 import app.dinle.domain.stats.StreakSummary
-import java.time.Instant
-import java.time.LocalDate
-import java.time.YearMonth
-import java.time.ZoneId
+import app.dinle.ui.library.LibraryItem
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -28,6 +25,10 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.time.Instant
+import java.time.LocalDate
+import java.time.YearMonth
+import java.time.ZoneId
 
 /** Everything the Journal draws; typed values only, the screen turns them into text. */
 data class JournalUiState(
@@ -47,6 +48,8 @@ data class JournalUiState(
     val dailySeconds: Map<LocalDate, Long> = emptyMap(),
     /** Mode and language split for [month] only. */
     val monthBreakdown: StatsBreakdown = StatsBreakdown(),
+    /** Every finished book, newest first (Easy view's list). */
+    val finished: List<LibraryItem> = emptyList(),
     /** Books finished this calendar year, newest first. */
     val finishedThisYear: List<Book> = emptyList(),
     /** v1.3: books waiting for their EPUB; tapping one links it instead of opening the reader. */
@@ -77,11 +80,16 @@ class JournalViewModel(
         stats.observeBreakdown(m.atDay(1), m.atEndOfMonth()).map { m to it }
     }
 
-    private val finished: Flow<Pair<List<Book>, Set<BookId>>> = books.observeLibrary(memberships).map { library ->
-        finishedThisYear(library) to library.filter { it.epubMissing }.map { it.book.id }.toSet()
+    private class Finished(val all: List<LibraryBook>, val pending: Set<BookId>)
+
+    private val finished: Flow<Finished> = books.observeLibrary(memberships).map { library ->
+        Finished(
+            library.filter { it.status == ShelfStatus.FINISHED }.sortedByDescending { it.finishedAtEpochMs ?: 0L },
+            library.filter { it.epubMissing }.map { it.book.id }.toSet(),
+        )
     }
 
-    val state: StateFlow<JournalUiState> = combine(totals, monthData, goal, finished) { t, (m, breakdown), g, (done, pending) ->
+    val state: StateFlow<JournalUiState> = combine(totals, monthData, goal, finished) { t, (m, breakdown), g, done ->
         JournalUiState(
             loaded = true,
             currentStreakDays = t.streak.currentStreakDays,
@@ -94,8 +102,9 @@ class JournalViewModel(
             today = LocalDate.now(),
             dailySeconds = t.daily,
             monthBreakdown = breakdown,
-            finishedThisYear = done,
-            pendingIds = pending,
+            finished = done.all.map { LibraryItem(it.book, 100, started = true, it.status, it.shelfIds, it.estimatedChars, it.epubMissing) },
+            finishedThisYear = thisYear(done.all),
+            pendingIds = done.pending,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), JournalUiState())
 
@@ -113,15 +122,9 @@ class JournalViewModel(
         viewModelScope.launch { settings.update { it.copy(dailyGoalMinutes = clamped) } }
     }
 
-    private fun finishedThisYear(library: List<LibraryBook>): List<Book> {
+    private fun thisYear(finished: List<LibraryBook>): List<Book> {
         val zone = ZoneId.systemDefault()
         val year = LocalDate.now(zone).year
-        return library
-            .filter { item ->
-                val at = item.finishedAtEpochMs
-                item.status == ShelfStatus.FINISHED && at != null && Instant.ofEpochMilli(at).atZone(zone).year == year
-            }
-            .sortedByDescending { it.finishedAtEpochMs }
-            .map { it.book }
+        return finished.filter { item -> item.finishedAtEpochMs?.let { Instant.ofEpochMilli(it).atZone(zone).year == year } == true }.map { it.book }
     }
 }
