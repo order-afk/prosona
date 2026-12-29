@@ -77,11 +77,14 @@ enforced.
   rebuilds the AARs from source (`scripts/fdroid-fetch-sources.sh`, `scripts/fdroid-build-libs.sh`), runs
   `:core:test :app:testDebugUnitTest :app:lintDebug :app:assembleRelease` with no signing env vars, and uploads the
   unsigned APK. Never add a signing step or a prebuilt binary to this path.
+  - When and how to apply: `docs/fdroid/README.md`.
 - **Google Play** (`.github/workflows/play-bundle.yml`, `workflow_dispatch` on an existing tag): builds
   `:app:bundleRelease`, checks signer, version, permissions, ABI and the split APKs (pinned bundletool), and keeps the
   `.aab` as a 3-day workflow artifact. Uploading it to Play Console is manual; it never goes on the GitHub release.
   - The bundle carries the voices in the install-time asset pack `:voicepack`; run `scripts/bundled_voices.py fetch`
     before building it, or `verifyBundledVoices` fails the build.
+  - Texts for Play Console: `scripts/play_texts.py`. Its descriptions say that the voices are included
+    (`docs/play/voices-included.json`); the fastlane ones describe the light APK.
   - Play **app signing key** = the existing GitHub release key (RSA 2048), so GitHub and Play installs can update each
     other.
   - Play **upload key** = a separate key, used only by `play-bundle.yml` (`PLAY_UPLOAD_*` secrets). Never upload with

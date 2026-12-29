@@ -6,7 +6,7 @@ set -euo pipefail
 
 usage() {
   cat <<'TXT'
-Usage: scripts/export-brand-assets.sh <concept-a|concept-b|concept-c> [options]
+Usage: scripts/export-brand-assets.sh <concept-a|concept-b|concept-c|concept-d> [options]
 
   --feature 1|2|2-tr   feature graphic layout: 1 title page, 2 halftone (default, the chosen one), 2-tr halftone in Turkish
   --out DIR            output folder (default: design/export/<concept>)
