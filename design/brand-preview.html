@@ -93,7 +93,8 @@ button { font: 600 16px "Source Sans 3", system-ui, sans-serif; color: #fff; bac
 {
   "concept-a": {"ground": "#231F1B", "title": "#F4E9D2", "quiet": "#C2B296", "field": "#EFE5D0", "field-title": "#231F1B", "field-quiet": "#5E5242", "dots": "#3A332B"},
   "concept-b": {"ground": "#E9E0CF", "title": "#292521", "quiet": "#645848", "field": "#292521", "field-title": "#F1E9DA", "field-quiet": "#BDB09D", "dots": "#CF5F33"},
-  "concept-c": {"ground": "#1F3A31", "title": "#F2E8D3", "quiet": "#B9C4B3", "field": "#F0E7D4", "field-title": "#1F3A31", "field-quiet": "#4A5D53", "dots": "#C27A3E"}
+  "concept-c": {"ground": "#1F3A31", "title": "#F2E8D3", "quiet": "#B9C4B3", "field": "#F0E7D4", "field-title": "#1F3A31", "field-quiet": "#4A5D53", "dots": "#C27A3E"},
+  "concept-d": {"ground": "#231F1B", "title": "#F2E9D8", "quiet": "#C2B296", "field": "#EFE5D0", "field-title": "#231F1B", "field-quiet": "#5E5242", "dots": "#D46134"}
 }
 </script>
 
@@ -120,9 +121,19 @@ button { font: 600 16px "Source Sans 3", system-ui, sans-serif; color: #fff; bac
       <circle cx="54" cy="77" r="9.4" fill="#D28C50"/>
       <path fill="#1F3A31" fill-rule="evenodd" d="M26,27 H82 V88 H26 Z M51.7,37.8 C45,32.6 36.5,31.8 28,34 V73.4 C36.5,71.2 45,72.2 51.7,77.2 Z M56.3,37.8 C63,32.6 71.5,31.8 80,34 V73.4 C71.5,71.2 63,72.2 56.3,77.2 Z"/>
     </g>
+    <!-- Concept D, two voices, one spread. Open book on charcoal: parchment prose with one lit terracotta line facing a terracotta voice page, over a light lower page stack. -->
+    <g id="concept-d">
+      <path fill="#D2C5AF" d="M29.8,67.8 A2.6,2.6 0 0 0 32.6,70.3 C39.4,68.5 47,69.3 52.1,73.5 V77.3 C47,73.1 39.4,72.3 32.6,74.1 A2.6,2.6 0 0 1 29.8,71.6 Z"/>
+      <path fill="#BA522B" d="M78.2,67.8 A2.6,2.6 0 0 1 75.4,70.3 C68.6,68.5 61,69.3 55.9,73.5 V77.3 C61,73.1 68.6,72.3 75.4,74.1 A2.6,2.6 0 0 0 78.2,71.6 Z"/>
+      <path fill="#F2E9D8" d="M32.6,32.8 C39.4,30.9 47.4,32.1 52.1,36.4 V71.8 C47,67.6 39.4,66.8 32.6,68.6 A2.6,2.6 0 0 1 29.8,66.1 V35.4 A2.7,2.7 0 0 1 32.6,32.8 Z"/>
+      <path fill="#D46134" d="M75.4,32.8 C68.6,30.9 60.6,32.1 55.9,36.4 V71.8 C61,67.6 68.6,66.8 75.4,68.6 A2.6,2.6 0 0 0 78.2,66.1 V35.4 A2.7,2.7 0 0 0 75.4,32.8 Z"/>
+      <path fill="#9B9489" d="M36.4,43.2 H45.4 a1.4,1.4 0 0 1 0,2.8 H36.4 a1.4,1.4 0 0 1 0,-2.8 Z M36.4,55.9 H42.8 a1.4,1.4 0 0 1 0,2.8 H36.4 a1.4,1.4 0 0 1 0,-2.8 Z"/>
+      <path fill="#D46134" d="M36.55,49.4 H45.85 a1.55,1.55 0 0 1 0,3.1 H36.55 a1.55,1.55 0 0 1 0,-3.1 Z"/>
+      <path fill="#FAF3E6" d="M62.05,46.5 a1.5,1.5 0 0 1 1.5,1.5 V53.8 a1.5,1.5 0 0 1 -3,0 V48 a1.5,1.5 0 0 1 1.5,-1.5 Z M67.05,41.9 a1.5,1.5 0 0 1 1.5,1.5 V58.4 a1.5,1.5 0 0 1 -3,0 V43.4 a1.5,1.5 0 0 1 1.5,-1.5 Z M72.05,45.5 a1.5,1.5 0 0 1 1.5,1.5 V54.8 a1.5,1.5 0 0 1 -3,0 V47 a1.5,1.5 0 0 1 1.5,-1.5 Z"/>
+    </g>
 
     <!-- The mark the feature graphics use; the page and the export script point it at the chosen concept. -->
-    <g id="mark"><use href="#concept-b"/></g>
+    <g id="mark"><use href="#concept-d"/></g>
 
     <!-- Feature 1, title page: the name, the mark where a printer's device would sit, the imprint line. -->
     <g id="feature-1">
@@ -189,12 +200,13 @@ button { font: 600 16px "Source Sans 3", system-ui, sans-serif; color: #fff; bac
 
   <section aria-labelledby="features">
     <h2 id="features">Feature graphic</h2>
-    <p>Both layouts work with every concept. Pick one to see them in its colours. The store graphic is layout 2 in concept B.</p>
+    <p>Both layouts work with every concept. Pick one to see them in its colours. The store graphic is layout 2 in concept D.</p>
     <div class="bar">
       <fieldset class="seg"><legend>Concept</legend>
         <input type="radio" name="concept" id="pick-a" value="concept-a"><label for="pick-a">A</label>
-        <input type="radio" name="concept" id="pick-b" value="concept-b" checked><label for="pick-b">B</label>
+        <input type="radio" name="concept" id="pick-b" value="concept-b"><label for="pick-b">B</label>
         <input type="radio" name="concept" id="pick-c" value="concept-c"><label for="pick-c">C</label>
+        <input type="radio" name="concept" id="pick-d" value="concept-d" checked><label for="pick-d">D</label>
       </fieldset>
       <label class="check"><input type="checkbox" id="guides"> Show the 80 px safe margin</label>
     </div>
@@ -255,6 +267,11 @@ const concepts = {
     name: 'C. Engraved resonance',
     why: 'The book from the earlier icon, cut like a linoprint. Its lines of text bend into arcs around a copper centre at the foot of the spine.',
     weigh: 'The strongest link to the earlier icon, and the richest at large sizes. The finest arc is 2.4 px at 48 dp, so it has the most to lose on a low-density screen.'
+  },
+  'concept-d': {
+    name: 'D. Two voices, one spread (locked)',
+    why: 'An open book on warm charcoal over a light lower page stack. The left parchment page carries prose with one active terracotta sentence; the facing terracotta page answers with a parchment waveform.',
+    weigh: 'Shows reading, sentence sync and listening in one unmistakable mark. Monochrome and 24 dp notification icons use the single-layer spread without the lower stack.'
   }
 };
 const NS = 'http://www.w3.org/2000/svg';

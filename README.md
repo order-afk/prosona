@@ -1,6 +1,6 @@
 <p align="right"><a href="README.tr.md">Türkçe</a> | English</p>
 
-<p align="center"><img src="docs/assets/logo.svg" width="88" height="88" alt="Prosona logo: a bound book whose bookmark is part of a sound wave"></p>
+<p align="center"><img src="docs/assets/logo.svg" width="88" height="88" alt="Prosona logo: an open book with text lines on the left page and a sound wave on the right"></p>
 
 <h1 align="center">Prosona</h1>
 
